@@ -1,0 +1,68 @@
+{
+ "id": "gastronomie",
+ "metier": "Gastronomie",
+ "objectif": "Préparer un menu et ses achats",
+ "roles": [
+  "Chef",
+  "Client"
+ ],
+ "public": [
+  "Carte",
+  "Offre",
+  "Demande"
+ ],
+ "prive": "Fournitures, quantités et calcul de coût",
+ "entrees": [
+  "portions",
+  "ingrédients",
+  "unités",
+  "prix"
+ ],
+ "radiaux": [
+  "R08",
+  "R10"
+ ],
+ "formule": {
+  "id": "C01408",
+  "goals": [
+   "atelier.matieres",
+   "atelier.cout",
+   "atelier.fiche"
+  ],
+  "steps": [
+   "atelier.intention",
+   "atelier.matieres",
+   "atelier.cout",
+   "atelier.fiche",
+   "atelier.dossier"
+  ],
+  "dependencies": [
+   [],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    1
+   ],
+   [
+    2,
+    3,
+    4,
+    1
+   ]
+  ]
+ },
+ "recette": "Ne pas additionner des grammes et des litres sous une même unité.",
+ "statut": "Spécification de site à réaliser",
+ "contenu_exclu": "Toutes les rubriques sans rapport avec le métier. Aucune donnée privée dans le HTML public.",
+ "instruments": [
+  "planning",
+  "logistique",
+  "budget",
+  "souvenirs"
+ ],
+ "consigne": "Crée un site AIME® spécialisé en gastronomie. Sa mission est la suivante. Préparer un menu et ses achats.\nPrésente une navigation limitée à Carte, Offre, Demande. Sépare les rôles Chef / Client. Réserve à l’espace privé les fonctions suivantes. Fournitures, quantités et calcul de coût.\nDemande seulement les entrées utiles parmi portions, ingrédients, unités, prix. Réutilise les pictogrammes et les géométries du kit. Ne montre jamais le catalogue complet du laboratoire sur le site final.\nUtilise les radiaux R08, R10 selon le contexte. Retire les valeurs illustratives et branche les données autorisées. Conserve une alternative en liste. Sur mobile, une colonne et un inspecteur repliable.\nExclus le vocabulaire du mariage et tout scénario réservé au mariage. Ne suppose pas qu’un composant spécialisé est disponible pour ce métier.\nExamine la composition C01408. Il s’agit d’un chemin de préparation locale, pas du moteur complet du site. N’ajoute aucune intégration externe implicite.\nTeste le cas suivant. Ne pas additionner des grammes et des litres sous une même unité."
+}

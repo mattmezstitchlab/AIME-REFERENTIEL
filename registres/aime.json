@@ -1,0 +1,3993 @@
+{
+ "operations": [
+  {
+   "id": "planning.shift_timeline",
+   "agentId": "planning",
+   "name": "Recalculer les créneaux horaires",
+   "description": "Décale de façon déterministe les séquences concernées sur les 144 graduations 24h.",
+   "inputs": [
+    "eventId",
+    "deltaMinutes"
+   ],
+   "outputs": [
+    "timelineMiseAJour",
+    "evenementsDecales"
+   ],
+   "conditions": [
+    "Séquence existante sur le cadran"
+   ],
+   "permissionMode": "auto",
+   "dependencies": [
+    "logistique",
+    "musique"
+   ],
+   "requiresHumanValidation": false,
+   "status": "operationnel",
+   "estimatedAiCostEur": 0,
+   "faculties": [
+    "organiser",
+    "anticiper",
+    "simuler"
+   ],
+   "trades": [
+    "organisation",
+    "musique",
+    "reception"
+   ],
+   "automatic": true,
+   "study": true,
+   "match": "retard|decaler|decalage|repousser|changement d horaire"
+  },
+  {
+   "id": "planning.activate_plan_b",
+   "agentId": "planning",
+   "name": "Basculer vers le Plan B Orangerie",
+   "description": "Réoriente les séquences extérieures (cérémonie, cocktail) vers la zone couverte.",
+   "inputs": [
+    "meteoAlerte"
+   ],
+   "outputs": [
+    "nouvellesZones"
+   ],
+   "conditions": [
+    "Risque pluie ou orage détecté"
+   ],
+   "permissionMode": "validation",
+   "dependencies": [
+    "logistique",
+    "prestataires"
+   ],
+   "requiresHumanValidation": true,
+   "status": "simule",
+   "estimatedAiCostEur": 0,
+   "faculties": [
+    "anticiper",
+    "simuler"
+   ],
+   "trades": [
+    "organisation",
+    "reception",
+    "decoration"
+   ],
+   "marriage": true
+  },
+  {
+   "id": "invites.update_rsvp",
+   "agentId": "invites",
+   "name": "Actualiser les présences RSVP",
+   "description": "Recalcule immédiatement les confirmés, en attente, déclinés et le taux de réponse.",
+   "inputs": [
+    "guestId",
+    "nouveauStatut"
+   ],
+   "outputs": [
+    "effectifConfirme",
+    "invitesNonPlaces"
+   ],
+   "conditions": [
+    "Fiche invité valide"
+   ],
+   "permissionMode": "auto",
+   "dependencies": [
+    "placement",
+    "budget"
+   ],
+   "requiresHumanValidation": false,
+   "status": "operationnel",
+   "estimatedAiCostEur": 0,
+   "faculties": [
+    "observer",
+    "comprendre"
+   ],
+   "trades": [
+    "invites",
+    "reception"
+   ],
+   "marriage": true
+  },
+  {
+   "id": "placement.rebalance_tables",
+   "agentId": "placement",
+   "name": "Rééquilibrer les tables circulaires",
+   "description": "Place les invités confirmés sans siège ou libère les places suite à un désistement.",
+   "inputs": [
+    "invitesConfirmes",
+    "tables"
+   ],
+   "outputs": [
+    "tablesEquilibrees",
+    "placesLibres"
+   ],
+   "conditions": [
+    "Places libres disponibles"
+   ],
+   "permissionMode": "auto",
+   "dependencies": [
+    "invites"
+   ],
+   "requiresHumanValidation": false,
+   "status": "operationnel",
+   "estimatedAiCostEur": 0,
+   "faculties": [
+    "organiser",
+    "verifier"
+   ],
+   "trades": [
+    "invites",
+    "reception"
+   ],
+   "marriage": true
+  },
+  {
+   "id": "budget.recalc_catering",
+   "agentId": "budget",
+   "name": "Recalculer le poste traiteur exact",
+   "description": "Multiplie le nombre d’invités confirmés par le tarif unitaire traiteur (calcul pur).",
+   "inputs": [
+    "effectifConfirme",
+    "tarifUnitaire"
+   ],
+   "outputs": [
+    "totalTraiteur",
+    "margeRestante"
+   ],
+   "conditions": [
+    "Tarif unitaire renseigné"
+   ],
+   "permissionMode": "auto",
+   "dependencies": [
+    "invites",
+    "prestataires"
+   ],
+   "requiresHumanValidation": false,
+   "status": "operationnel",
+   "estimatedAiCostEur": 0,
+   "faculties": [
+    "calculer",
+    "verifier"
+   ],
+   "trades": [
+    "gastronomie",
+    "reception",
+    "finances"
+   ],
+   "marriage": true
+  },
+  {
+   "id": "budget.savings_plan",
+   "agentId": "budget",
+   "name": "Élaborer un plan d’économie",
+   "description": "Propose des pistes déterministes de réduction budgétaire sans dépasser le plafond.",
+   "inputs": [
+    "objectifEconomieEur"
+   ],
+   "outputs": [
+    "pistesEconomie",
+    "budgetProjete"
+   ],
+   "conditions": [
+    "Dépassement ou écart détecté"
+   ],
+   "permissionMode": "auto",
+   "dependencies": [
+    "prestataires",
+    "cagnotte"
+   ],
+   "requiresHumanValidation": false,
+   "status": "operationnel",
+   "estimatedAiCostEur": 0,
+   "faculties": [
+    "calculer",
+    "anticiper",
+    "simuler"
+   ],
+   "trades": [
+    "finances"
+   ],
+   "automatic": true,
+   "study": true,
+   "match": "economis|economie|reduire (?:le |mon |les |mes )?(?:budget|depense)"
+  },
+  {
+   "id": "cagnotte.register_contribution",
+   "agentId": "cagnotte",
+   "name": "Consolider une contribution",
+   "description": "Enregistre une contribution confirmée (mode démo) et met à jour le taux de couverture.",
+   "inputs": [
+    "montantEur",
+    "contributeur"
+   ],
+   "outputs": [
+    "fondsConfirmes",
+    "tauxObjectif"
+   ],
+   "conditions": [
+    "Montant positif"
+   ],
+   "permissionMode": "auto",
+   "dependencies": [
+    "budget",
+    "contrats"
+   ],
+   "requiresHumanValidation": false,
+   "status": "simule",
+   "estimatedAiCostEur": 0,
+   "faculties": [
+    "observer",
+    "calculer",
+    "simuler"
+   ],
+   "trades": [
+    "finances",
+    "invites"
+   ],
+   "marriage": true
+  },
+  {
+   "id": "cagnotte.collect_payment",
+   "agentId": "cagnotte",
+   "name": "Encaisser un paiement réel (Stripe)",
+   "description": "Passerelle de paiement externe non connectée et strictement bloquée.",
+   "inputs": [
+    "montantEur",
+    "moyenPaiement"
+   ],
+   "outputs": [
+    "recuPaiement"
+   ],
+   "conditions": [
+    "Connecteur Stripe activé",
+    "Accord humain explicite"
+   ],
+   "permissionMode": "bloque",
+   "dependencies": [
+    "securite"
+   ],
+   "requiresHumanValidation": true,
+   "status": "a_connecter",
+   "estimatedAiCostEur": 0,
+   "faculties": [
+    "executer"
+   ],
+   "trades": [
+    "finances"
+   ],
+   "match": "\\b(?:encaisse|paie|paye|vire|preleve|regle)r?\\b|paiement|virement"
+  },
+  {
+   "id": "prestataires.prepare_update",
+   "agentId": "prestataires",
+   "name": "Préparer une mise à jour prestataire",
+   "description": "Structure un avenant (couverts, horaire ou affectation) sans l’envoyer.",
+   "inputs": [
+    "prestataireId",
+    "motif"
+   ],
+   "outputs": [
+    "propositionAvenant"
+   ],
+   "conditions": [
+    "Prestataire référencé"
+   ],
+   "permissionMode": "auto",
+   "dependencies": [
+    "contrats",
+    "communication"
+   ],
+   "requiresHumanValidation": false,
+   "status": "operationnel",
+   "estimatedAiCostEur": 0,
+   "faculties": [
+    "comprendre",
+    "connecter",
+    "organiser"
+   ],
+   "trades": [
+    "organisation",
+    "memoire"
+   ],
+   "marriage": true
+  },
+  {
+   "id": "contrats.check_deadlines",
+   "agentId": "contrats",
+   "name": "Vérifier les échéances documentaires",
+   "description": "Identifie les signatures attendues, acomptes à venir et la couverture disponible.",
+   "inputs": [
+    "contrats",
+    "fondsDisponibles"
+   ],
+   "outputs": [
+    "echeancesPrioritaires"
+   ],
+   "conditions": [
+    "Au moins un contrat non signé"
+   ],
+   "permissionMode": "auto",
+   "dependencies": [
+    "budget",
+    "securite"
+   ],
+   "requiresHumanValidation": false,
+   "status": "operationnel",
+   "estimatedAiCostEur": 0,
+   "faculties": [
+    "observer",
+    "anticiper",
+    "verifier"
+   ],
+   "trades": [
+    "memoire",
+    "finances"
+   ],
+   "automatic": true,
+   "marriage": true,
+   "match": "echeance|contrats?\\b|acompte"
+  },
+  {
+   "id": "contrats.esign",
+   "agentId": "contrats",
+   "name": "Signature électronique contractuelle",
+   "description": "Connecteur eIDAS non connecté — signature humaine obligatoire.",
+   "inputs": [
+    "contratId"
+   ],
+   "outputs": [
+    "preuveSignature"
+   ],
+   "conditions": [
+    "Connecteur eIDAS activé",
+    "Validation humaine"
+   ],
+   "permissionMode": "bloque",
+   "dependencies": [
+    "securite"
+   ],
+   "requiresHumanValidation": true,
+   "status": "a_connecter",
+   "estimatedAiCostEur": 0,
+   "faculties": [
+    "executer"
+   ],
+   "trades": [
+    "memoire"
+   ],
+   "match": "\\bsigner?\\b|signature electronique"
+  },
+  {
+   "id": "logistique.check_dependencies",
+   "agentId": "logistique",
+   "name": "Analyser l’impact navettes & flux",
+   "description": "Vérifie les contraintes matérielles, rotations retour et repli météo.",
+   "inputs": [
+    "deltaMinutes",
+    "zone"
+   ],
+   "outputs": [
+    "alertesLogistiques"
+   ],
+   "conditions": [
+    "Trajets actifs définis"
+   ],
+   "permissionMode": "auto",
+   "dependencies": [
+    "planning",
+    "securite"
+   ],
+   "requiresHumanValidation": false,
+   "status": "operationnel",
+   "estimatedAiCostEur": 0,
+   "faculties": [
+    "organiser",
+    "verifier",
+    "anticiper"
+   ],
+   "trades": [
+    "organisation",
+    "reception",
+    "decoration"
+   ],
+   "marriage": true
+  },
+  {
+   "id": "musique.adapt_set",
+   "agentId": "musique",
+   "name": "Adapter la séquence musicale",
+   "description": "Propose la prolongation du cocktail ou le décalage des sets selon le planning.",
+   "inputs": [
+    "deltaMinutes"
+   ],
+   "outputs": [
+    "programmeMusicalAdapte"
+   ],
+   "conditions": [
+    "Créneau cocktail ou soirée existant"
+   ],
+   "permissionMode": "auto",
+   "dependencies": [
+    "planning"
+   ],
+   "requiresHumanValidation": false,
+   "status": "operationnel",
+   "estimatedAiCostEur": 0,
+   "faculties": [
+    "organiser",
+    "simuler"
+   ],
+   "trades": [
+    "musique",
+    "organisation"
+   ],
+   "marriage": true
+  },
+  {
+   "id": "communication.draft_notice",
+   "agentId": "communication",
+   "name": "Soumettre un message à validation",
+   "description": "Rédige un brouillon contextualisé soumis obligatoirement à validation humaine.",
+   "inputs": [
+    "destinataire",
+    "sujet",
+    "corps"
+   ],
+   "outputs": [
+    "brouillonEnAttente"
+   ],
+   "conditions": [
+    "Destinataire identifié"
+   ],
+   "permissionMode": "validation",
+   "dependencies": [
+    "securite"
+   ],
+   "requiresHumanValidation": true,
+   "status": "operationnel",
+   "estimatedAiCostEur": 0,
+   "faculties": [
+    "comprendre",
+    "creer"
+   ],
+   "trades": [
+    "invites",
+    "memoire"
+   ],
+   "marriage": true
+  },
+  {
+   "id": "communication.send_external",
+   "agentId": "communication",
+   "name": "Envoi réel Email / SMS (Resend)",
+   "description": "Diffusion externe non connectée — aucune expédition réelle effectuée.",
+   "inputs": [
+    "brouillonValide"
+   ],
+   "outputs": [
+    "accuseEnvoi"
+   ],
+   "conditions": [
+    "Connecteur Email/SMS activé",
+    "Validation humaine"
+   ],
+   "permissionMode": "bloque",
+   "dependencies": [
+    "securite"
+   ],
+   "requiresHumanValidation": true,
+   "status": "a_connecter",
+   "estimatedAiCostEur": 0,
+   "faculties": [
+    "executer"
+   ],
+   "trades": [
+    "invites",
+    "memoire",
+    "digital"
+   ],
+   "match": "\\benvoi(?:e)?\\b|envoyer|\\b(?:expedie|publie|diffuse)r?\\b|mettre en ligne"
+  },
+  {
+   "id": "souvenirs.log_event",
+   "agentId": "souvenirs",
+   "name": "Archiver la décision dans la mémoire",
+   "description": "Conserve une note structurée dans la constellation locale des souvenirs.",
+   "inputs": [
+    "titre",
+    "auteur"
+   ],
+   "outputs": [
+    "noteArchivee"
+   ],
+   "conditions": [
+    "Titre non vide"
+   ],
+   "permissionMode": "auto",
+   "dependencies": [],
+   "requiresHumanValidation": false,
+   "status": "operationnel",
+   "estimatedAiCostEur": 0,
+   "faculties": [
+    "memoriser"
+   ],
+   "trades": "tous"
+  },
+  {
+   "id": "securite.audit_gates",
+   "agentId": "securite",
+   "name": "Vérifier les garde-fous et doublons",
+   "description": "Contrôle les permissions, les clés d’idempotence et les limites d’exécution.",
+   "inputs": [
+    "formule"
+   ],
+   "outputs": [
+    "rapportConformite"
+   ],
+   "conditions": [
+    "Formule structurée"
+   ],
+   "permissionMode": "auto",
+   "dependencies": [],
+   "requiresHumanValidation": false,
+   "status": "operationnel",
+   "estimatedAiCostEur": 0,
+   "faculties": [
+    "verifier"
+   ],
+   "trades": "tous"
+  },
+  {
+   "id": "atelier.intention",
+   "name": "Lire l’intention",
+   "agentId": "planning",
+   "inputs": [
+    "intention",
+    "métier"
+   ],
+   "outputs": [
+    "conception"
+   ],
+   "faculties": [
+    "observer",
+    "comprendre",
+    "rechercher"
+   ],
+   "trades": "tous",
+   "automatic": true,
+   "description": "Identifier les objectifs et retrouver les recettes compatibles dans cet espace.",
+   "conditions": [],
+   "dependencies": [],
+   "studioOnly": true,
+   "permissionMode": "auto",
+   "requiresHumanValidation": false,
+   "status": "operationnel",
+   "estimatedAiCostEur": 0
+  },
+  {
+   "id": "atelier.visuel",
+   "name": "Composition graphique",
+   "agentId": "communication",
+   "inputs": [
+    "conception",
+    "titre",
+    "dimensions",
+    "style",
+    "quantité"
+   ],
+   "outputs": [
+    "maquette"
+   ],
+   "faculties": [
+    "creer",
+    "organiser"
+   ],
+   "trades": [
+    "digital",
+    "image",
+    "invites",
+    "decoration",
+    "mode",
+    "gastronomie"
+   ],
+   "automatic": true,
+   "match": "faire[ -]?part|invitation|affiche|visuel|logo|\\bcartes?\\b|flyer|graphique|etiquette|\\bsvg\\b|banniere|gabarit|brochure|dessin|poster|marque[ -]?places?|maquette|signaletique|adn artistique",
+   "description": "Composer un gabarit vectoriel éditable avec les textes et l’ADN artistique choisis.",
+   "conditions": [
+    "Proportions lisibles",
+    "Couleurs contrastées"
+   ],
+   "dependencies": [],
+   "studioOnly": true,
+   "permissionMode": "auto",
+   "requiresHumanValidation": false,
+   "status": "operationnel",
+   "estimatedAiCostEur": 0
+  },
+  {
+   "id": "atelier.matieres",
+   "name": "Nomenclature et fournitures",
+   "agentId": "logistique",
+   "inputs": [
+    "conception",
+    "quantité",
+    "matières"
+   ],
+   "outputs": [
+    "nomenclature"
+   ],
+   "faculties": [
+    "organiser",
+    "calculer"
+   ],
+   "trades": [
+    "artisanat",
+    "decoration",
+    "mode",
+    "gastronomie",
+    "reception"
+   ],
+   "automatic": true,
+   "match": "nomenclature|fourniture|composant|materia|matiere|ingredient|stock|besoins? materiels",
+   "description": "Multiplier les quantités et regrouper les fournitures par désignation et unité.",
+   "conditions": [],
+   "dependencies": [],
+   "studioOnly": true,
+   "permissionMode": "auto",
+   "requiresHumanValidation": false,
+   "status": "operationnel",
+   "estimatedAiCostEur": 0
+  },
+  {
+   "id": "atelier.cout",
+   "name": "Chiffrage de la série",
+   "agentId": "budget",
+   "inputs": [
+    "nomenclature",
+    "tarif",
+    "quantité"
+   ],
+   "outputs": [
+    "chiffrage"
+   ],
+   "faculties": [
+    "calculer",
+    "simuler"
+   ],
+   "trades": [
+    "finances",
+    "gastronomie",
+    "artisanat",
+    "mode",
+    "decoration"
+   ],
+   "automatic": true,
+   "study": true,
+   "match": "chiffr|tarif|\\bcout(?:s|e|er|era|ent)?\\b|devis|prix de revient|estim(?:er|ation)",
+   "description": "Estimer les matières et la prestation, sans modifier le budget.",
+   "conditions": [],
+   "dependencies": [],
+   "studioOnly": true,
+   "permissionMode": "auto",
+   "requiresHumanValidation": false,
+   "status": "simule",
+   "estimatedAiCostEur": 0
+  },
+  {
+   "id": "atelier.sequence",
+   "name": "Séquence de production",
+   "agentId": "planning",
+   "inputs": [
+    "conception",
+    "quantité",
+    "cadence",
+    "étapes"
+   ],
+   "outputs": [
+    "séquence"
+   ],
+   "faculties": [
+    "organiser",
+    "anticiper",
+    "simuler"
+   ],
+   "trades": "tous",
+   "automatic": true,
+   "study": true,
+   "match": "etapes|delai|planifier|production|fabri|assembl|sequence|cadence|par jour",
+   "description": "Ordonner les étapes déclarées et comparer la capacité quotidienne au délai disponible.",
+   "conditions": [],
+   "dependencies": [],
+   "studioOnly": true,
+   "permissionMode": "auto",
+   "requiresHumanValidation": false,
+   "status": "simule",
+   "estimatedAiCostEur": 0
+  },
+  {
+   "id": "atelier.fiche",
+   "name": "Fiche technique",
+   "agentId": "logistique",
+   "inputs": [
+    "conception",
+    "quantité",
+    "dimensions"
+   ],
+   "outputs": [
+    "fiche"
+   ],
+   "faculties": [
+    "comprendre",
+    "creer",
+    "organiser"
+   ],
+   "trades": "tous",
+   "automatic": true,
+   "match": "\\bfiche|prepar|document|memoire|dossier|cahier des charges|specification|fabrication",
+   "description": "Rassembler les paramètres et les points de contrôle dans une fiche de travail.",
+   "conditions": [],
+   "dependencies": [],
+   "studioOnly": true,
+   "permissionMode": "auto",
+   "requiresHumanValidation": false,
+   "status": "operationnel",
+   "estimatedAiCostEur": 0
+  },
+  {
+   "id": "atelier.annuaire",
+   "name": "Talents et prestations",
+   "agentId": "prestataires",
+   "inputs": [
+    "conception",
+    "besoin"
+   ],
+   "outputs": [
+    "correspondances"
+   ],
+   "faculties": [
+    "rechercher",
+    "connecter"
+   ],
+   "trades": "tous",
+   "automatic": true,
+   "match": "cherche|trouv|talent|collabor|prestataire|qui peut|besoin d un|competence|connecte|comparer les offres|partenaire|savoir[ -]faire",
+   "description": "Chercher dans les déclarations autorisées de l’annuaire local, sans contacter les personnes.",
+   "conditions": [],
+   "dependencies": [],
+   "studioOnly": true,
+   "permissionMode": "auto",
+   "requiresHumanValidation": false,
+   "status": "operationnel",
+   "estimatedAiCostEur": 0
+  },
+  {
+   "id": "atelier.repas",
+   "name": "Repas et tables",
+   "agentId": "invites",
+   "inputs": [
+    "conception",
+    "effectif",
+    "places",
+    "prix du repas"
+   ],
+   "outputs": [
+    "réception"
+   ],
+   "faculties": [
+    "observer",
+    "calculer",
+    "simuler"
+   ],
+   "trades": [
+    "reception",
+    "invites",
+    "gastronomie",
+    "finances"
+   ],
+   "automatic": true,
+   "study": true,
+   "match": "repas|convive|couvert|\\binvites\\b|nombre de tables|places? (?:a|par) table|plan de table|\\btables\\b|reception pour|traiteur pour",
+   "description": "Utiliser le simulateur de réception, sans changer les réponses ni les engagements.",
+   "conditions": [
+    "Nombre de convives, places et prix par repas"
+   ],
+   "dependencies": [
+    "budget",
+    "placement",
+    "prestataires"
+   ],
+   "studioOnly": true,
+   "permissionMode": "auto",
+   "requiresHumanValidation": false,
+   "status": "simule",
+   "estimatedAiCostEur": 0
+  },
+  {
+   "id": "atelier.bilan",
+   "name": "Bilan du budget",
+   "agentId": "budget",
+   "inputs": [
+    "conception",
+    "budget"
+   ],
+   "outputs": [
+    "bilan"
+   ],
+   "faculties": [
+    "observer",
+    "calculer",
+    "verifier"
+   ],
+   "trades": [
+    "finances",
+    "organisation"
+   ],
+   "automatic": true,
+   "match": "budget|depenses?|enveloppe|finance|solde|marge",
+   "description": "Relire les montants engagés, réglés et disponibles de l’espace.",
+   "conditions": [],
+   "dependencies": [],
+   "studioOnly": true,
+   "permissionMode": "auto",
+   "requiresHumanValidation": false,
+   "status": "operationnel",
+   "estimatedAiCostEur": 0
+  },
+  {
+   "id": "atelier.programme",
+   "name": "Programme des interventions",
+   "agentId": "planning",
+   "inputs": [
+    "conception",
+    "calendrier"
+   ],
+   "outputs": [
+    "programme"
+   ],
+   "faculties": [
+    "observer",
+    "organiser",
+    "anticiper"
+   ],
+   "trades": [
+    "musique",
+    "organisation",
+    "reception"
+   ],
+   "automatic": true,
+   "match": "planning|horaire|programme|calendrier|playlist|deroule",
+   "description": "Lire les horaires, leurs contraintes et les séquences musicales disponibles.",
+   "conditions": [
+    "Un moment ou un morceau programmé"
+   ],
+   "dependencies": [
+    "musique"
+   ],
+   "studioOnly": true,
+   "permissionMode": "auto",
+   "requiresHumanValidation": false,
+   "status": "operationnel",
+   "estimatedAiCostEur": 0
+  },
+  {
+   "id": "atelier.dossier",
+   "name": "Produire les fichiers métier",
+   "agentId": "souvenirs",
+   "inputs": [
+    "conception"
+   ],
+   "outputs": [
+    "dossier"
+   ],
+   "faculties": [
+    "verifier",
+    "executer",
+    "memoriser"
+   ],
+   "trades": "tous",
+   "automatic": true,
+   "description": "Produire les fichiers techniques après validation, puis archiver sur demande dans ME. Aucun dossier mariage : Point zéro uniquement.",
+   "conditions": [
+    "Simulation complète",
+    "Validation humaine"
+   ],
+   "dependencies": [],
+   "studioOnly": true,
+   "permissionMode": "validation",
+   "requiresHumanValidation": true,
+   "status": "operationnel",
+   "estimatedAiCostEur": 0
+  },
+  {
+   "id": "atelier.machine",
+   "name": "Fabrication physique",
+   "agentId": "logistique",
+   "inputs": [
+    "contrôles métier"
+   ],
+   "outputs": [
+    "pièce fabriquée"
+   ],
+   "faculties": [
+    "executer"
+   ],
+   "trades": [
+    "artisanat",
+    "decoration",
+    "gastronomie",
+    "mode",
+    "image",
+    "digital"
+   ],
+   "match": "\\b(?:fabrique|imprime|usine|decoupe|brode)r?\\b|produire physiquement|fabrication reelle|impression 3d|laser|g[ -]?code|\\bcnc\\b|piloter (?:la |une )?machine|pret[es]* (?:a|pour) (?:la )?fabri",
+   "description": "Aucun pilotage de machine ni bon à fabriquer. Une vérification métier indépendante est nécessaire.",
+   "conditions": [],
+   "dependencies": [],
+   "studioOnly": true,
+   "permissionMode": "bloque",
+   "requiresHumanValidation": true,
+   "status": "a_connecter",
+   "estimatedAiCostEur": 0
+  },
+  {
+   "id": "atelier.commande",
+   "name": "Réservation ou commande réelle",
+   "agentId": "prestataires",
+   "inputs": [
+    "accord du prestataire"
+   ],
+   "outputs": [
+    "commande confirmée"
+   ],
+   "faculties": [
+    "executer"
+   ],
+   "trades": "tous",
+   "match": "\\breserv(?:er?|ation)\\b|\\b(?:commander|acheter)\\b|passer (?:la |une )?commande",
+   "description": "Aucune commande ni réservation externe. Les disponibilités doivent être confirmées avec le prestataire.",
+   "conditions": [],
+   "dependencies": [],
+   "studioOnly": true,
+   "permissionMode": "bloque",
+   "requiresHumanValidation": true,
+   "status": "a_connecter",
+   "estimatedAiCostEur": 0
+  }
+ ],
+ "flows": [
+  {
+   "id": "anticipation_risques",
+   "label": "Anticipation des risques",
+   "description": "Détecte faits, prévisions et hypothèses avant qu’un blocage n’apparaisse.",
+   "reusedCapabilityIds": [
+    "contrats.check_deadlines",
+    "logistique.check_dependencies",
+    "securite.audit_gates"
+   ],
+   "mobilizedAgents": [
+    "budget",
+    "contrats",
+    "logistique",
+    "placement",
+    "securite"
+   ]
+  },
+  {
+   "id": "exploration_scenarios",
+   "label": "Exploration de scénarios",
+   "description": "Clone la mémoire collective pour tester des futurs isolés sans effet réel.",
+   "reusedCapabilityIds": [
+    "planning.shift_timeline",
+    "planning.activate_plan_b",
+    "invites.update_rsvp"
+   ],
+   "mobilizedAgents": [
+    "planning",
+    "invites",
+    "placement",
+    "budget",
+    "musique",
+    "logistique"
+   ]
+  },
+  {
+   "id": "optimisation_contraintes",
+   "label": "Optimisation sous contraintes",
+   "description": "Compare les options Économique, Équilibré et Confort selon vos priorités.",
+   "reusedCapabilityIds": [
+    "budget.savings_plan",
+    "budget.recalc_catering",
+    "placement.rebalance_tables"
+   ],
+   "mobilizedAgents": [
+    "budget",
+    "placement",
+    "prestataires",
+    "planning"
+   ]
+  },
+  {
+   "id": "protection_engagements",
+   "label": "Protection des engagements",
+   "description": "Verrouille les contrats signés, acomptes payés et préférences indispensables.",
+   "reusedCapabilityIds": [
+    "contrats.check_deadlines",
+    "securite.audit_gates"
+   ],
+   "mobilizedAgents": [
+    "contrats",
+    "securite",
+    "budget"
+   ]
+  },
+  {
+   "id": "memorisation_preferences",
+   "label": "Mémorisation des préférences",
+   "description": "Conserve ce qui est indispensable, souhaitable, flexible ou exclu dans le projet.",
+   "reusedCapabilityIds": [
+    "souvenirs.log_event"
+   ],
+   "mobilizedAgents": [
+    "souvenirs",
+    "securite"
+   ]
+  },
+  {
+   "id": "coordination_consequences",
+   "label": "Coordination des conséquences",
+   "description": "Propage les impacts sur les 12 agents via le graphe de dépendances.",
+   "reusedCapabilityIds": [
+    "prestataires.prepare_update",
+    "musique.adapt_set",
+    "communication.draft_notice"
+   ],
+   "mobilizedAgents": [
+    "prestataires",
+    "musique",
+    "communication",
+    "logistique",
+    "planning"
+   ]
+  },
+  {
+   "id": "convergence_collective",
+   "label": "AIME CONVERGENCE",
+   "description": "Recherche bornée déterministe de combinaisons réalisables sous contraintes entre les 12 agents.",
+   "reusedCapabilityIds": [
+    "invites.update_rsvp",
+    "placement.rebalance_tables",
+    "budget.recalc_catering",
+    "budget.savings_plan",
+    "cagnotte.register_contribution",
+    "planning.shift_timeline",
+    "musique.adapt_set",
+    "logistique.check_dependencies",
+    "contrats.check_deadlines",
+    "communication.draft_notice",
+    "securite.audit_gates"
+   ],
+   "mobilizedAgents": [
+    "planning",
+    "invites",
+    "placement",
+    "budget",
+    "cagnotte",
+    "prestataires",
+    "contrats",
+    "logistique",
+    "musique",
+    "communication",
+    "souvenirs",
+    "securite"
+   ]
+  },
+  {
+   "id": "autopilot_supervise",
+   "label": "AIME AUTOPILOT",
+   "description": "Boucle autonome supervisée (Observer → Vérifier) poursuivant les objectifs avec garde-fous et pause immédiate.",
+   "reusedCapabilityIds": [
+    "invites.update_rsvp",
+    "placement.rebalance_tables",
+    "budget.recalc_catering",
+    "budget.savings_plan",
+    "contrats.check_deadlines",
+    "planning.shift_timeline",
+    "communication.draft_notice",
+    "securite.audit_gates"
+   ],
+   "mobilizedAgents": [
+    "planning",
+    "invites",
+    "placement",
+    "budget",
+    "cagnotte",
+    "prestataires",
+    "contrats",
+    "logistique",
+    "musique",
+    "communication",
+    "souvenirs",
+    "securite"
+   ]
+  },
+  {
+   "id": "genesis_composition",
+   "label": "AIME GENESIS",
+   "description": "Composition évolutive d’un mariage en 3 scénarios à partir d’une intention humaine, sans données fictives.",
+   "reusedCapabilityIds": [
+    "planning.shift_timeline",
+    "invites.update_rsvp",
+    "placement.rebalance_tables",
+    "budget.recalc_catering",
+    "contrats.check_deadlines",
+    "logistique.check_dependencies",
+    "musique.adapt_set",
+    "communication.draft_notice",
+    "souvenirs.log_event",
+    "securite.audit_gates"
+   ],
+   "mobilizedAgents": [
+    "planning",
+    "invites",
+    "placement",
+    "budget",
+    "cagnotte",
+    "prestataires",
+    "contrats",
+    "logistique",
+    "musique",
+    "communication",
+    "souvenirs",
+    "securite"
+   ]
+  },
+  {
+   "id": "synapse_cumulative",
+   "label": "AIME SYNAPSE",
+   "description": "Capitalisation déterministe locale des expériences vérifiées et export/import anonyme versionné.",
+   "reusedCapabilityIds": [
+    "souvenirs.log_event",
+    "securite.audit_gates",
+    "contrats.check_deadlines"
+   ],
+   "mobilizedAgents": [
+    "planning",
+    "invites",
+    "placement",
+    "budget",
+    "cagnotte",
+    "prestataires",
+    "contrats",
+    "logistique",
+    "musique",
+    "communication",
+    "souvenirs",
+    "securite"
+   ]
+  }
+ ],
+ "formulas": [
+  {
+   "id": "f-guest-cancel",
+   "name": "Désistement d’un invité",
+   "description": "Issue du scénario A : libère la place, recalcule le traiteur et prépare un brouillon prestataire.",
+   "enabled": true,
+   "origin": "bibliotheque",
+   "trigger": {
+    "kind": "event",
+    "label": "Un invité passe au statut Décliné"
+   },
+   "conditions": [
+    "Invité précédemment confirmé"
+   ],
+   "agents": [
+    "invites",
+    "placement",
+    "budget",
+    "prestataires",
+    "communication"
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "agentId": "invites",
+     "capabilityId": "invites.update_rsvp",
+     "order": 1,
+     "dependsOnStepIds": [],
+     "requiresHumanValidation": false
+    },
+    {
+     "id": "s2",
+     "agentId": "placement",
+     "capabilityId": "placement.rebalance_tables",
+     "order": 2,
+     "dependsOnStepIds": [
+      "s1"
+     ],
+     "requiresHumanValidation": false
+    },
+    {
+     "id": "s3",
+     "agentId": "budget",
+     "capabilityId": "budget.recalc_catering",
+     "order": 3,
+     "dependsOnStepIds": [
+      "s2"
+     ],
+     "requiresHumanValidation": false
+    },
+    {
+     "id": "s4",
+     "agentId": "prestataires",
+     "capabilityId": "prestataires.prepare_update",
+     "order": 4,
+     "dependsOnStepIds": [
+      "s3"
+     ],
+     "requiresHumanValidation": false
+    },
+    {
+     "id": "s5",
+     "agentId": "communication",
+     "capabilityId": "communication.draft_notice",
+     "order": 5,
+     "dependsOnStepIds": [
+      "s4"
+     ],
+     "requiresHumanValidation": true
+    }
+   ],
+   "expectedOutcome": "Effectif, tables et traiteur synchronisés ; message au traiteur soumis à validation.",
+   "verificationRule": "Total traiteur = confirmés × tarif unitaire.",
+   "retryPolicy": "Reprise sûre via clé d’idempotence.",
+   "maxSteps": 8,
+   "runCount": 0,
+   "history": []
+  },
+  {
+   "id": "f-vendor-delay",
+   "name": "Retard d’un prestataire",
+   "description": "Issue du scénario B : adapte le programme 24h, vérifie les navettes et prolonge la musique.",
+   "enabled": true,
+   "origin": "bibliotheque",
+   "trigger": {
+    "kind": "event",
+    "label": "Un prestataire signale un retard (+15 à +60 min)"
+   },
+   "conditions": [
+    "Prestation liée au jour J"
+   ],
+   "agents": [
+    "planning",
+    "logistique",
+    "musique",
+    "communication"
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "agentId": "planning",
+     "capabilityId": "planning.shift_timeline",
+     "order": 1,
+     "dependsOnStepIds": [],
+     "requiresHumanValidation": false
+    },
+    {
+     "id": "s2",
+     "agentId": "logistique",
+     "capabilityId": "logistique.check_dependencies",
+     "order": 2,
+     "dependsOnStepIds": [
+      "s1"
+     ],
+     "requiresHumanValidation": false
+    },
+    {
+     "id": "s3",
+     "agentId": "musique",
+     "capabilityId": "musique.adapt_set",
+     "order": 3,
+     "dependsOnStepIds": [
+      "s2"
+     ],
+     "requiresHumanValidation": false
+    },
+    {
+     "id": "s4",
+     "agentId": "communication",
+     "capabilityId": "communication.draft_notice",
+     "order": 4,
+     "dependsOnStepIds": [
+      "s3"
+     ],
+     "requiresHumanValidation": true
+    }
+   ],
+   "expectedOutcome": "Décalage absorbé sur le cadran et brouillon de notification préparé.",
+   "verificationRule": "Aucune collision entre créneaux navettes et fin de dîner.",
+   "retryPolicy": "Conservation de l’horaire initial en cas d’erreur.",
+   "maxSteps": 8,
+   "runCount": 0,
+   "history": []
+  },
+  {
+   "id": "f-contribution",
+   "name": "Contribution confirmée",
+   "description": "Issue du scénario C : consolide la cagnotte (simulée) et identifie l’échéance prioritaire couverte.",
+   "enabled": true,
+   "origin": "bibliotheque",
+   "trigger": {
+    "kind": "event",
+    "label": "Nouvelle contribution confirmée"
+   },
+   "conditions": [
+    "Montant > 0 €"
+   ],
+   "agents": [
+    "cagnotte",
+    "budget",
+    "contrats",
+    "prestataires"
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "agentId": "cagnotte",
+     "capabilityId": "cagnotte.register_contribution",
+     "order": 1,
+     "dependsOnStepIds": [],
+     "requiresHumanValidation": false
+    },
+    {
+     "id": "s2",
+     "agentId": "budget",
+     "capabilityId": "budget.recalc_catering",
+     "order": 2,
+     "dependsOnStepIds": [
+      "s1"
+     ],
+     "requiresHumanValidation": false
+    },
+    {
+     "id": "s3",
+     "agentId": "contrats",
+     "capabilityId": "contrats.check_deadlines",
+     "order": 3,
+     "dependsOnStepIds": [
+      "s2"
+     ],
+     "requiresHumanValidation": false
+    },
+    {
+     "id": "s4",
+     "agentId": "prestataires",
+     "capabilityId": "prestataires.prepare_update",
+     "order": 4,
+     "dependsOnStepIds": [
+      "s3"
+     ],
+     "requiresHumanValidation": false
+    }
+   ],
+   "expectedOutcome": "Proposition d’affectation sans aucun virement automatique.",
+   "verificationRule": "Plafond respecté et encaissement réel bloqué sans Stripe.",
+   "retryPolicy": "Ignorer les doublons par identifiant de contribution.",
+   "maxSteps": 8,
+   "runCount": 0,
+   "history": []
+  },
+  {
+   "id": "f-budget-overrun",
+   "name": "Dépassement budgétaire",
+   "description": "Détecte tout dépassement du plafond de 25 000 € et prépare des pistes d’économie chiffrées.",
+   "enabled": true,
+   "origin": "bibliotheque",
+   "trigger": {
+    "kind": "event",
+    "label": "Budget engagé supérieur à l’enveloppe"
+   },
+   "conditions": [
+    "Dépense > plafond défini"
+   ],
+   "agents": [
+    "budget",
+    "cagnotte",
+    "securite"
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "agentId": "budget",
+     "capabilityId": "budget.savings_plan",
+     "order": 1,
+     "dependsOnStepIds": [],
+     "requiresHumanValidation": false
+    },
+    {
+     "id": "s2",
+     "agentId": "cagnotte",
+     "capabilityId": "cagnotte.register_contribution",
+     "order": 2,
+     "dependsOnStepIds": [
+      "s1"
+     ],
+     "requiresHumanValidation": false
+    },
+    {
+     "id": "s3",
+     "agentId": "securite",
+     "capabilityId": "securite.audit_gates",
+     "order": 3,
+     "dependsOnStepIds": [
+      "s2"
+     ],
+     "requiresHumanValidation": false
+    }
+   ],
+   "expectedOutcome": "Plan d’économie déterministe prêt pour arbitrage des mariés.",
+   "verificationRule": "Budget projeté ≤ plafond.",
+   "retryPolicy": "Calcul purement local (0 € IA).",
+   "maxSteps": 8,
+   "runCount": 0,
+   "history": []
+  },
+  {
+   "id": "f-contract-deadline",
+   "name": "Échéance contractuelle",
+   "description": "Vérifie la trésorerie avant une date limite et prépare un rappel à valider.",
+   "enabled": true,
+   "origin": "bibliotheque",
+   "trigger": {
+    "kind": "schedule",
+    "label": "J-15 avant une échéance contractuelle"
+   },
+   "conditions": [
+    "Contrat non signé ou acompte dû"
+   ],
+   "agents": [
+    "contrats",
+    "budget",
+    "securite",
+    "communication"
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "agentId": "contrats",
+     "capabilityId": "contrats.check_deadlines",
+     "order": 1,
+     "dependsOnStepIds": [],
+     "requiresHumanValidation": false
+    },
+    {
+     "id": "s2",
+     "agentId": "budget",
+     "capabilityId": "budget.recalc_catering",
+     "order": 2,
+     "dependsOnStepIds": [
+      "s1"
+     ],
+     "requiresHumanValidation": false
+    },
+    {
+     "id": "s3",
+     "agentId": "securite",
+     "capabilityId": "securite.audit_gates",
+     "order": 3,
+     "dependsOnStepIds": [
+      "s2"
+     ],
+     "requiresHumanValidation": false
+    },
+    {
+     "id": "s4",
+     "agentId": "communication",
+     "capabilityId": "communication.draft_notice",
+     "order": 4,
+     "dependsOnStepIds": [
+      "s3"
+     ],
+     "requiresHumanValidation": true
+    }
+   ],
+   "expectedOutcome": "Rappel prêt ; signature humaine et connecteur eIDAS requis pour signer.",
+   "verificationRule": "Aucune signature automatique autorisée.",
+   "retryPolicy": "Contrôle différé serveur en attente de Supabase.",
+   "maxSteps": 8,
+   "runCount": 0,
+   "history": []
+  },
+  {
+   "id": "f-schedule-change",
+   "name": "Changement de programme",
+   "description": "Répercute une modification horaire sur le terrain, la musique et les brouillons d’information.",
+   "enabled": true,
+   "origin": "bibliotheque",
+   "trigger": {
+    "kind": "manual",
+    "label": "Décalage manuel d’une séquence"
+   },
+   "conditions": [
+    "Séquence sélectionnée"
+   ],
+   "agents": [
+    "planning",
+    "logistique",
+    "musique",
+    "communication"
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "agentId": "planning",
+     "capabilityId": "planning.shift_timeline",
+     "order": 1,
+     "dependsOnStepIds": [],
+     "requiresHumanValidation": false
+    },
+    {
+     "id": "s2",
+     "agentId": "logistique",
+     "capabilityId": "logistique.check_dependencies",
+     "order": 2,
+     "dependsOnStepIds": [
+      "s1"
+     ],
+     "requiresHumanValidation": false
+    },
+    {
+     "id": "s3",
+     "agentId": "musique",
+     "capabilityId": "musique.adapt_set",
+     "order": 3,
+     "dependsOnStepIds": [
+      "s2"
+     ],
+     "requiresHumanValidation": false
+    },
+    {
+     "id": "s4",
+     "agentId": "communication",
+     "capabilityId": "communication.draft_notice",
+     "order": 4,
+     "dependsOnStepIds": [
+      "s3"
+     ],
+     "requiresHumanValidation": true
+    }
+   ],
+   "expectedOutcome": "Cadran 24h cohérent sans rupture de transition.",
+   "verificationRule": "Durées musicales ≥ temps de cocktail.",
+   "retryPolicy": "Rejeu manuel sûr.",
+   "maxSteps": 8,
+   "runCount": 0,
+   "history": []
+  },
+  {
+   "id": "f-seating-issue",
+   "name": "Problème de placement",
+   "description": "Détecte les invités confirmés sans siège ou les surcharges et rééquilibre les tables.",
+   "enabled": true,
+   "origin": "bibliotheque",
+   "trigger": {
+    "kind": "event",
+    "label": "Invité confirmé sans table ou table pleine"
+   },
+   "conditions": [
+    "Capacité salle respectée (80 max)"
+   ],
+   "agents": [
+    "placement",
+    "invites",
+    "securite"
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "agentId": "invites",
+     "capabilityId": "invites.update_rsvp",
+     "order": 1,
+     "dependsOnStepIds": [],
+     "requiresHumanValidation": false
+    },
+    {
+     "id": "s2",
+     "agentId": "placement",
+     "capabilityId": "placement.rebalance_tables",
+     "order": 2,
+     "dependsOnStepIds": [
+      "s1"
+     ],
+     "requiresHumanValidation": false
+    },
+    {
+     "id": "s3",
+     "agentId": "securite",
+     "capabilityId": "securite.audit_gates",
+     "order": 3,
+     "dependsOnStepIds": [
+      "s2"
+     ],
+     "requiresHumanValidation": false
+    }
+   ],
+   "expectedOutcome": "Chaque invité confirmé dispose d’une place validée.",
+   "verificationRule": "Aucun siège en double.",
+   "retryPolicy": "Idempotent.",
+   "maxSteps": 8,
+   "runCount": 0,
+   "history": []
+  },
+  {
+   "id": "f-bad-weather",
+   "name": "Météo défavorable (Plan B)",
+   "description": "Prépare le repli vers l’Orangerie et vérifie les accès, la sonorisation et les annonces.",
+   "enabled": true,
+   "origin": "bibliotheque",
+   "trigger": {
+    "kind": "manual",
+    "label": "Alerte pluie / orage sur Mont Noir"
+   },
+   "conditions": [
+    "Zone Orangerie disponible"
+   ],
+   "agents": [
+    "planning",
+    "logistique",
+    "musique",
+    "prestataires",
+    "communication"
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "agentId": "planning",
+     "capabilityId": "planning.activate_plan_b",
+     "order": 1,
+     "dependsOnStepIds": [],
+     "requiresHumanValidation": true
+    },
+    {
+     "id": "s2",
+     "agentId": "logistique",
+     "capabilityId": "logistique.check_dependencies",
+     "order": 2,
+     "dependsOnStepIds": [
+      "s1"
+     ],
+     "requiresHumanValidation": false
+    },
+    {
+     "id": "s3",
+     "agentId": "musique",
+     "capabilityId": "musique.adapt_set",
+     "order": 3,
+     "dependsOnStepIds": [
+      "s2"
+     ],
+     "requiresHumanValidation": false
+    },
+    {
+     "id": "s4",
+     "agentId": "prestataires",
+     "capabilityId": "prestataires.prepare_update",
+     "order": 4,
+     "dependsOnStepIds": [
+      "s3"
+     ],
+     "requiresHumanValidation": false
+    },
+    {
+     "id": "s5",
+     "agentId": "communication",
+     "capabilityId": "communication.draft_notice",
+     "order": 5,
+     "dependsOnStepIds": [
+      "s4"
+     ],
+     "requiresHumanValidation": true
+    }
+   ],
+   "expectedOutcome": "Repli simulé prêt à être confirmé par les mariés.",
+   "verificationRule": "Validation humaine obligatoire avant toute communication.",
+   "retryPolicy": "Repli réversible.",
+   "maxSteps": 8,
+   "runCount": 0,
+   "history": []
+  },
+  {
+   "id": "f-vendor-coord",
+   "name": "Coordination des prestataires",
+   "description": "Croise les confirmations, contrats, logistique et horaires en une passe de contrôle.",
+   "enabled": true,
+   "origin": "bibliotheque",
+   "trigger": {
+    "kind": "schedule",
+    "label": "Point de contrôle hebdomadaire (simulé)"
+   },
+   "conditions": [
+    "6 prestataires actifs"
+   ],
+   "agents": [
+    "prestataires",
+    "contrats",
+    "logistique",
+    "souvenirs"
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "agentId": "prestataires",
+     "capabilityId": "prestataires.prepare_update",
+     "order": 1,
+     "dependsOnStepIds": [],
+     "requiresHumanValidation": false
+    },
+    {
+     "id": "s2",
+     "agentId": "contrats",
+     "capabilityId": "contrats.check_deadlines",
+     "order": 2,
+     "dependsOnStepIds": [
+      "s1"
+     ],
+     "requiresHumanValidation": false
+    },
+    {
+     "id": "s3",
+     "agentId": "logistique",
+     "capabilityId": "logistique.check_dependencies",
+     "order": 3,
+     "dependsOnStepIds": [
+      "s2"
+     ],
+     "requiresHumanValidation": false
+    },
+    {
+     "id": "s4",
+     "agentId": "souvenirs",
+     "capabilityId": "souvenirs.log_event",
+     "order": 4,
+     "dependsOnStepIds": [
+      "s3"
+     ],
+     "requiresHumanValidation": false
+    }
+   ],
+   "expectedOutcome": "Synthèse de coordination enregistrée dans la mémoire locale.",
+   "verificationRule": "Tous les contrats non signés remontés.",
+   "retryPolicy": "0 € IA — exécution locale.",
+   "maxSteps": 8,
+   "runCount": 0,
+   "history": []
+  }
+ ],
+ "edition": "AIME-26-2026-12-27",
+ "planches": [
+  {
+   "id": "cadran",
+   "position": 1,
+   "rubrique": "Architecture",
+   "nom": "Cadran",
+   "titre": "Cadran architectural",
+   "source": "wedding/Wheel.tsx · wedding/DayDial.tsx · scene/crown.ts · agentic/engine/radial.ts",
+   "constat": "Wheel et Jour J génèrent la même échelle de 144 pas, mais à deux rayons différents. Conserver les deux usages de generateCrownTicks. Le cadran mariage place les instruments à 400 sur 1 000, et non au rayon générique de 334."
+  },
+  {
+   "id": "capsule",
+   "position": 2,
+   "rubrique": "Architecture",
+   "nom": "Capsule AI + ME",
+   "titre": "Capsule AI + ME",
+   "source": "components/Capsule.tsx · reference/circle.js · scene/viewer.ts",
+   "constat": "La face AI + ME est vectorielle. Le modèle en volume ne contient que cinq pièces du cœur. Le bouton + est une surimpression, pas une sixième pièce. Ne pas extrapoler le dos des modules latéraux."
+  },
+  {
+   "id": "couches",
+   "position": 3,
+   "rubrique": "Architecture",
+   "nom": "Couches",
+   "titre": "Couches de la capsule",
+   "source": "capsules/Circles.tsx · capsules/Strata.tsx · capsules/levels.ts",
+   "constat": "Les trois piles portent 5, 6 et 5 couches. Les raccourcis supplémentaires des cadrans AI et ME ne sont pas de nouvelles couches. Les deux rendus lisent les mêmes définitions."
+  },
+  {
+   "id": "flux",
+   "position": 4,
+   "rubrique": "Architecture",
+   "nom": "CIRCLE +",
+   "titre": "Flux de CIRCLE +",
+   "source": "capsules/Circuit.tsx · capsules/circle.ts · capsules/model.ts",
+   "constat": "Distinguer les champs autorisés des conséquences calculées. Un créneau photo peut concerner Souvenirs sans transmettre de photographie. Réutiliser coordinate et les seules fiches de démonstration."
+  },
+  {
+   "id": "fondations",
+   "position": 5,
+   "rubrique": "Langage graphique",
+   "nom": "Fondations",
+   "titre": "Fondations graphiques",
+   "source": "agentic/design/tokens.ts · index.css · wedding/brief/book.css · design-system/reference.ts",
+   "constat": "Les dégradés du récit, les finitions du Studio et les couleurs des alertes ont des fonctions différentes. Le laboratoire isole les six traits et ne prélève que les quatre couleurs fondatrices dans AIME_COLORS."
+  },
+  {
+   "id": "pictogrammes",
+   "position": 6,
+   "rubrique": "Langage graphique",
+   "nom": "Pictogrammes",
+   "titre": "Pictogrammes horlogers",
+   "source": "components/ToolIcon.tsx · wedding/brief/Sections.tsx · atelier/catalogue.ts · reference/registry.js",
+   "constat": "Le calendrier et le portefeuille sont partagés avec les métiers. La clé anglaise représente à la fois la faculté Exécuter et le métier Artisanat. Conserver leurs libellés distincts. Tables garde ses quatre cercles dans un unique tracé partagé."
+  },
+  {
+   "id": "rosace",
+   "position": 7,
+   "rubrique": "Langage graphique",
+   "nom": "Rosace",
+   "titre": "Rosace tissée",
+   "source": "components/Capsule.tsx · reference/circle.js · agentic/engine/radial.ts · wedding/brief/Board.tsx",
+   "constat": "Weave et la texture du cœur emploient 40 cercles. Le générateur radial générique en propose 30 et le raccourci du tableau en dessine 12. Ce sont des variantes, pas des substituts à la rosace officielle."
+  },
+  {
+   "id": "agents",
+   "position": 8,
+   "rubrique": "Système agentique",
+   "nom": "Agents",
+   "titre": "Agents et instruments",
+   "source": "agentic/data/demoWedding.ts · wedding/presentation.ts · lib/wedding/words.ts",
+   "constat": "Planning et Calendrier, Placement et Tables, Communication et Messages désignent les mêmes identifiants. La liste éditoriale WEDDING_INSTRUMENTS n’est pas l’ordre du cadran. AGENT_ORDER fait foi."
+  },
+  {
+   "id": "capacites",
+   "position": 9,
+   "rubrique": "Système agentique",
+   "nom": "Capacités",
+   "titre": "Registre des capacités",
+   "source": "agentic/engine/capabilities.ts · agentic/engine/axes.ts · atelier/catalogue.ts",
+   "constat": "Une faculté et un métier peuvent désigner la même opération. Une dépendance ne donne pas de permission. Les connecteurs bloqués restent distincts des simulations. Mémoire vivante et Point zéro ne sont pas des étapes composables."
+  },
+  {
+   "id": "formules",
+   "position": 10,
+   "rubrique": "Système agentique",
+   "nom": "Formules",
+   "titre": "Formules AIME®",
+   "source": "agentic/data/initialFormulas.ts · agentic/engine/formulaEngine.ts · atelier/formules.ts",
+   "constat": "Retard d’un prestataire et Changement de programme partagent quatre opérations dans le même ordre. Leurs déclencheurs et leurs règles de vérification diffèrent. Conserver les deux modèles et réutiliser les opérations, sans les exécuter en mode réel."
+  },
+  {
+   "id": "moteurs",
+   "position": 11,
+   "rubrique": "Système agentique",
+   "nom": "Moteurs",
+   "titre": "Moteurs et transversalités",
+   "source": "agentic/engine/collectiveMemory.ts · agentic/engine/capabilities.ts · atelier/prism.ts",
+   "constat": "Les dépendances déclarées d’un agent ne sont pas le graphe d’impact des données. Le Prisme, le jumeau, Convergence et le suivi supervisé réemploient des opérations existantes. Ne pas créer de deuxième graphe métier."
+  },
+  {
+   "id": "audit",
+   "position": 12,
+   "rubrique": "Révision",
+   "nom": "Audit du système",
+   "titre": "Audit du système",
+   "source": "design-system/reference.ts · tests/systeme.py",
+   "constat": "Ces contrôles vérifient les clés, les angles, les références et les modèles livrés. Avant de généraliser le dessin à l’encre noire sur fond blanc, il reste à valider la direction artistique et à tester la lisibilité sur les appareils cibles."
+  }
+ ],
+ "instruments": [
+  {
+   "id": "planning",
+   "label": "Calendrier",
+   "icon": "CalendarDays",
+   "angle": -90
+  },
+  {
+   "id": "invites",
+   "label": "Invités",
+   "icon": "UsersRound",
+   "angle": -60
+  },
+  {
+   "id": "placement",
+   "label": "Tables",
+   "icon": "4 cercles",
+   "angle": -30
+  },
+  {
+   "id": "budget",
+   "label": "Budget",
+   "icon": "Wallet",
+   "angle": 0
+  },
+  {
+   "id": "cagnotte",
+   "label": "Cagnotte",
+   "icon": "Gift",
+   "angle": 30
+  },
+  {
+   "id": "prestataires",
+   "label": "Prestataires",
+   "icon": "Handshake",
+   "angle": 60
+  },
+  {
+   "id": "contrats",
+   "label": "Contrats",
+   "icon": "FileCheck2",
+   "angle": 90
+  },
+  {
+   "id": "logistique",
+   "label": "Logistique",
+   "icon": "Route",
+   "angle": 120
+  },
+  {
+   "id": "musique",
+   "label": "Musique",
+   "icon": "Music",
+   "angle": 150
+  },
+  {
+   "id": "communication",
+   "label": "Messages",
+   "icon": "MessageCircle",
+   "angle": 180
+  },
+  {
+   "id": "souvenirs",
+   "label": "Souvenirs",
+   "icon": "Camera",
+   "angle": 210
+  },
+  {
+   "id": "securite",
+   "label": "Sécurité",
+   "icon": "ShieldCheck",
+   "angle": 240
+  }
+ ],
+ "couches": {
+  "AI": [
+   "Talents",
+   "Services",
+   "Compétences",
+   "Formules",
+   "Possibilités"
+  ],
+  "+": [
+   "Organisation",
+   "Calendrier",
+   "Connexions",
+   "Projets",
+   "Simulations",
+   "Décisions"
+  ],
+  "ME": [
+   "Identité",
+   "Parcours",
+   "Acquis",
+   "Documents",
+   "Préférences"
+  ]
+ },
+ "couleurs": [
+  "#61E9C8",
+  "#50BFFF",
+  "#B5A2FF",
+  "#F68BC9"
+ ],
+ "rosace": {
+  "count": 40,
+  "center": [
+   588,
+   380
+  ],
+  "orbit": 30,
+  "radius": 78,
+  "stroke": 1.2
+ },
+ "controles": [
+  {
+   "repas": 100,
+   "tables": 13,
+   "previsionEUR": 27900,
+   "engageEUR": 23980,
+   "confirmes": 72
+  },
+  {
+   "saxEUR": [
+    650,
+    850
+   ],
+   "totalEUR": 25480,
+   "depassementEUR": 480
+  }
+ ],
+ "profils": [
+  {
+   "id": "mariage",
+   "metier": "Mariage",
+   "objectif": "Organiser une réception et accompagner les invités",
+   "roles": [
+    "Mariés",
+    "Invités",
+    "Prestataires"
+   ],
+   "public": [
+    "Accueil",
+    "Programme",
+    "Réponse",
+    "Accès",
+    "Souvenirs"
+   ],
+   "prive": "Budget, contrats, placement, suivi des réponses, Jour J",
+   "entrees": [
+    "effectif",
+    "places",
+    "tarif",
+    "plafond",
+    "moments",
+    "réponses"
+   ],
+   "radiaux": [
+    "R01",
+    "R07",
+    "R08",
+    "R14"
+   ],
+   "formule": {
+    "id": "C22592",
+    "goals": [
+     "atelier.visuel",
+     "atelier.annuaire",
+     "atelier.repas",
+     "atelier.programme"
+    ],
+    "steps": [
+     "atelier.intention",
+     "atelier.visuel",
+     "atelier.annuaire",
+     "atelier.repas",
+     "atelier.programme",
+     "atelier.dossier"
+    ],
+    "dependencies": [
+     [],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      2,
+      3,
+      4,
+      5,
+      1
+     ]
+    ]
+   },
+   "recette": "Passer de 80 à 100 repas donne 13 tables et 14 500 € à 145 €. Les confirmations restent inchangées.",
+   "statut": "Spécification de site à réaliser",
+   "contenu_exclu": "Toutes les rubriques sans rapport avec le métier. Aucune donnée privée dans le HTML public.",
+   "instruments": [
+    "planning",
+    "invites",
+    "placement",
+    "budget",
+    "cagnotte",
+    "prestataires",
+    "contrats",
+    "logistique",
+    "musique",
+    "communication",
+    "souvenirs",
+    "securite"
+   ],
+   "consigne": "Crée un site AIME® spécialisé en mariage. Sa mission est la suivante. Organiser une réception et accompagner les invités.\nPrésente une navigation limitée à Accueil, Programme, Réponse, Accès, Souvenirs. Sépare les rôles Mariés / Invités / Prestataires. Réserve à l’espace privé les fonctions suivantes. Budget, contrats, placement, suivi des réponses, Jour J.\nDemande seulement les entrées utiles parmi effectif, places, tarif, plafond, moments, réponses. Réutilise les pictogrammes et les géométries du kit. Ne montre jamais le catalogue complet du laboratoire sur le site final.\nUtilise les radiaux R01, R07, R08, R14 selon le contexte. Retire les valeurs illustratives et branche les données autorisées. Conserve une alternative en liste. Sur mobile, une colonne et un inspecteur repliable.\nDistingue cérémonie, cocktail, dîner, bal et retours. Applique les règles des planches 31–33 et 77–78. Vérifie les neuf modèles mariage pour les seuls cas pertinents.\nExamine la composition C22592. Il s’agit d’un chemin de préparation locale, pas du moteur complet du site. N’ajoute aucune intégration externe implicite.\nTeste le cas suivant. Passer de 80 à 100 repas donne 13 tables et 14 500 € à 145 €. Les confirmations restent inchangées."
+  },
+  {
+   "id": "organisation",
+   "metier": "Organisation",
+   "objectif": "Coordonner une équipe sur une journée",
+   "roles": [
+    "Coordinateur",
+    "Intervenant"
+   ],
+   "public": [
+    "Programme",
+    "Lieux",
+    "Équipe"
+   ],
+   "prive": "Dépendances, chevauchements et contacts",
+   "entrees": [
+    "date",
+    "lieu",
+    "durée",
+    "responsables"
+   ],
+   "radiaux": [
+    "R02",
+    "R11",
+    "R18"
+   ],
+   "formule": {
+    "id": "C18432",
+    "goals": [
+     "atelier.annuaire",
+     "atelier.programme"
+    ],
+    "steps": [
+     "atelier.intention",
+     "atelier.annuaire",
+     "atelier.programme",
+     "atelier.dossier"
+    ],
+    "dependencies": [
+     [],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      2,
+      3,
+      1
+     ]
+    ]
+   },
+   "recette": "Un intervenant indisponible déclenche une alerte sans réaffectation automatique.",
+   "statut": "Spécification de site à réaliser",
+   "contenu_exclu": "Toutes les rubriques sans rapport avec le métier. Aucune donnée privée dans le HTML public.",
+   "instruments": [
+    "planning",
+    "prestataires",
+    "souvenirs",
+    "musique"
+   ],
+   "consigne": "Crée un site AIME® spécialisé en organisation. Sa mission est la suivante. Coordonner une équipe sur une journée.\nPrésente une navigation limitée à Programme, Lieux, Équipe. Sépare les rôles Coordinateur / Intervenant. Réserve à l’espace privé les fonctions suivantes. Dépendances, chevauchements et contacts.\nDemande seulement les entrées utiles parmi date, lieu, durée, responsables. Réutilise les pictogrammes et les géométries du kit. Ne montre jamais le catalogue complet du laboratoire sur le site final.\nUtilise les radiaux R02, R11, R18 selon le contexte. Retire les valeurs illustratives et branche les données autorisées. Conserve une alternative en liste. Sur mobile, une colonne et un inspecteur repliable.\nExclus le vocabulaire du mariage et tout scénario réservé au mariage. Ne suppose pas qu’un composant spécialisé est disponible pour ce métier.\nExamine la composition C18432. Il s’agit d’un chemin de préparation locale, pas du moteur complet du site. N’ajoute aucune intégration externe implicite.\nTeste le cas suivant. Un intervenant indisponible déclenche une alerte sans réaffectation automatique."
+  },
+  {
+   "id": "finances",
+   "metier": "Finances",
+   "objectif": "Relire le coût d’un projet",
+   "roles": [
+    "Gestionnaire",
+    "Lecteur autorisé"
+   ],
+   "public": [
+    "Présentation",
+    "Méthode",
+    "Contact"
+   ],
+   "prive": "Budget, dépenses, justificatifs",
+   "entrees": [
+    "plafond",
+    "engagements",
+    "montants payés"
+   ],
+   "radiaux": [
+    "R08",
+    "R23"
+   ],
+   "formule": {
+    "id": "C08448",
+    "goals": [
+     "atelier.cout",
+     "atelier.bilan"
+    ],
+    "steps": [
+     "atelier.intention",
+     "atelier.matieres",
+     "atelier.cout",
+     "atelier.bilan",
+     "atelier.dossier"
+    ],
+    "dependencies": [
+     [],
+     [
+      1
+     ],
+     [
+      2
+     ],
+     [
+      1
+     ],
+     [
+      3,
+      4,
+      1
+     ]
+    ]
+   },
+   "recette": "Un acompte inclus dans un engagement ne doit jamais augmenter le total engagé.",
+   "statut": "Spécification de site à réaliser",
+   "contenu_exclu": "Toutes les rubriques sans rapport avec le métier. Aucune donnée privée dans le HTML public.",
+   "instruments": [
+    "planning",
+    "logistique",
+    "budget",
+    "souvenirs"
+   ],
+   "consigne": "Crée un site AIME® spécialisé en finances. Sa mission est la suivante. Relire le coût d’un projet.\nPrésente une navigation limitée à Présentation, Méthode, Contact. Sépare les rôles Gestionnaire / Lecteur autorisé. Réserve à l’espace privé les fonctions suivantes. Budget, dépenses, justificatifs.\nDemande seulement les entrées utiles parmi plafond, engagements, montants payés. Réutilise les pictogrammes et les géométries du kit. Ne montre jamais le catalogue complet du laboratoire sur le site final.\nUtilise les radiaux R08, R23 selon le contexte. Retire les valeurs illustratives et branche les données autorisées. Conserve une alternative en liste. Sur mobile, une colonne et un inspecteur repliable.\nExclus le vocabulaire du mariage et tout scénario réservé au mariage. Ne suppose pas qu’un composant spécialisé est disponible pour ce métier.\nExamine la composition C08448. Il s’agit d’un chemin de préparation locale, pas du moteur complet du site. N’ajoute aucune intégration externe implicite.\nTeste le cas suivant. Un acompte inclus dans un engagement ne doit jamais augmenter le total engagé."
+  },
+  {
+   "id": "invites",
+   "metier": "Invités",
+   "objectif": "Préparer les invitations",
+   "roles": [
+    "Hôte",
+    "Destinataire"
+   ],
+   "public": [
+    "Invitation",
+    "Informations pratiques",
+    "Réponse"
+   ],
+   "prive": "Liste des invités et suivi des réponses",
+   "entrees": [
+    "invitation",
+    "capacité",
+    "statut",
+    "consentement"
+   ],
+   "radiaux": [
+    "R10",
+    "R14"
+   ],
+   "formule": {
+    "id": "C04160",
+    "goals": [
+     "atelier.visuel",
+     "atelier.repas"
+    ],
+    "steps": [
+     "atelier.intention",
+     "atelier.visuel",
+     "atelier.repas",
+     "atelier.dossier"
+    ],
+    "dependencies": [
+     [],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      2,
+      3,
+      1
+     ]
+    ]
+   },
+   "recette": "Un destinataire ne peut jamais consulter les autres réponses.",
+   "statut": "Spécification de site à réaliser",
+   "contenu_exclu": "Toutes les rubriques sans rapport avec le métier. Aucune donnée privée dans le HTML public.",
+   "instruments": [
+    "planning",
+    "communication",
+    "invites",
+    "souvenirs",
+    "budget",
+    "placement",
+    "prestataires"
+   ],
+   "consigne": "Crée un site AIME® spécialisé en invités. Sa mission est la suivante. Préparer les invitations.\nPrésente une navigation limitée à Invitation, Informations pratiques, Réponse. Sépare les rôles Hôte / Destinataire. Réserve à l’espace privé les fonctions suivantes. Liste des invités et suivi des réponses.\nDemande seulement les entrées utiles parmi invitation, capacité, statut, consentement. Réutilise les pictogrammes et les géométries du kit. Ne montre jamais le catalogue complet du laboratoire sur le site final.\nUtilise les radiaux R10, R14 selon le contexte. Retire les valeurs illustratives et branche les données autorisées. Conserve une alternative en liste. Sur mobile, une colonne et un inspecteur repliable.\nExclus le vocabulaire du mariage et tout scénario réservé au mariage. Ne suppose pas qu’un composant spécialisé est disponible pour ce métier.\nExamine la composition C04160. Il s’agit d’un chemin de préparation locale, pas du moteur complet du site. N’ajoute aucune intégration externe implicite.\nTeste le cas suivant. Un destinataire ne peut jamais consulter les autres réponses."
+  },
+  {
+   "id": "reception",
+   "metier": "Réception",
+   "objectif": "Évaluer une capacité de salle",
+   "roles": [
+    "Responsable de salle",
+    "Client"
+   ],
+   "public": [
+    "Espaces",
+    "Menus",
+    "Accès"
+   ],
+   "prive": "Capacité, tables et horaires",
+   "entrees": [
+    "places par table",
+    "effectif",
+    "prix unitaire"
+   ],
+   "radiaux": [
+    "R01",
+    "R14"
+   ],
+   "formule": {
+    "id": "C20480",
+    "goals": [
+     "atelier.repas",
+     "atelier.programme"
+    ],
+    "steps": [
+     "atelier.intention",
+     "atelier.repas",
+     "atelier.programme",
+     "atelier.dossier"
+    ],
+    "dependencies": [
+     [],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      2,
+      3,
+      1
+     ]
+    ]
+   },
+   "recette": "81 convives à 8 places nécessitent 11 tables.",
+   "statut": "Spécification de site à réaliser",
+   "contenu_exclu": "Toutes les rubriques sans rapport avec le métier. Aucune donnée privée dans le HTML public.",
+   "instruments": [
+    "planning",
+    "invites",
+    "souvenirs",
+    "budget",
+    "placement",
+    "prestataires",
+    "musique"
+   ],
+   "consigne": "Crée un site AIME® spécialisé en réception. Sa mission est la suivante. Évaluer une capacité de salle.\nPrésente une navigation limitée à Espaces, Menus, Accès. Sépare les rôles Responsable de salle / Client. Réserve à l’espace privé les fonctions suivantes. Capacité, tables et horaires.\nDemande seulement les entrées utiles parmi places par table, effectif, prix unitaire. Réutilise les pictogrammes et les géométries du kit. Ne montre jamais le catalogue complet du laboratoire sur le site final.\nUtilise les radiaux R01, R14 selon le contexte. Retire les valeurs illustratives et branche les données autorisées. Conserve une alternative en liste. Sur mobile, une colonne et un inspecteur repliable.\nExclus le vocabulaire du mariage et tout scénario réservé au mariage. Ne suppose pas qu’un composant spécialisé est disponible pour ce métier.\nExamine la composition C20480. Il s’agit d’un chemin de préparation locale, pas du moteur complet du site. N’ajoute aucune intégration externe implicite.\nTeste le cas suivant. 81 convives à 8 places nécessitent 11 tables."
+  },
+  {
+   "id": "gastronomie",
+   "metier": "Gastronomie",
+   "objectif": "Préparer un menu et ses achats",
+   "roles": [
+    "Chef",
+    "Client"
+   ],
+   "public": [
+    "Carte",
+    "Offre",
+    "Demande"
+   ],
+   "prive": "Fournitures, quantités et calcul de coût",
+   "entrees": [
+    "portions",
+    "ingrédients",
+    "unités",
+    "prix"
+   ],
+   "radiaux": [
+    "R08",
+    "R10"
+   ],
+   "formule": {
+    "id": "C01408",
+    "goals": [
+     "atelier.matieres",
+     "atelier.cout",
+     "atelier.fiche"
+    ],
+    "steps": [
+     "atelier.intention",
+     "atelier.matieres",
+     "atelier.cout",
+     "atelier.fiche",
+     "atelier.dossier"
+    ],
+    "dependencies": [
+     [],
+     [
+      1
+     ],
+     [
+      2
+     ],
+     [
+      1
+     ],
+     [
+      2,
+      3,
+      4,
+      1
+     ]
+    ]
+   },
+   "recette": "Ne pas additionner des grammes et des litres sous une même unité.",
+   "statut": "Spécification de site à réaliser",
+   "contenu_exclu": "Toutes les rubriques sans rapport avec le métier. Aucune donnée privée dans le HTML public.",
+   "instruments": [
+    "planning",
+    "logistique",
+    "budget",
+    "souvenirs"
+   ],
+   "consigne": "Crée un site AIME® spécialisé en gastronomie. Sa mission est la suivante. Préparer un menu et ses achats.\nPrésente une navigation limitée à Carte, Offre, Demande. Sépare les rôles Chef / Client. Réserve à l’espace privé les fonctions suivantes. Fournitures, quantités et calcul de coût.\nDemande seulement les entrées utiles parmi portions, ingrédients, unités, prix. Réutilise les pictogrammes et les géométries du kit. Ne montre jamais le catalogue complet du laboratoire sur le site final.\nUtilise les radiaux R08, R10 selon le contexte. Retire les valeurs illustratives et branche les données autorisées. Conserve une alternative en liste. Sur mobile, une colonne et un inspecteur repliable.\nExclus le vocabulaire du mariage et tout scénario réservé au mariage. Ne suppose pas qu’un composant spécialisé est disponible pour ce métier.\nExamine la composition C01408. Il s’agit d’un chemin de préparation locale, pas du moteur complet du site. N’ajoute aucune intégration externe implicite.\nTeste le cas suivant. Ne pas additionner des grammes et des litres sous une même unité."
+  },
+  {
+   "id": "musique",
+   "metier": "Musique",
+   "objectif": "Préparer une intervention de saxophone",
+   "roles": [
+    "Artiste",
+    "Organisateur"
+   ],
+   "public": [
+    "Portrait",
+    "Répertoire",
+    "Formules",
+    "Demande"
+   ],
+   "prive": "Agenda, conditions et fiche technique",
+   "entrees": [
+    "créneau",
+    "durée",
+    "équipement",
+    "tarif"
+   ],
+   "radiaux": [
+    "R06",
+    "R24"
+   ],
+   "formule": {
+    "id": "C19456",
+    "goals": [
+     "atelier.fiche",
+     "atelier.annuaire",
+     "atelier.programme"
+    ],
+    "steps": [
+     "atelier.intention",
+     "atelier.fiche",
+     "atelier.annuaire",
+     "atelier.programme",
+     "atelier.dossier"
+    ],
+    "dependencies": [
+     [],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      2,
+      3,
+      4,
+      1
+     ]
+    ]
+   },
+   "recette": "Deux créneaux incompatibles doivent être signalés avant toute proposition.",
+   "statut": "Spécification de site à réaliser",
+   "contenu_exclu": "Toutes les rubriques sans rapport avec le métier. Aucune donnée privée dans le HTML public.",
+   "instruments": [
+    "planning",
+    "logistique",
+    "prestataires",
+    "souvenirs",
+    "musique"
+   ],
+   "consigne": "Crée un site AIME® spécialisé en musique. Sa mission est la suivante. Préparer une intervention de saxophone.\nPrésente une navigation limitée à Portrait, Répertoire, Formules, Demande. Sépare les rôles Artiste / Organisateur. Réserve à l’espace privé les fonctions suivantes. Agenda, conditions et fiche technique.\nDemande seulement les entrées utiles parmi créneau, durée, équipement, tarif. Réutilise les pictogrammes et les géométries du kit. Ne montre jamais le catalogue complet du laboratoire sur le site final.\nUtilise les radiaux R06, R24 selon le contexte. Retire les valeurs illustratives et branche les données autorisées. Conserve une alternative en liste. Sur mobile, une colonne et un inspecteur repliable.\nExclus le vocabulaire du mariage et tout scénario réservé au mariage. Ne suppose pas qu’un composant spécialisé est disponible pour ce métier.\nExamine la composition C19456. Il s’agit d’un chemin de préparation locale, pas du moteur complet du site. N’ajoute aucune intégration externe implicite.\nTeste le cas suivant. Deux créneaux incompatibles doivent être signalés avant toute proposition."
+  },
+  {
+   "id": "image",
+   "metier": "Image",
+   "objectif": "Préparer une séance photo",
+   "roles": [
+    "Photographe",
+    "Client"
+   ],
+   "public": [
+    "Portfolio autorisé",
+    "Prestations",
+    "Contact"
+   ],
+   "prive": "Planning, droits et livrables",
+   "entrees": [
+    "durée",
+    "format",
+    "accord de diffusion"
+   ],
+   "radiaux": [
+    "R02",
+    "R16"
+   ],
+   "formule": {
+    "id": "C01600",
+    "goals": [
+     "atelier.visuel",
+     "atelier.sequence",
+     "atelier.fiche"
+    ],
+    "steps": [
+     "atelier.intention",
+     "atelier.visuel",
+     "atelier.sequence",
+     "atelier.fiche",
+     "atelier.dossier"
+    ],
+    "dependencies": [
+     [],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      2,
+      3,
+      4,
+      1
+     ]
+    ]
+   },
+   "recette": "Un accord sur l’horaire ne rend aucune photo publique.",
+   "statut": "Spécification de site à réaliser",
+   "contenu_exclu": "Toutes les rubriques sans rapport avec le métier. Aucune donnée privée dans le HTML public.",
+   "instruments": [
+    "planning",
+    "communication",
+    "logistique",
+    "souvenirs"
+   ],
+   "consigne": "Crée un site AIME® spécialisé en image. Sa mission est la suivante. Préparer une séance photo.\nPrésente une navigation limitée à Portfolio autorisé, Prestations, Contact. Sépare les rôles Photographe / Client. Réserve à l’espace privé les fonctions suivantes. Planning, droits et livrables.\nDemande seulement les entrées utiles parmi durée, format, accord de diffusion. Réutilise les pictogrammes et les géométries du kit. Ne montre jamais le catalogue complet du laboratoire sur le site final.\nUtilise les radiaux R02, R16 selon le contexte. Retire les valeurs illustratives et branche les données autorisées. Conserve une alternative en liste. Sur mobile, une colonne et un inspecteur repliable.\nExclus le vocabulaire du mariage et tout scénario réservé au mariage. Ne suppose pas qu’un composant spécialisé est disponible pour ce métier.\nExamine la composition C01600. Il s’agit d’un chemin de préparation locale, pas du moteur complet du site. N’ajoute aucune intégration externe implicite.\nTeste le cas suivant. Un accord sur l’horaire ne rend aucune photo publique."
+  },
+  {
+   "id": "decoration",
+   "metier": "Décoration",
+   "objectif": "Décliner un décor de table",
+   "roles": [
+    "Scénographe",
+    "Client"
+   ],
+   "public": [
+    "Collections",
+    "Inspirations",
+    "Demande"
+   ],
+   "prive": "Matériaux, quantités, montage",
+   "entrees": [
+    "dimensions",
+    "quantité",
+    "matières",
+    "délai"
+   ],
+   "radiaux": [
+    "R07",
+    "R11"
+   ],
+   "formule": {
+    "id": "C00960",
+    "goals": [
+     "atelier.visuel",
+     "atelier.matieres",
+     "atelier.cout",
+     "atelier.sequence"
+    ],
+    "steps": [
+     "atelier.intention",
+     "atelier.visuel",
+     "atelier.matieres",
+     "atelier.cout",
+     "atelier.sequence",
+     "atelier.dossier"
+    ],
+    "dependencies": [
+     [],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      3
+     ],
+     [
+      1
+     ],
+     [
+      2,
+      3,
+      4,
+      5,
+      1
+     ]
+    ]
+   },
+   "recette": "Recalculer les fournitures quand le nombre de tables change.",
+   "statut": "Spécification de site à réaliser",
+   "contenu_exclu": "Toutes les rubriques sans rapport avec le métier. Aucune donnée privée dans le HTML public.",
+   "instruments": [
+    "planning",
+    "communication",
+    "logistique",
+    "budget",
+    "souvenirs"
+   ],
+   "consigne": "Crée un site AIME® spécialisé en décoration. Sa mission est la suivante. Décliner un décor de table.\nPrésente une navigation limitée à Collections, Inspirations, Demande. Sépare les rôles Scénographe / Client. Réserve à l’espace privé les fonctions suivantes. Matériaux, quantités, montage.\nDemande seulement les entrées utiles parmi dimensions, quantité, matières, délai. Réutilise les pictogrammes et les géométries du kit. Ne montre jamais le catalogue complet du laboratoire sur le site final.\nUtilise les radiaux R07, R11 selon le contexte. Retire les valeurs illustratives et branche les données autorisées. Conserve une alternative en liste. Sur mobile, une colonne et un inspecteur repliable.\nExclus le vocabulaire du mariage et tout scénario réservé au mariage. Ne suppose pas qu’un composant spécialisé est disponible pour ce métier.\nExamine la composition C00960. Il s’agit d’un chemin de préparation locale, pas du moteur complet du site. N’ajoute aucune intégration externe implicite.\nTeste le cas suivant. Recalculer les fournitures quand le nombre de tables change."
+  },
+  {
+   "id": "mode",
+   "metier": "Mode et beauté",
+   "objectif": "Organiser essayages et créations",
+   "roles": [
+    "Créateur",
+    "Client"
+   ],
+   "public": [
+    "Créations",
+    "Services",
+    "Demande"
+   ],
+   "prive": "Mesures privées, étapes et fournitures",
+   "entrees": [
+    "quantité",
+    "mesures",
+    "rendez-vous"
+   ],
+   "radiaux": [
+    "R03",
+    "R24"
+   ],
+   "formule": {
+    "id": "C01664",
+    "goals": [
+     "atelier.matieres",
+     "atelier.sequence",
+     "atelier.fiche"
+    ],
+    "steps": [
+     "atelier.intention",
+     "atelier.matieres",
+     "atelier.sequence",
+     "atelier.fiche",
+     "atelier.dossier"
+    ],
+    "dependencies": [
+     [],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      2,
+      3,
+      4,
+      1
+     ]
+    ]
+   },
+   "recette": "Les mesures restent absentes du portfolio public.",
+   "statut": "Spécification de site à réaliser",
+   "contenu_exclu": "Toutes les rubriques sans rapport avec le métier. Aucune donnée privée dans le HTML public.",
+   "instruments": [
+    "planning",
+    "logistique",
+    "souvenirs"
+   ],
+   "consigne": "Crée un site AIME® spécialisé en mode et beauté. Sa mission est la suivante. Organiser essayages et créations.\nPrésente une navigation limitée à Créations, Services, Demande. Sépare les rôles Créateur / Client. Réserve à l’espace privé les fonctions suivantes. Mesures privées, étapes et fournitures.\nDemande seulement les entrées utiles parmi quantité, mesures, rendez-vous. Réutilise les pictogrammes et les géométries du kit. Ne montre jamais le catalogue complet du laboratoire sur le site final.\nUtilise les radiaux R03, R24 selon le contexte. Retire les valeurs illustratives et branche les données autorisées. Conserve une alternative en liste. Sur mobile, une colonne et un inspecteur repliable.\nExclus le vocabulaire du mariage et tout scénario réservé au mariage. Ne suppose pas qu’un composant spécialisé est disponible pour ce métier.\nExamine la composition C01664. Il s’agit d’un chemin de préparation locale, pas du moteur complet du site. N’ajoute aucune intégration externe implicite.\nTeste le cas suivant. Les mesures restent absentes du portfolio public."
+  },
+  {
+   "id": "artisanat",
+   "metier": "Artisanat",
+   "objectif": "Chiffrer une série de bougies",
+   "roles": [
+    "Artisan",
+    "Client"
+   ],
+   "public": [
+    "Collection",
+    "Personnalisation",
+    "Demande"
+   ],
+   "prive": "Fournitures, coût, cadence et fiche",
+   "entrees": [
+    "quantité",
+    "matières",
+    "tarifs",
+    "cadence"
+   ],
+   "radiaux": [
+    "R10",
+    "R18"
+   ],
+   "formule": {
+    "id": "C01792",
+    "goals": [
+     "atelier.cout",
+     "atelier.sequence",
+     "atelier.fiche"
+    ],
+    "steps": [
+     "atelier.intention",
+     "atelier.matieres",
+     "atelier.cout",
+     "atelier.sequence",
+     "atelier.fiche",
+     "atelier.dossier"
+    ],
+    "dependencies": [
+     [],
+     [
+      1
+     ],
+     [
+      2
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      3,
+      4,
+      5,
+      1
+     ]
+    ]
+   },
+   "recette": "20 pièces à 5 par jour exigent 4 jours. Un délai de 2 jours bloque la proposition.",
+   "statut": "Spécification de site à réaliser",
+   "contenu_exclu": "Toutes les rubriques sans rapport avec le métier. Aucune donnée privée dans le HTML public.",
+   "instruments": [
+    "planning",
+    "logistique",
+    "budget",
+    "souvenirs"
+   ],
+   "consigne": "Crée un site AIME® spécialisé en artisanat. Sa mission est la suivante. Chiffrer une série de bougies.\nPrésente une navigation limitée à Collection, Personnalisation, Demande. Sépare les rôles Artisan / Client. Réserve à l’espace privé les fonctions suivantes. Fournitures, coût, cadence et fiche.\nDemande seulement les entrées utiles parmi quantité, matières, tarifs, cadence. Réutilise les pictogrammes et les géométries du kit. Ne montre jamais le catalogue complet du laboratoire sur le site final.\nUtilise les radiaux R10, R18 selon le contexte. Retire les valeurs illustratives et branche les données autorisées. Conserve une alternative en liste. Sur mobile, une colonne et un inspecteur repliable.\nExclus le vocabulaire du mariage et tout scénario réservé au mariage. Ne suppose pas qu’un composant spécialisé est disponible pour ce métier.\nExamine la composition C01792. Il s’agit d’un chemin de préparation locale, pas du moteur complet du site. N’ajoute aucune intégration externe implicite.\nTeste le cas suivant. 20 pièces à 5 par jour exigent 4 jours. Un délai de 2 jours bloque la proposition."
+  },
+  {
+   "id": "digital",
+   "metier": "Création digitale",
+   "objectif": "Produire un support éditorial",
+   "roles": [
+    "Designer",
+    "Commanditaire"
+   ],
+   "public": [
+    "Portfolio",
+    "Formats",
+    "Demande"
+   ],
+   "prive": "Maquette, grille, validation",
+   "entrees": [
+    "titre",
+    "dimensions",
+    "couleur",
+    "quantité"
+   ],
+   "radiaux": [
+    "R11",
+    "R20"
+   ],
+   "formule": {
+    "id": "C01088",
+    "goals": [
+     "atelier.visuel",
+     "atelier.fiche"
+    ],
+    "steps": [
+     "atelier.intention",
+     "atelier.visuel",
+     "atelier.fiche",
+     "atelier.dossier"
+    ],
+    "dependencies": [
+     [],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      2,
+      3,
+      1
+     ]
+    ]
+   },
+   "recette": "Le texte utilisateur doit rester du texte dans le SVG. Contrôler le contraste.",
+   "statut": "Spécification de site à réaliser",
+   "contenu_exclu": "Toutes les rubriques sans rapport avec le métier. Aucune donnée privée dans le HTML public.",
+   "instruments": [
+    "planning",
+    "communication",
+    "logistique",
+    "souvenirs"
+   ],
+   "consigne": "Crée un site AIME® spécialisé en création digitale. Sa mission est la suivante. Produire un support éditorial.\nPrésente une navigation limitée à Portfolio, Formats, Demande. Sépare les rôles Designer / Commanditaire. Réserve à l’espace privé les fonctions suivantes. Maquette, grille, validation.\nDemande seulement les entrées utiles parmi titre, dimensions, couleur, quantité. Réutilise les pictogrammes et les géométries du kit. Ne montre jamais le catalogue complet du laboratoire sur le site final.\nUtilise les radiaux R11, R20 selon le contexte. Retire les valeurs illustratives et branche les données autorisées. Conserve une alternative en liste. Sur mobile, une colonne et un inspecteur repliable.\nExclus le vocabulaire du mariage et tout scénario réservé au mariage. Ne suppose pas qu’un composant spécialisé est disponible pour ce métier.\nExamine la composition C01088. Il s’agit d’un chemin de préparation locale, pas du moteur complet du site. N’ajoute aucune intégration externe implicite.\nTeste le cas suivant. Le texte utilisateur doit rester du texte dans le SVG. Contrôler le contraste."
+  },
+  {
+   "id": "memoire",
+   "metier": "Mémoire et administration",
+   "objectif": "Constituer un dossier de parcours",
+   "roles": [
+    "Auteur",
+    "Lecteur invité"
+   ],
+   "public": [
+    "Récit autorisé",
+    "Chapitres choisis"
+   ],
+   "prive": "Brouillons, pièces et permissions",
+   "entrees": [
+    "titre",
+    "chapitre",
+    "choix de diffusion"
+   ],
+   "radiaux": [
+    "R16",
+    "R17"
+   ],
+   "formule": {
+    "id": "C03072",
+    "goals": [
+     "atelier.fiche",
+     "atelier.annuaire"
+    ],
+    "steps": [
+     "atelier.intention",
+     "atelier.fiche",
+     "atelier.annuaire",
+     "atelier.dossier"
+    ],
+    "dependencies": [
+     [],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      2,
+      3,
+      1
+     ]
+    ]
+   },
+   "recette": "Retirer un chapitre de la copie de lecture conserve l’original privé.",
+   "statut": "Spécification de site à réaliser",
+   "contenu_exclu": "Toutes les rubriques sans rapport avec le métier. Aucune donnée privée dans le HTML public.",
+   "instruments": [
+    "planning",
+    "logistique",
+    "prestataires",
+    "souvenirs"
+   ],
+   "consigne": "Crée un site AIME® spécialisé en mémoire et administration. Sa mission est la suivante. Constituer un dossier de parcours.\nPrésente une navigation limitée à Récit autorisé, Chapitres choisis. Sépare les rôles Auteur / Lecteur invité. Réserve à l’espace privé les fonctions suivantes. Brouillons, pièces et permissions.\nDemande seulement les entrées utiles parmi titre, chapitre, choix de diffusion. Réutilise les pictogrammes et les géométries du kit. Ne montre jamais le catalogue complet du laboratoire sur le site final.\nUtilise les radiaux R16, R17 selon le contexte. Retire les valeurs illustratives et branche les données autorisées. Conserve une alternative en liste. Sur mobile, une colonne et un inspecteur repliable.\nExclus le vocabulaire du mariage et tout scénario réservé au mariage. Ne suppose pas qu’un composant spécialisé est disponible pour ce métier.\nExamine la composition C03072. Il s’agit d’un chemin de préparation locale, pas du moteur complet du site. N’ajoute aucune intégration externe implicite.\nTeste le cas suivant. Retirer un chapitre de la copie de lecture conserve l’original privé."
+  }
+ ],
+ "chemins": [
+  {
+   "id": "repas",
+   "label": "Prévoir les repas, les tables et le coût",
+   "trade": "reception",
+   "intent": "Calculer les repas et les tables pour la réception",
+   "goals": [
+    "atelier.repas"
+   ],
+   "alternative": "Comparez un autre prix par convive ou une autre capacité par table. Confirmez la livraison avec le traiteur."
+  },
+  {
+   "id": "sax",
+   "label": "Trouver un créneau pour le saxophoniste",
+   "trade": "musique",
+   "intent": "Rechercher un saxophoniste et vérifier le programme",
+   "goals": [
+    "atelier.annuaire",
+    "atelier.programme"
+   ],
+   "alternative": "Essayez un autre créneau ou cherchez un musicien dans les talents déclarés."
+  },
+  {
+   "id": "papier",
+   "label": "Créer une invitation personnalisée",
+   "trade": "digital",
+   "intent": "Créer une invitation personnalisée",
+   "goals": [
+    "atelier.visuel"
+   ],
+   "alternative": "Utilisez un titre neutre ou modifiez le gabarit. Aucun destinataire n’est sélectionné."
+  },
+  {
+   "id": "artisan",
+   "label": "Estimer une commande et préparer la production",
+   "trade": "artisanat",
+   "intent": "Chiffrer une série artisanale, planifier les étapes et préparer la fiche technique",
+   "goals": [
+    "atelier.cout",
+    "atelier.sequence",
+    "atelier.fiche"
+   ],
+   "alternative": "Réduisez la quantité, revoyez la cadence ou préparez seulement la fiche. Aucun pilotage de machine."
+  },
+  {
+   "id": "besoins",
+   "label": "Trouver une compétence pour un projet",
+   "trade": "organisation",
+   "intent": "Rechercher un talent pour le projet",
+   "goals": [
+    "atelier.annuaire"
+   ],
+   "alternative": "Précisez le besoin ou activez dans AI un savoir-faire de ME. Un talent déclaré n’est pas une certification."
+  },
+  {
+   "id": "planning.shift_timeline",
+   "label": "Recalculer les créneaux horaires",
+   "trade": "organisation",
+   "intent": "Recalculer les créneaux horaires",
+   "goals": [
+    "planning.shift_timeline"
+   ],
+   "alternative": "Modifiez les paramètres ou retirez le résultat facultatif dans l’atelier."
+  },
+  {
+   "id": "budget.savings_plan",
+   "label": "Élaborer un plan d’économie",
+   "trade": "finances",
+   "intent": "Élaborer un plan d’économie",
+   "goals": [
+    "budget.savings_plan"
+   ],
+   "alternative": "Modifiez les paramètres ou retirez le résultat facultatif dans l’atelier."
+  },
+  {
+   "id": "cagnotte.collect_payment",
+   "label": "Encaisser un paiement réel (Stripe)",
+   "trade": "finances",
+   "intent": "Encaisser un paiement réel (Stripe)",
+   "goals": [
+    "cagnotte.collect_payment"
+   ],
+   "alternative": "Retirez cette action et préparez un document de travail local."
+  },
+  {
+   "id": "contrats.check_deadlines",
+   "label": "Vérifier les échéances documentaires",
+   "trade": "memoire",
+   "intent": "Vérifier les échéances documentaires",
+   "goals": [
+    "contrats.check_deadlines"
+   ],
+   "alternative": "Modifiez les paramètres ou retirez le résultat facultatif dans l’atelier."
+  },
+  {
+   "id": "contrats.esign",
+   "label": "Signature électronique contractuelle",
+   "trade": "memoire",
+   "intent": "Signature électronique contractuelle",
+   "goals": [
+    "contrats.esign"
+   ],
+   "alternative": "Retirez cette action et préparez un document de travail local."
+  },
+  {
+   "id": "communication.send_external",
+   "label": "Envoi réel Email / SMS (Resend)",
+   "trade": "invites",
+   "intent": "Envoi réel Email / SMS (Resend)",
+   "goals": [
+    "communication.send_external"
+   ],
+   "alternative": "Retirez cette action et préparez un document de travail local."
+  },
+  {
+   "id": "atelier.matieres",
+   "label": "Nomenclature et fournitures",
+   "trade": "artisanat",
+   "intent": "Nomenclature et fournitures",
+   "goals": [
+    "atelier.matieres"
+   ],
+   "alternative": "Modifiez les paramètres ou retirez le résultat facultatif dans l’atelier."
+  },
+  {
+   "id": "atelier.cout",
+   "label": "Chiffrage de la série",
+   "trade": "finances",
+   "intent": "Chiffrage de la série",
+   "goals": [
+    "atelier.cout"
+   ],
+   "alternative": "Modifiez les paramètres ou retirez le résultat facultatif dans l’atelier."
+  },
+  {
+   "id": "atelier.sequence",
+   "label": "Séquence de production",
+   "trade": "organisation",
+   "intent": "Séquence de production",
+   "goals": [
+    "atelier.sequence"
+   ],
+   "alternative": "Modifiez les paramètres ou retirez le résultat facultatif dans l’atelier."
+  },
+  {
+   "id": "atelier.fiche",
+   "label": "Fiche technique",
+   "trade": "organisation",
+   "intent": "Fiche technique",
+   "goals": [
+    "atelier.fiche"
+   ],
+   "alternative": "Modifiez les paramètres ou retirez le résultat facultatif dans l’atelier."
+  },
+  {
+   "id": "atelier.bilan",
+   "label": "Bilan du budget",
+   "trade": "finances",
+   "intent": "Bilan du budget",
+   "goals": [
+    "atelier.bilan"
+   ],
+   "alternative": "Modifiez les paramètres ou retirez le résultat facultatif dans l’atelier."
+  },
+  {
+   "id": "atelier.programme",
+   "label": "Programme des interventions",
+   "trade": "musique",
+   "intent": "Programme des interventions",
+   "goals": [
+    "atelier.programme"
+   ],
+   "alternative": "Modifiez les paramètres ou retirez le résultat facultatif dans l’atelier."
+  },
+  {
+   "id": "atelier.machine",
+   "label": "Fabrication physique",
+   "trade": "artisanat",
+   "intent": "Fabrication physique",
+   "goals": [
+    "atelier.machine"
+   ],
+   "alternative": "Retirez cette action et préparez un document de travail local."
+  },
+  {
+   "id": "atelier.commande",
+   "label": "Réservation ou commande réelle",
+   "trade": "organisation",
+   "intent": "Réservation ou commande réelle",
+   "goals": [
+    "atelier.commande"
+   ],
+   "alternative": "Retirez cette action et préparez un document de travail local."
+  }
+ ],
+ "formats": {
+  "invitation": {
+   "title": "Faire-part",
+   "w": 148,
+   "h": 210,
+   "unit": "mm",
+   "short": "A5 · Portrait"
+  },
+  "site": {
+   "title": "Site de mariage",
+   "w": 1280,
+   "h": 800,
+   "unit": "px",
+   "short": "Web · Adaptatif"
+  },
+  "menu": {
+   "title": "Menu",
+   "w": 99,
+   "h": 210,
+   "unit": "mm",
+   "short": "Menu long · Portrait"
+  },
+  "place": {
+   "title": "Marque-place",
+   "w": 90,
+   "h": 50,
+   "unit": "mm",
+   "short": "Carte de table"
+  },
+  "signaletique": {
+   "title": "Signalétique",
+   "w": 420,
+   "h": 594,
+   "unit": "mm",
+   "short": "A2 · Affiche"
+  },
+  "programme": {
+   "title": "Programme",
+   "w": 105,
+   "h": 210,
+   "unit": "mm",
+   "short": "Programme · Portrait"
+  },
+  "tables": {
+   "title": "Plan de table",
+   "w": 297,
+   "h": 210,
+   "unit": "mm",
+   "short": "A4 · Paysage"
+  },
+  "merci": {
+   "title": "Remerciements",
+   "w": 148,
+   "h": 105,
+   "unit": "mm",
+   "short": "A6 · Paysage"
+  },
+  "album": {
+   "title": "Album",
+   "w": 210,
+   "h": 210,
+   "unit": "mm",
+   "short": "Album · Carré"
+  }
+ },
+ "inventaire": {
+  "attempt": 21777,
+  "stats": {
+   "1": 12,
+   "2": 66,
+   "3": 220,
+   "4": 495,
+   "5": 792,
+   "6": 672
+  },
+  "rejected": {
+   "bloque": 16517,
+   "Huit étapes maximum. Retirez un résultat facultatif.": 3003
+  },
+  "goals": [
+   "planning.shift_timeline",
+   "budget.savings_plan",
+   "cagnotte.collect_payment",
+   "contrats.check_deadlines",
+   "contrats.esign",
+   "communication.send_external",
+   "atelier.visuel",
+   "atelier.matieres",
+   "atelier.cout",
+   "atelier.sequence",
+   "atelier.fiche",
+   "atelier.annuaire",
+   "atelier.repas",
+   "atelier.bilan",
+   "atelier.programme",
+   "atelier.machine",
+   "atelier.commande"
+  ],
+  "valid": 2257
+ },
+ "radiaux": [
+  {
+   "label": "Jour J",
+   "key": "R01",
+   "desc": "24 h · 144 graduations"
+  },
+  {
+   "label": "Quotidien",
+   "key": "R02",
+   "desc": "Rendez-vous · journée"
+  },
+  {
+   "label": "Hebdomadaire",
+   "key": "R03",
+   "desc": "7 jours · charge"
+  },
+  {
+   "label": "Mensuel",
+   "key": "R04",
+   "desc": "Dates · échéances"
+  },
+  {
+   "label": "Annuel",
+   "key": "R05",
+   "desc": "12 mois · saisons"
+  },
+  {
+   "label": "Musical",
+   "key": "R06",
+   "desc": "Tempo · mesures"
+  },
+  {
+   "label": "Événementiel",
+   "key": "R07",
+   "desc": "Scènes · programme"
+  },
+  {
+   "label": "Budget",
+   "key": "R08",
+   "desc": "Catégories · répartition"
+  },
+  {
+   "label": "Financement participatif",
+   "key": "R09",
+   "desc": "Collecte · objectif"
+  },
+  {
+   "label": "Progression",
+   "key": "R10",
+   "desc": "Étapes · avancement"
+  },
+  {
+   "label": "Projets",
+   "key": "R11",
+   "desc": "Jalons · livrables"
+  },
+  {
+   "label": "Famille",
+   "key": "R12",
+   "desc": "Personnes · liens"
+  },
+  {
+   "label": "Association",
+   "key": "R13",
+   "desc": "Membres · rôles"
+  },
+  {
+   "label": "Placement",
+   "key": "R14",
+   "desc": "Tables · invités"
+  },
+  {
+   "label": "Compétences",
+   "key": "R15",
+   "desc": "Axes · maîtrise"
+  },
+  {
+   "label": "Mémoire",
+   "key": "R16",
+   "desc": "Époques · souvenirs"
+  },
+  {
+   "label": "Convergence",
+   "key": "R17",
+   "desc": "Actions · centre"
+  },
+  {
+   "label": "Dépendances",
+   "key": "R18",
+   "desc": "Prérequis · relations"
+  },
+  {
+   "label": "12 univers",
+   "key": "R19",
+   "desc": "Navigation · 12 univers"
+  },
+  {
+   "label": "Composition",
+   "key": "R20",
+   "desc": "Capacités · résultat"
+  },
+  {
+   "label": "Point Zéro",
+   "key": "R21",
+   "desc": "Spirale · proportion"
+  },
+  {
+   "label": "Récurrences",
+   "key": "R22",
+   "desc": "Cycles · répétition"
+  },
+  {
+   "label": "Comparaison",
+   "key": "R23",
+   "desc": "Deux séries · écarts"
+  },
+  {
+   "label": "Disponibilité",
+   "key": "R24",
+   "desc": "Créneaux · disponibilité"
+  }
+ ],
+ "pictogrammes": [
+  {
+   "group": "instrument",
+   "id": "planning",
+   "label": "Calendrier",
+   "key": "instrument-planning"
+  },
+  {
+   "group": "instrument",
+   "id": "invites",
+   "label": "Invités",
+   "key": "instrument-invites"
+  },
+  {
+   "group": "instrument",
+   "id": "placement",
+   "label": "Tables",
+   "key": "instrument-placement"
+  },
+  {
+   "group": "instrument",
+   "id": "budget",
+   "label": "Budget",
+   "key": "instrument-budget"
+  },
+  {
+   "group": "instrument",
+   "id": "cagnotte",
+   "label": "Cagnotte",
+   "key": "instrument-cagnotte"
+  },
+  {
+   "group": "instrument",
+   "id": "prestataires",
+   "label": "Prestataires",
+   "key": "instrument-prestataires"
+  },
+  {
+   "group": "instrument",
+   "id": "contrats",
+   "label": "Contrats",
+   "key": "instrument-contrats"
+  },
+  {
+   "group": "instrument",
+   "id": "logistique",
+   "label": "Logistique",
+   "key": "instrument-logistique"
+  },
+  {
+   "group": "instrument",
+   "id": "musique",
+   "label": "Musique",
+   "key": "instrument-musique"
+  },
+  {
+   "group": "instrument",
+   "id": "communication",
+   "label": "Messages",
+   "key": "instrument-communication"
+  },
+  {
+   "group": "instrument",
+   "id": "souvenirs",
+   "label": "Souvenirs",
+   "key": "instrument-souvenirs"
+  },
+  {
+   "group": "instrument",
+   "id": "securite",
+   "label": "Sécurité",
+   "key": "instrument-securite"
+  },
+  {
+   "group": "couche",
+   "id": "talents",
+   "label": "Talents",
+   "key": "couche-talents"
+  },
+  {
+   "group": "couche",
+   "id": "services",
+   "label": "Services",
+   "key": "couche-services"
+  },
+  {
+   "group": "couche",
+   "id": "mobilisables",
+   "label": "Compétences",
+   "key": "couche-mobilisables"
+  },
+  {
+   "group": "couche",
+   "id": "formules",
+   "label": "Formules",
+   "key": "couche-formules"
+  },
+  {
+   "group": "couche",
+   "id": "possibilites",
+   "label": "Possibilités",
+   "key": "couche-possibilites"
+  },
+  {
+   "group": "couche",
+   "id": "organisation",
+   "label": "Organisation",
+   "key": "couche-organisation"
+  },
+  {
+   "group": "couche",
+   "id": "calendrier",
+   "label": "Calendrier",
+   "key": "couche-calendrier"
+  },
+  {
+   "group": "couche",
+   "id": "connexions",
+   "label": "Connexions",
+   "key": "couche-connexions"
+  },
+  {
+   "group": "couche",
+   "id": "projets",
+   "label": "Projets",
+   "key": "couche-projets"
+  },
+  {
+   "group": "couche",
+   "id": "simulations",
+   "label": "Simulations",
+   "key": "couche-simulations"
+  },
+  {
+   "group": "couche",
+   "id": "decisions",
+   "label": "Décisions",
+   "key": "couche-decisions"
+  },
+  {
+   "group": "couche",
+   "id": "identite",
+   "label": "Identité",
+   "key": "couche-identite"
+  },
+  {
+   "group": "couche",
+   "id": "parcours",
+   "label": "Parcours",
+   "key": "couche-parcours"
+  },
+  {
+   "group": "couche",
+   "id": "acquis",
+   "label": "Acquis",
+   "key": "couche-acquis"
+  },
+  {
+   "group": "couche",
+   "id": "documents",
+   "label": "Documents",
+   "key": "couche-documents"
+  },
+  {
+   "group": "couche",
+   "id": "preferences",
+   "label": "Préférences",
+   "key": "couche-preferences"
+  },
+  {
+   "group": "cognition",
+   "id": "observer",
+   "label": "Observer",
+   "key": "cognition-observer"
+  },
+  {
+   "group": "cognition",
+   "id": "comprendre",
+   "label": "Comprendre",
+   "key": "cognition-comprendre"
+  },
+  {
+   "group": "cognition",
+   "id": "rechercher",
+   "label": "Rechercher",
+   "key": "cognition-rechercher"
+  },
+  {
+   "group": "cognition",
+   "id": "connecter",
+   "label": "Connecter",
+   "key": "cognition-connecter"
+  },
+  {
+   "group": "cognition",
+   "id": "organiser",
+   "label": "Organiser",
+   "key": "cognition-organiser"
+  },
+  {
+   "group": "cognition",
+   "id": "calculer",
+   "label": "Calculer",
+   "key": "cognition-calculer"
+  },
+  {
+   "group": "cognition",
+   "id": "anticiper",
+   "label": "Anticiper",
+   "key": "cognition-anticiper"
+  },
+  {
+   "group": "cognition",
+   "id": "simuler",
+   "label": "Simuler",
+   "key": "cognition-simuler"
+  },
+  {
+   "group": "cognition",
+   "id": "verifier",
+   "label": "Vérifier",
+   "key": "cognition-verifier"
+  },
+  {
+   "group": "cognition",
+   "id": "executer",
+   "label": "Exécuter",
+   "key": "cognition-executer"
+  },
+  {
+   "group": "cognition",
+   "id": "creer",
+   "label": "Créer",
+   "key": "cognition-creer"
+  },
+  {
+   "group": "cognition",
+   "id": "memoriser",
+   "label": "Mémoriser",
+   "key": "cognition-memoriser"
+  },
+  {
+   "group": "metier",
+   "id": "organisation",
+   "label": "Organisation",
+   "key": "metier-organisation"
+  },
+  {
+   "group": "metier",
+   "id": "finances",
+   "label": "Finances",
+   "key": "metier-finances"
+  },
+  {
+   "group": "metier",
+   "id": "invites",
+   "label": "Invités",
+   "key": "metier-invites"
+  },
+  {
+   "group": "metier",
+   "id": "reception",
+   "label": "Réception",
+   "key": "metier-reception"
+  },
+  {
+   "group": "metier",
+   "id": "gastronomie",
+   "label": "Gastronomie",
+   "key": "metier-gastronomie"
+  },
+  {
+   "group": "metier",
+   "id": "musique",
+   "label": "Musique",
+   "key": "metier-musique"
+  },
+  {
+   "group": "metier",
+   "id": "image",
+   "label": "Image",
+   "key": "metier-image"
+  },
+  {
+   "group": "metier",
+   "id": "decoration",
+   "label": "Décoration",
+   "key": "metier-decoration"
+  },
+  {
+   "group": "metier",
+   "id": "mode",
+   "label": "Mode et beauté",
+   "key": "metier-mode"
+  },
+  {
+   "group": "metier",
+   "id": "artisanat",
+   "label": "Artisanat",
+   "key": "metier-artisanat"
+  },
+  {
+   "group": "metier",
+   "id": "digital",
+   "label": "Création digitale",
+   "key": "metier-digital"
+  },
+  {
+   "group": "metier",
+   "id": "memoire",
+   "label": "Mémoire et administration",
+   "key": "metier-memoire"
+  },
+  {
+   "group": "talent",
+   "id": "music",
+   "label": "Musique",
+   "key": "talent-music"
+  },
+  {
+   "group": "talent",
+   "id": "create",
+   "label": "Créativité",
+   "key": "talent-create"
+  },
+  {
+   "group": "talent",
+   "id": "organize",
+   "label": "Organisation",
+   "key": "talent-organize"
+  },
+  {
+   "group": "talent",
+   "id": "wedding",
+   "label": "Mariage",
+   "key": "talent-wedding"
+  },
+  {
+   "group": "talent",
+   "id": "lang",
+   "label": "Langues",
+   "key": "talent-lang"
+  },
+  {
+   "group": "talent",
+   "id": "learn",
+   "label": "Apprentissage",
+   "key": "talent-learn"
+  }
+ ],
+ "interface": [
+  "Archive",
+  "ArchiveRestore",
+  "ArrowDown",
+  "ArrowLeft",
+  "ArrowRight",
+  "ArrowUp",
+  "ArrowUpRight",
+  "BadgeCheck",
+  "BookOpen",
+  "Box",
+  "Boxes",
+  "BriefcaseBusiness",
+  "Bus",
+  "Calculator",
+  "CalendarClock",
+  "CalendarDays",
+  "Camera",
+  "ChartNoAxesColumn",
+  "Check",
+  "ChefHat",
+  "ChevronDown",
+  "ChevronLeft",
+  "ChevronRight",
+  "ChevronsRightLeft",
+  "CircleAlert",
+  "CircleCheck",
+  "CircleDot",
+  "CircleHelp",
+  "CirclePlay",
+  "ClipboardCheck",
+  "ClipboardList",
+  "Clock",
+  "Clock3",
+  "CloudRain",
+  "Coins",
+  "Compass",
+  "Component",
+  "ContactRound",
+  "Cpu",
+  "Disc3",
+  "Download",
+  "Expand",
+  "Eye",
+  "EyeOff",
+  "FileCheck2",
+  "FileDown",
+  "FileMusic",
+  "FilePlus2",
+  "FileText",
+  "Files",
+  "Flower2",
+  "Folder",
+  "FolderKanban",
+  "Gift",
+  "Grid2X2",
+  "HandHeart",
+  "Handshake",
+  "Headphones",
+  "Heart",
+  "HeartHandshake",
+  "History",
+  "Image",
+  "ImagePlus",
+  "Images",
+  "Info",
+  "KeyRound",
+  "Layers",
+  "Layers3",
+  "LayoutDashboard",
+  "LayoutGrid",
+  "Lightbulb",
+  "Link2",
+  "Link2Off",
+  "List",
+  "ListChecks",
+  "LoaderCircle",
+  "LockKeyhole",
+  "Mail",
+  "MailCheck",
+  "MapPin",
+  "Maximize",
+  "Maximize2",
+  "Menu",
+  "MessageCircle",
+  "MicVocal",
+  "Minimize",
+  "Minimize2",
+  "Minus",
+  "Mouse",
+  "MoveHorizontal",
+  "Music",
+  "Music2",
+  "Network",
+  "Orbit",
+  "PackageOpen",
+  "Palette",
+  "Pause",
+  "PenLine",
+  "PenTool",
+  "Pencil",
+  "Play",
+  "Plus",
+  "Printer",
+  "Radio",
+  "RefreshCw",
+  "RotateCcw",
+  "RotateCw",
+  "Route",
+  "Save",
+  "Scissors",
+  "Search",
+  "Settings2",
+  "Share2",
+  "ShieldCheck",
+  "SlidersHorizontal",
+  "Sparkles",
+  "Square",
+  "Star",
+  "Sun",
+  "Trash2",
+  "Triangle",
+  "TriangleAlert",
+  "Truck",
+  "Undo2",
+  "Upload",
+  "UserRound",
+  "Users",
+  "UsersRound",
+  "Utensils",
+  "Video",
+  "Volume2",
+  "Wallet",
+  "WandSparkles",
+  "Waypoints",
+  "Wine",
+  "Workflow",
+  "Wrench",
+  "X",
+  "ZoomIn",
+  "ZoomOut"
+ ],
+ "indicateurs": [
+  {
+   "id": "metric-planning",
+   "agentId": "planning",
+   "category": "avancement",
+   "label": "Séquences confirmées",
+   "valueLabel": "8/9",
+   "ratio": 89,
+   "formula": "séquences confirmées ÷ total séquences",
+   "source": "Mémoire collective · Planning"
+  },
+  {
+   "id": "metric-invites",
+   "agentId": "invites",
+   "category": "reponse",
+   "label": "Taux de réponse RSVP",
+   "valueLabel": "94% (75/80)",
+   "ratio": 94,
+   "formula": "(confirmés + déclinés) ÷ total invités",
+   "source": "Mémoire collective · Invités"
+  },
+  {
+   "id": "metric-placement",
+   "agentId": "placement",
+   "category": "avancement",
+   "label": "Invités confirmés placés",
+   "valueLabel": "72/72 (80 places)",
+   "ratio": 100,
+   "formula": "invités placés ÷ invités confirmés",
+   "source": "Mémoire collective · Tables & Invités"
+  },
+  {
+   "id": "metric-budget",
+   "agentId": "budget",
+   "category": "consommation",
+   "label": "Consommation budgétaire",
+   "valueLabel": "96% (23 980 €)",
+   "ratio": 96,
+   "formula": "montants engagés ÷ plafond validé",
+   "source": "Mémoire collective · Lignes budgétaires"
+  },
+  {
+   "id": "metric-cagnotte",
+   "agentId": "cagnotte",
+   "category": "couverture",
+   "label": "Couverture de l’objectif",
+   "valueLabel": "64% (5 100 €)",
+   "ratio": 64,
+   "formula": "contributions confirmées ÷ objectif cagnotte",
+   "source": "Mémoire collective · Contributions (simulées)"
+  },
+  {
+   "id": "metric-prestataires",
+   "agentId": "prestataires",
+   "category": "avancement",
+   "label": "Prestataires confirmés",
+   "valueLabel": "4/6",
+   "ratio": 67,
+   "formula": "prestataires confirmés ÷ total prestataires",
+   "source": "Mémoire collective · Prestataires"
+  },
+  {
+   "id": "metric-contrats",
+   "agentId": "contrats",
+   "category": "avancement",
+   "label": "Contrats signés",
+   "valueLabel": "2/5",
+   "ratio": 40,
+   "formula": "contrats signés ÷ total contrats",
+   "source": "Mémoire collective · Contrats"
+  },
+  {
+   "id": "metric-logistique",
+   "agentId": "logistique",
+   "category": "avancement",
+   "label": "Flux logistiques prêts",
+   "valueLabel": "3/4",
+   "ratio": 75,
+   "formula": "trajets prêts ÷ total trajets",
+   "source": "Mémoire collective · Logistique"
+  },
+  {
+   "id": "metric-musique",
+   "agentId": "musique",
+   "category": "couverture",
+   "label": "Couverture musicale",
+   "valueLabel": "4 séq. (8 h)",
+   "ratio": 100,
+   "formula": "durée programmée ÷ 8 h de réception",
+   "source": "Mémoire collective · Musique"
+  },
+  {
+   "id": "metric-communication",
+   "agentId": "communication",
+   "category": "avancement",
+   "label": "Messages envoyés",
+   "valueLabel": "1/2",
+   "ratio": 50,
+   "formula": "messages envoyés ÷ total brouillons",
+   "source": "Mémoire collective · Communication"
+  },
+  {
+   "id": "metric-souvenirs",
+   "agentId": "souvenirs",
+   "category": "couverture",
+   "label": "Souvenirs archivés",
+   "valueLabel": "5 média(s)",
+   "ratio": 42,
+   "formula": "médias collectés ÷ cible initiale (12)",
+   "source": "Mémoire collective · Souvenirs"
+  },
+  {
+   "id": "metric-securite",
+   "agentId": "securite",
+   "category": "conformite",
+   "label": "Conformité des contrôles",
+   "valueLabel": "4/5",
+   "ratio": 80,
+   "formula": "contrôles conformes ÷ total contrôles",
+   "source": "Mémoire collective · Sécurité"
+  }
+ ],
+ "associations": [
+  {
+   "ids": [
+    "wedding",
+    "organize"
+   ],
+   "title": "Profitez de votre mariage. Organisez le reste.",
+   "text": "Organisation structure les étapes pendant que Mariage rassemble les 12 instruments radiaux. Vous validez chaque décision importante."
+  },
+  {
+   "ids": [
+    "wedding",
+    "music"
+   ],
+   "title": "Donnez une musique à chaque souvenir.",
+   "text": "Associez chaque moment de la journée à son ambiance sonore, sans jamais mélanger vos fichiers personnels."
+  },
+  {
+   "ids": [
+    "music",
+    "create"
+   ],
+   "title": "Transformez vos inspirations en créations.",
+   "text": "Vos écoutes nourrissent vos brouillons et idées dans une Chain fluide entre AI et ME."
+  },
+  {
+   "ids": [
+    "lang",
+    "learn"
+   ],
+   "title": "Découvrez le monde à votre rythme.",
+   "text": "Combinez notes multilingues et suivi de progression pour apprendre en douceur, génération après génération."
+  },
+  {
+   "ids": [
+    "organize",
+    "learn"
+   ],
+   "title": "Faites grandir vos projets dans la durée.",
+   "text": "Des échéances claires et des jalons simples pour avancer sereinement."
+  },
+  {
+   "ids": [
+    "create",
+    "lang"
+   ],
+   "title": "Partagez vos idées au-delà des frontières.",
+   "text": "Structurez une création dans une langue et préparez-la pour vos proches partout dans le monde."
+  }
+ ]
+}

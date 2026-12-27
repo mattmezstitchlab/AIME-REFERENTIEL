@@ -1,0 +1,195 @@
+[
+  {
+    "id": "repas",
+    "label": "Prévoir les repas, les tables et le coût",
+    "trade": "reception",
+    "intent": "Calculer les repas et les tables pour la réception",
+    "goals": [
+      "atelier.repas"
+    ],
+    "alternative": "Comparez un autre prix par convive ou une autre capacité par table. Confirmez la livraison avec le traiteur."
+  },
+  {
+    "id": "sax",
+    "label": "Trouver un créneau pour le saxophoniste",
+    "trade": "musique",
+    "intent": "Rechercher un saxophoniste et vérifier le programme",
+    "goals": [
+      "atelier.annuaire",
+      "atelier.programme"
+    ],
+    "alternative": "Essayez un autre créneau ou cherchez un musicien dans les talents déclarés."
+  },
+  {
+    "id": "papier",
+    "label": "Créer une invitation personnalisée",
+    "trade": "digital",
+    "intent": "Créer une invitation personnalisée",
+    "goals": [
+      "atelier.visuel"
+    ],
+    "alternative": "Utilisez un titre neutre ou modifiez le gabarit. Aucun destinataire n’est sélectionné."
+  },
+  {
+    "id": "artisan",
+    "label": "Estimer une commande et préparer la production",
+    "trade": "artisanat",
+    "intent": "Chiffrer une série artisanale, planifier les étapes et préparer la fiche technique",
+    "goals": [
+      "atelier.cout",
+      "atelier.sequence",
+      "atelier.fiche"
+    ],
+    "alternative": "Réduisez la quantité, revoyez la cadence ou préparez seulement la fiche. Aucun pilotage de machine."
+  },
+  {
+    "id": "besoins",
+    "label": "Trouver une compétence pour un projet",
+    "trade": "organisation",
+    "intent": "Rechercher un talent pour le projet",
+    "goals": [
+      "atelier.annuaire"
+    ],
+    "alternative": "Précisez le besoin ou activez dans AI un savoir-faire de ME. Un talent déclaré n’est pas une certification."
+  },
+  {
+    "id": "planning.shift_timeline",
+    "label": "Recalculer les créneaux horaires",
+    "trade": "organisation",
+    "intent": "Recalculer les créneaux horaires",
+    "goals": [
+      "planning.shift_timeline"
+    ],
+    "alternative": "Modifiez les paramètres ou retirez le résultat facultatif dans l’atelier."
+  },
+  {
+    "id": "budget.savings_plan",
+    "label": "Élaborer un plan d’économie",
+    "trade": "finances",
+    "intent": "Élaborer un plan d’économie",
+    "goals": [
+      "budget.savings_plan"
+    ],
+    "alternative": "Modifiez les paramètres ou retirez le résultat facultatif dans l’atelier."
+  },
+  {
+    "id": "cagnotte.collect_payment",
+    "label": "Encaisser un paiement réel (Stripe)",
+    "trade": "finances",
+    "intent": "Encaisser un paiement réel (Stripe)",
+    "goals": [
+      "cagnotte.collect_payment"
+    ],
+    "alternative": "Retirez cette action et préparez un document de travail local."
+  },
+  {
+    "id": "contrats.check_deadlines",
+    "label": "Vérifier les échéances documentaires",
+    "trade": "memoire",
+    "intent": "Vérifier les échéances documentaires",
+    "goals": [
+      "contrats.check_deadlines"
+    ],
+    "alternative": "Modifiez les paramètres ou retirez le résultat facultatif dans l’atelier."
+  },
+  {
+    "id": "contrats.esign",
+    "label": "Signature électronique contractuelle",
+    "trade": "memoire",
+    "intent": "Signature électronique contractuelle",
+    "goals": [
+      "contrats.esign"
+    ],
+    "alternative": "Retirez cette action et préparez un document de travail local."
+  },
+  {
+    "id": "communication.send_external",
+    "label": "Envoi réel Email / SMS (Resend)",
+    "trade": "invites",
+    "intent": "Envoi réel Email / SMS (Resend)",
+    "goals": [
+      "communication.send_external"
+    ],
+    "alternative": "Retirez cette action et préparez un document de travail local."
+  },
+  {
+    "id": "atelier.matieres",
+    "label": "Nomenclature et fournitures",
+    "trade": "artisanat",
+    "intent": "Nomenclature et fournitures",
+    "goals": [
+      "atelier.matieres"
+    ],
+    "alternative": "Modifiez les paramètres ou retirez le résultat facultatif dans l’atelier."
+  },
+  {
+    "id": "atelier.cout",
+    "label": "Chiffrage de la série",
+    "trade": "finances",
+    "intent": "Chiffrage de la série",
+    "goals": [
+      "atelier.cout"
+    ],
+    "alternative": "Modifiez les paramètres ou retirez le résultat facultatif dans l’atelier."
+  },
+  {
+    "id": "atelier.sequence",
+    "label": "Séquence de production",
+    "trade": "organisation",
+    "intent": "Séquence de production",
+    "goals": [
+      "atelier.sequence"
+    ],
+    "alternative": "Modifiez les paramètres ou retirez le résultat facultatif dans l’atelier."
+  },
+  {
+    "id": "atelier.fiche",
+    "label": "Fiche technique",
+    "trade": "organisation",
+    "intent": "Fiche technique",
+    "goals": [
+      "atelier.fiche"
+    ],
+    "alternative": "Modifiez les paramètres ou retirez le résultat facultatif dans l’atelier."
+  },
+  {
+    "id": "atelier.bilan",
+    "label": "Bilan du budget",
+    "trade": "finances",
+    "intent": "Bilan du budget",
+    "goals": [
+      "atelier.bilan"
+    ],
+    "alternative": "Modifiez les paramètres ou retirez le résultat facultatif dans l’atelier."
+  },
+  {
+    "id": "atelier.programme",
+    "label": "Programme des interventions",
+    "trade": "musique",
+    "intent": "Programme des interventions",
+    "goals": [
+      "atelier.programme"
+    ],
+    "alternative": "Modifiez les paramètres ou retirez le résultat facultatif dans l’atelier."
+  },
+  {
+    "id": "atelier.machine",
+    "label": "Fabrication physique",
+    "trade": "artisanat",
+    "intent": "Fabrication physique",
+    "goals": [
+      "atelier.machine"
+    ],
+    "alternative": "Retirez cette action et préparez un document de travail local."
+  },
+  {
+    "id": "atelier.commande",
+    "label": "Réservation ou commande réelle",
+    "trade": "organisation",
+    "intent": "Réservation ou commande réelle",
+    "goals": [
+      "atelier.commande"
+    ],
+    "alternative": "Retirez cette action et préparez un document de travail local."
+  }
+]

@@ -1,0 +1,63 @@
+{
+ "id": "organisation",
+ "metier": "Organisation",
+ "objectif": "Coordonner une équipe sur une journée",
+ "roles": [
+  "Coordinateur",
+  "Intervenant"
+ ],
+ "public": [
+  "Programme",
+  "Lieux",
+  "Équipe"
+ ],
+ "prive": "Dépendances, chevauchements et contacts",
+ "entrees": [
+  "date",
+  "lieu",
+  "durée",
+  "responsables"
+ ],
+ "radiaux": [
+  "R02",
+  "R11",
+  "R18"
+ ],
+ "formule": {
+  "id": "C18432",
+  "goals": [
+   "atelier.annuaire",
+   "atelier.programme"
+  ],
+  "steps": [
+   "atelier.intention",
+   "atelier.annuaire",
+   "atelier.programme",
+   "atelier.dossier"
+  ],
+  "dependencies": [
+   [],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    2,
+    3,
+    1
+   ]
+  ]
+ },
+ "recette": "Un intervenant indisponible déclenche une alerte sans réaffectation automatique.",
+ "statut": "Spécification de site à réaliser",
+ "contenu_exclu": "Toutes les rubriques sans rapport avec le métier. Aucune donnée privée dans le HTML public.",
+ "instruments": [
+  "planning",
+  "prestataires",
+  "souvenirs",
+  "musique"
+ ],
+ "consigne": "Crée un site AIME® spécialisé en organisation. Sa mission est la suivante. Coordonner une équipe sur une journée.\nPrésente une navigation limitée à Programme, Lieux, Équipe. Sépare les rôles Coordinateur / Intervenant. Réserve à l’espace privé les fonctions suivantes. Dépendances, chevauchements et contacts.\nDemande seulement les entrées utiles parmi date, lieu, durée, responsables. Réutilise les pictogrammes et les géométries du kit. Ne montre jamais le catalogue complet du laboratoire sur le site final.\nUtilise les radiaux R02, R11, R18 selon le contexte. Retire les valeurs illustratives et branche les données autorisées. Conserve une alternative en liste. Sur mobile, une colonne et un inspecteur repliable.\nExclus le vocabulaire du mariage et tout scénario réservé au mariage. Ne suppose pas qu’un composant spécialisé est disponible pour ce métier.\nExamine la composition C18432. Il s’agit d’un chemin de préparation locale, pas du moteur complet du site. N’ajoute aucune intégration externe implicite.\nTeste le cas suivant. Un intervenant indisponible déclenche une alerte sans réaffectation automatique."
+}

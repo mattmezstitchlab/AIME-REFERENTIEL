@@ -1,0 +1,65 @@
+{
+ "id": "invites",
+ "metier": "Invités",
+ "objectif": "Préparer les invitations",
+ "roles": [
+  "Hôte",
+  "Destinataire"
+ ],
+ "public": [
+  "Invitation",
+  "Informations pratiques",
+  "Réponse"
+ ],
+ "prive": "Liste des invités et suivi des réponses",
+ "entrees": [
+  "invitation",
+  "capacité",
+  "statut",
+  "consentement"
+ ],
+ "radiaux": [
+  "R10",
+  "R14"
+ ],
+ "formule": {
+  "id": "C04160",
+  "goals": [
+   "atelier.visuel",
+   "atelier.repas"
+  ],
+  "steps": [
+   "atelier.intention",
+   "atelier.visuel",
+   "atelier.repas",
+   "atelier.dossier"
+  ],
+  "dependencies": [
+   [],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    2,
+    3,
+    1
+   ]
+  ]
+ },
+ "recette": "Un destinataire ne peut jamais consulter les autres réponses.",
+ "statut": "Spécification de site à réaliser",
+ "contenu_exclu": "Toutes les rubriques sans rapport avec le métier. Aucune donnée privée dans le HTML public.",
+ "instruments": [
+  "planning",
+  "communication",
+  "invites",
+  "souvenirs",
+  "budget",
+  "placement",
+  "prestataires"
+ ],
+ "consigne": "Crée un site AIME® spécialisé en invités. Sa mission est la suivante. Préparer les invitations.\nPrésente une navigation limitée à Invitation, Informations pratiques, Réponse. Sépare les rôles Hôte / Destinataire. Réserve à l’espace privé les fonctions suivantes. Liste des invités et suivi des réponses.\nDemande seulement les entrées utiles parmi invitation, capacité, statut, consentement. Réutilise les pictogrammes et les géométries du kit. Ne montre jamais le catalogue complet du laboratoire sur le site final.\nUtilise les radiaux R10, R14 selon le contexte. Retire les valeurs illustratives et branche les données autorisées. Conserve une alternative en liste. Sur mobile, une colonne et un inspecteur repliable.\nExclus le vocabulaire du mariage et tout scénario réservé au mariage. Ne suppose pas qu’un composant spécialisé est disponible pour ce métier.\nExamine la composition C04160. Il s’agit d’un chemin de préparation locale, pas du moteur complet du site. N’ajoute aucune intégration externe implicite.\nTeste le cas suivant. Un destinataire ne peut jamais consulter les autres réponses."
+}

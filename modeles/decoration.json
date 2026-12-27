@@ -1,0 +1,75 @@
+{
+ "id": "decoration",
+ "metier": "Décoration",
+ "objectif": "Décliner un décor de table",
+ "roles": [
+  "Scénographe",
+  "Client"
+ ],
+ "public": [
+  "Collections",
+  "Inspirations",
+  "Demande"
+ ],
+ "prive": "Matériaux, quantités, montage",
+ "entrees": [
+  "dimensions",
+  "quantité",
+  "matières",
+  "délai"
+ ],
+ "radiaux": [
+  "R07",
+  "R11"
+ ],
+ "formule": {
+  "id": "C00960",
+  "goals": [
+   "atelier.visuel",
+   "atelier.matieres",
+   "atelier.cout",
+   "atelier.sequence"
+  ],
+  "steps": [
+   "atelier.intention",
+   "atelier.visuel",
+   "atelier.matieres",
+   "atelier.cout",
+   "atelier.sequence",
+   "atelier.dossier"
+  ],
+  "dependencies": [
+   [],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    3
+   ],
+   [
+    1
+   ],
+   [
+    2,
+    3,
+    4,
+    5,
+    1
+   ]
+  ]
+ },
+ "recette": "Recalculer les fournitures quand le nombre de tables change.",
+ "statut": "Spécification de site à réaliser",
+ "contenu_exclu": "Toutes les rubriques sans rapport avec le métier. Aucune donnée privée dans le HTML public.",
+ "instruments": [
+  "planning",
+  "communication",
+  "logistique",
+  "budget",
+  "souvenirs"
+ ],
+ "consigne": "Crée un site AIME® spécialisé en décoration. Sa mission est la suivante. Décliner un décor de table.\nPrésente une navigation limitée à Collections, Inspirations, Demande. Sépare les rôles Scénographe / Client. Réserve à l’espace privé les fonctions suivantes. Matériaux, quantités, montage.\nDemande seulement les entrées utiles parmi dimensions, quantité, matières, délai. Réutilise les pictogrammes et les géométries du kit. Ne montre jamais le catalogue complet du laboratoire sur le site final.\nUtilise les radiaux R07, R11 selon le contexte. Retire les valeurs illustratives et branche les données autorisées. Conserve une alternative en liste. Sur mobile, une colonne et un inspecteur repliable.\nExclus le vocabulaire du mariage et tout scénario réservé au mariage. Ne suppose pas qu’un composant spécialisé est disponible pour ce métier.\nExamine la composition C00960. Il s’agit d’un chemin de préparation locale, pas du moteur complet du site. N’ajoute aucune intégration externe implicite.\nTeste le cas suivant. Recalculer les fournitures quand le nombre de tables change."
+}

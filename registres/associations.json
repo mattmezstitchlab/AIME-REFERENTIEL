@@ -1,0 +1,50 @@
+[
+  {
+    "ids": [
+      "wedding",
+      "organize"
+    ],
+    "title": "Profitez de votre mariage. Organisez le reste.",
+    "text": "Organisation structure les étapes pendant que Mariage rassemble les 12 instruments radiaux. Vous validez chaque décision importante."
+  },
+  {
+    "ids": [
+      "wedding",
+      "music"
+    ],
+    "title": "Donnez une musique à chaque souvenir.",
+    "text": "Associez chaque moment de la journée à son ambiance sonore, sans jamais mélanger vos fichiers personnels."
+  },
+  {
+    "ids": [
+      "music",
+      "create"
+    ],
+    "title": "Transformez vos inspirations en créations.",
+    "text": "Vos écoutes nourrissent vos brouillons et idées dans une Chain fluide entre AI et ME."
+  },
+  {
+    "ids": [
+      "lang",
+      "learn"
+    ],
+    "title": "Découvrez le monde à votre rythme.",
+    "text": "Combinez notes multilingues et suivi de progression pour apprendre en douceur, génération après génération."
+  },
+  {
+    "ids": [
+      "organize",
+      "learn"
+    ],
+    "title": "Faites grandir vos projets dans la durée.",
+    "text": "Des échéances claires et des jalons simples pour avancer sereinement."
+  },
+  {
+    "ids": [
+      "create",
+      "lang"
+    ],
+    "title": "Partagez vos idées au-delà des frontières.",
+    "text": "Structurez une création dans une langue et préparez-la pour vos proches partout dans le monde."
+  }
+]

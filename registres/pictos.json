@@ -1,0 +1,350 @@
+[
+  {
+    "group": "instrument",
+    "id": "planning",
+    "label": "Calendrier",
+    "key": "instrument-planning"
+  },
+  {
+    "group": "instrument",
+    "id": "invites",
+    "label": "Invités",
+    "key": "instrument-invites"
+  },
+  {
+    "group": "instrument",
+    "id": "placement",
+    "label": "Tables",
+    "key": "instrument-placement"
+  },
+  {
+    "group": "instrument",
+    "id": "budget",
+    "label": "Budget",
+    "key": "instrument-budget"
+  },
+  {
+    "group": "instrument",
+    "id": "cagnotte",
+    "label": "Cagnotte",
+    "key": "instrument-cagnotte"
+  },
+  {
+    "group": "instrument",
+    "id": "prestataires",
+    "label": "Prestataires",
+    "key": "instrument-prestataires"
+  },
+  {
+    "group": "instrument",
+    "id": "contrats",
+    "label": "Contrats",
+    "key": "instrument-contrats"
+  },
+  {
+    "group": "instrument",
+    "id": "logistique",
+    "label": "Logistique",
+    "key": "instrument-logistique"
+  },
+  {
+    "group": "instrument",
+    "id": "musique",
+    "label": "Musique",
+    "key": "instrument-musique"
+  },
+  {
+    "group": "instrument",
+    "id": "communication",
+    "label": "Messages",
+    "key": "instrument-communication"
+  },
+  {
+    "group": "instrument",
+    "id": "souvenirs",
+    "label": "Souvenirs",
+    "key": "instrument-souvenirs"
+  },
+  {
+    "group": "instrument",
+    "id": "securite",
+    "label": "Sécurité",
+    "key": "instrument-securite"
+  },
+  {
+    "group": "couche",
+    "id": "talents",
+    "label": "Talents",
+    "key": "couche-talents"
+  },
+  {
+    "group": "couche",
+    "id": "services",
+    "label": "Services",
+    "key": "couche-services"
+  },
+  {
+    "group": "couche",
+    "id": "mobilisables",
+    "label": "Compétences",
+    "key": "couche-mobilisables"
+  },
+  {
+    "group": "couche",
+    "id": "formules",
+    "label": "Formules",
+    "key": "couche-formules"
+  },
+  {
+    "group": "couche",
+    "id": "possibilites",
+    "label": "Possibilités",
+    "key": "couche-possibilites"
+  },
+  {
+    "group": "couche",
+    "id": "organisation",
+    "label": "Organisation",
+    "key": "couche-organisation"
+  },
+  {
+    "group": "couche",
+    "id": "calendrier",
+    "label": "Calendrier",
+    "key": "couche-calendrier"
+  },
+  {
+    "group": "couche",
+    "id": "connexions",
+    "label": "Connexions",
+    "key": "couche-connexions"
+  },
+  {
+    "group": "couche",
+    "id": "projets",
+    "label": "Projets",
+    "key": "couche-projets"
+  },
+  {
+    "group": "couche",
+    "id": "simulations",
+    "label": "Simulations",
+    "key": "couche-simulations"
+  },
+  {
+    "group": "couche",
+    "id": "decisions",
+    "label": "Décisions",
+    "key": "couche-decisions"
+  },
+  {
+    "group": "couche",
+    "id": "identite",
+    "label": "Identité",
+    "key": "couche-identite"
+  },
+  {
+    "group": "couche",
+    "id": "parcours",
+    "label": "Parcours",
+    "key": "couche-parcours"
+  },
+  {
+    "group": "couche",
+    "id": "acquis",
+    "label": "Acquis",
+    "key": "couche-acquis"
+  },
+  {
+    "group": "couche",
+    "id": "documents",
+    "label": "Documents",
+    "key": "couche-documents"
+  },
+  {
+    "group": "couche",
+    "id": "preferences",
+    "label": "Préférences",
+    "key": "couche-preferences"
+  },
+  {
+    "group": "cognition",
+    "id": "observer",
+    "label": "Observer",
+    "key": "cognition-observer"
+  },
+  {
+    "group": "cognition",
+    "id": "comprendre",
+    "label": "Comprendre",
+    "key": "cognition-comprendre"
+  },
+  {
+    "group": "cognition",
+    "id": "rechercher",
+    "label": "Rechercher",
+    "key": "cognition-rechercher"
+  },
+  {
+    "group": "cognition",
+    "id": "connecter",
+    "label": "Connecter",
+    "key": "cognition-connecter"
+  },
+  {
+    "group": "cognition",
+    "id": "organiser",
+    "label": "Organiser",
+    "key": "cognition-organiser"
+  },
+  {
+    "group": "cognition",
+    "id": "calculer",
+    "label": "Calculer",
+    "key": "cognition-calculer"
+  },
+  {
+    "group": "cognition",
+    "id": "anticiper",
+    "label": "Anticiper",
+    "key": "cognition-anticiper"
+  },
+  {
+    "group": "cognition",
+    "id": "simuler",
+    "label": "Simuler",
+    "key": "cognition-simuler"
+  },
+  {
+    "group": "cognition",
+    "id": "verifier",
+    "label": "Vérifier",
+    "key": "cognition-verifier"
+  },
+  {
+    "group": "cognition",
+    "id": "executer",
+    "label": "Exécuter",
+    "key": "cognition-executer"
+  },
+  {
+    "group": "cognition",
+    "id": "creer",
+    "label": "Créer",
+    "key": "cognition-creer"
+  },
+  {
+    "group": "cognition",
+    "id": "memoriser",
+    "label": "Mémoriser",
+    "key": "cognition-memoriser"
+  },
+  {
+    "group": "metier",
+    "id": "organisation",
+    "label": "Organisation",
+    "key": "metier-organisation"
+  },
+  {
+    "group": "metier",
+    "id": "finances",
+    "label": "Finances",
+    "key": "metier-finances"
+  },
+  {
+    "group": "metier",
+    "id": "invites",
+    "label": "Invités",
+    "key": "metier-invites"
+  },
+  {
+    "group": "metier",
+    "id": "reception",
+    "label": "Réception",
+    "key": "metier-reception"
+  },
+  {
+    "group": "metier",
+    "id": "gastronomie",
+    "label": "Gastronomie",
+    "key": "metier-gastronomie"
+  },
+  {
+    "group": "metier",
+    "id": "musique",
+    "label": "Musique",
+    "key": "metier-musique"
+  },
+  {
+    "group": "metier",
+    "id": "image",
+    "label": "Image",
+    "key": "metier-image"
+  },
+  {
+    "group": "metier",
+    "id": "decoration",
+    "label": "Décoration",
+    "key": "metier-decoration"
+  },
+  {
+    "group": "metier",
+    "id": "mode",
+    "label": "Mode et beauté",
+    "key": "metier-mode"
+  },
+  {
+    "group": "metier",
+    "id": "artisanat",
+    "label": "Artisanat",
+    "key": "metier-artisanat"
+  },
+  {
+    "group": "metier",
+    "id": "digital",
+    "label": "Création digitale",
+    "key": "metier-digital"
+  },
+  {
+    "group": "metier",
+    "id": "memoire",
+    "label": "Mémoire et administration",
+    "key": "metier-memoire"
+  },
+  {
+    "group": "talent",
+    "id": "music",
+    "label": "Musique",
+    "key": "talent-music"
+  },
+  {
+    "group": "talent",
+    "id": "create",
+    "label": "Créativité",
+    "key": "talent-create"
+  },
+  {
+    "group": "talent",
+    "id": "organize",
+    "label": "Organisation",
+    "key": "talent-organize"
+  },
+  {
+    "group": "talent",
+    "id": "wedding",
+    "label": "Mariage",
+    "key": "talent-wedding"
+  },
+  {
+    "group": "talent",
+    "id": "lang",
+    "label": "Langues",
+    "key": "talent-lang"
+  },
+  {
+    "group": "talent",
+    "id": "learn",
+    "label": "Apprentissage",
+    "key": "talent-learn"
+  }
+]

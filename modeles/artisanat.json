@@ -1,0 +1,72 @@
+{
+ "id": "artisanat",
+ "metier": "Artisanat",
+ "objectif": "Chiffrer une série de bougies",
+ "roles": [
+  "Artisan",
+  "Client"
+ ],
+ "public": [
+  "Collection",
+  "Personnalisation",
+  "Demande"
+ ],
+ "prive": "Fournitures, coût, cadence et fiche",
+ "entrees": [
+  "quantité",
+  "matières",
+  "tarifs",
+  "cadence"
+ ],
+ "radiaux": [
+  "R10",
+  "R18"
+ ],
+ "formule": {
+  "id": "C01792",
+  "goals": [
+   "atelier.cout",
+   "atelier.sequence",
+   "atelier.fiche"
+  ],
+  "steps": [
+   "atelier.intention",
+   "atelier.matieres",
+   "atelier.cout",
+   "atelier.sequence",
+   "atelier.fiche",
+   "atelier.dossier"
+  ],
+  "dependencies": [
+   [],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    3,
+    4,
+    5,
+    1
+   ]
+  ]
+ },
+ "recette": "20 pièces à 5 par jour exigent 4 jours. Un délai de 2 jours bloque la proposition.",
+ "statut": "Spécification de site à réaliser",
+ "contenu_exclu": "Toutes les rubriques sans rapport avec le métier. Aucune donnée privée dans le HTML public.",
+ "instruments": [
+  "planning",
+  "logistique",
+  "budget",
+  "souvenirs"
+ ],
+ "consigne": "Crée un site AIME® spécialisé en artisanat. Sa mission est la suivante. Chiffrer une série de bougies.\nPrésente une navigation limitée à Collection, Personnalisation, Demande. Sépare les rôles Artisan / Client. Réserve à l’espace privé les fonctions suivantes. Fournitures, coût, cadence et fiche.\nDemande seulement les entrées utiles parmi quantité, matières, tarifs, cadence. Réutilise les pictogrammes et les géométries du kit. Ne montre jamais le catalogue complet du laboratoire sur le site final.\nUtilise les radiaux R10, R18 selon le contexte. Retire les valeurs illustratives et branche les données autorisées. Conserve une alternative en liste. Sur mobile, une colonne et un inspecteur repliable.\nExclus le vocabulaire du mariage et tout scénario réservé au mariage. Ne suppose pas qu’un composant spécialisé est disponible pour ce métier.\nExamine la composition C01792. Il s’agit d’un chemin de préparation locale, pas du moteur complet du site. N’ajoute aucune intégration externe implicite.\nTeste le cas suivant. 20 pièces à 5 par jour exigent 4 jours. Un délai de 2 jours bloque la proposition."
+}

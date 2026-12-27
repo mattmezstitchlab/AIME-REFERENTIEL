@@ -1,0 +1,3969 @@
+[
+ {
+  "group": "Design System agentique",
+  "title": "Lire le cadran",
+  "lead": "Le cadran superpose deux échelles indépendantes. Les douze positions ouvrent des instruments. La couronne extérieure décrit une journée de 24 heures.",
+  "rows": [
+   [
+    "Instruments",
+    "La position 01 se trouve à midi sur le dessin. Pour un indice i de 0 à 11, l’angle vaut −90° + 30° × i. Le rayon du mariage vaut 400 dans un repère de 1 000, celui du cadran générique vaut 334."
+   ],
+   [
+    "Temps",
+    "Chaque graduation vaut 10 minutes, soit 2,5°. À 20 h 10, la petite aiguille avance de 302,5° depuis le sommet et la grande pointe sur les 10 minutes. Les horaires restent lisibles en texte."
+   ]
+  ],
+  "note": "Les numéros du registre des capacités désignent des opérations. Le cadran utilise leurs douze instruments, dans l’ordre indiqué sur la planche 06.",
+  "source": "wedding/Wheel.tsx · wedding/DayDial.tsx · scene/crown.ts · agentic/engine/radial.ts",
+  "caption": "12 instruments   /   144 graduations   /   24 h",
+  "id": "cadran",
+  "position": 1,
+  "rubrique": "Architecture",
+  "nom": "Cadran",
+  "titre": "Cadran architectural",
+  "constat": "Wheel et Jour J génèrent la même échelle de 144 pas, mais à deux rayons différents. Conserver les deux usages de generateCrownTicks. Le cadran mariage place les instruments à 400 sur 1 000, et non au rayon générique de 334."
+ },
+ {
+  "group": "Dessin de conception",
+  "title": "La face assemblée",
+  "lead": "Le diamètre extérieur du cœur sert de référence D. Le dessin associe deux modules latéraux à un seul centre de commande.",
+  "rows": [
+   [
+    "Repère SVG",
+    "La fenêtre des modules commence en (40, 205) et mesure 1 096 × 350 unités. Le centre du disque est en (588, 380). Son rayon de 158 donne D = 316."
+   ],
+   [
+    "Modules latéraux",
+    "Deux rectangles de 420 × 227 commencent en (62, 267) et (693, 267). Le rayon d’angle vaut 113. Les textes se centrent aux abscisses 255 et 920."
+   ],
+   [
+    "Écartement",
+    "Dans le plan du laboratoire, les extrémités assemblées vont de −526 à +525. En séparation, chaque côté s’écarte de 119 unités. La largeur passe de 1 051 à 1 289 unités."
+   ]
+  ],
+  "note": "Les rapports sont sans unité physique. Les traits de finition peuvent dépasser le contour. Aucune cote en millimètres ne se déduit de cette planche.",
+  "source": "components/Capsule.tsx · reference/circle.js · scene/viewer.ts",
+  "caption": "AI + ME   /   Assemblé",
+  "id": "capsule",
+  "position": 2,
+  "rubrique": "Architecture",
+  "nom": "Capsule AI + ME",
+  "titre": "Capsule AI + ME",
+  "constat": "La face AI + ME est vectorielle. Le modèle en volume ne contient que cinq pièces du cœur. Le bouton + est une surimpression, pas une sixième pièce. Ne pas extrapoler le dos des modules latéraux."
+ },
+ {
+  "group": "Dessin de conception",
+  "title": "Les seize couches",
+  "lead": "Dans Ma capsule, ouvrez Mes cercles et déployez les couches. Chaque ligne mène à une information ou à une action du projet courant.",
+  "rows": [
+   [
+    "AI   /   5 couches",
+    "Décrire les compétences disponibles, les associer en prestations puis explorer ce qu’elles rendent possible."
+   ],
+   [
+    "CIRCLE +   /   6 couches",
+    "Relier les participants à un projet et à son calendrier. La simulation prépare un choix. La décision en consigne le résultat."
+   ],
+   [
+    "ME   /   5 couches",
+    "Rassembler l’identité, le parcours et les acquis. Les documents et les préférences restent attachés à leur source."
+   ]
+  ],
+  "note": "Les associations de couches enregistrent deux clés. À l’ouverture, l’application relit la valeur courante. Un raccourci supplémentaire ne crée aucune nouvelle couche.",
+  "source": "capsules/Circles.tsx · capsules/Strata.tsx · capsules/levels.ts",
+  "caption": "16 couches   /   3 modules",
+  "id": "couches",
+  "position": 3,
+  "rubrique": "Architecture",
+  "nom": "Couches",
+  "titre": "Couches de la capsule",
+  "constat": "Les trois piles portent 5, 6 et 5 couches. Les raccourcis supplémentaires des cadrans AI et ME ne sont pas de nouvelles couches. Les deux rendus lisent les mêmes définitions."
+ },
+ {
+  "group": "Parcours et décisions",
+  "title": "Relier deux capsules",
+  "lead": "Un photographe accepte de partager son créneau de présence. Le calendrier et l’instrument Souvenirs peuvent alors préparer la prise de vue sans recevoir de photographie.",
+  "rows": [
+   [
+    "Source",
+    "La personne choisit les champs ouverts dans ME. L’annuaire local peut afficher nom, activité, références, talents et intitulés des prestations. Vérifier les intitulés eux-mêmes."
+   ],
+   [
+    "Simulation",
+    "Dans CIRCLE +, sélectionner une offre et les seuls champs utiles. Retirer les horaires du photographe puis tous les champs. Les destinations doivent se recalculer. À vide, rien ne circule."
+   ],
+   [
+    "Accord",
+    "Comparer, cocher la validation et confirmer. La prestation, le prix et les horaires acceptés sont conservés. Une hausse du prix impose une nouvelle vérification."
+   ],
+   [
+    "Révocation",
+    "Ouvrir Revoir les partages. Les coordonnées et besoins techniques restent liés à la source. Une déconnexion retire les lignes créées par l’accord qui ne sont pas protégées. Le journal reste intact."
+   ]
+  ],
+  "note": "Le Prisme permet de suivre le chemin du besoin aux décisions. Un lien d’impact explique pourquoi un outil est concerné. Il n’accorde aucun droit d’écriture.",
+  "source": "capsules/Circuit.tsx · capsules/circle.ts · capsules/model.ts",
+  "caption": " Les autorisations se vérifient avant toute utilisation du champ.",
+  "id": "flux",
+  "position": 4,
+  "rubrique": "Architecture",
+  "nom": "CIRCLE +",
+  "titre": "Flux de CIRCLE +",
+  "constat": "Distinguer les champs autorisés des conséquences calculées. Un créneau photo peut concerner Souvenirs sans transmettre de photographie. Réutiliser coordinate et les seules fiches de démonstration."
+ },
+ {
+  "group": "Design System agentique",
+  "title": "Une grammaire de traits",
+  "lead": "La couleur identifie un pilier. Un texte et une forme doivent encore permettre de comprendre le dessin en noir et blanc.",
+  "rows": [
+   [
+    "Hiérarchie",
+    "Les traits de construction, détail, contour, pictogramme, élément principal et sélection mesurent 0,5 / 0,75 / 1 / 1,5 / 2 / 2,5 pixels CSS."
+   ],
+   [
+    "Lisibilité",
+    "Le laboratoire multiplie le trait par 1,28 en contraste renforcé et impose un minimum de 0,5 divisé par la densité, celle-ci étant bornée à 0,5 au minimum."
+   ],
+   [
+    "Typographie",
+    "Outfit porte l’interface, Georgia les titres éditoriaux et une chasse fixe les repères. La version imprimée emploie une sérif de substitution pour les titres."
+   ],
+   [
+    "Usage",
+    "Réserver l’ambre et le rouge aux avertissements. La couleur d’un pilier, le statut d’un agent et la finition d’un objet ont chacun leur propre fonction."
+   ]
+  ],
+  "note": "La couleur précise une sélection. La structure, les libellés et les repères doivent rester lisibles en monochrome.",
+  "source": "agentic/design/tokens.ts · index.css · wedding/brief/book.css · design-system/reference.ts",
+  "caption": " Quatre piliers et six épaisseurs de référence en pixels CSS.",
+  "id": "fondations",
+  "position": 5,
+  "rubrique": "Langage graphique",
+  "nom": "Fondations",
+  "titre": "Fondations graphiques",
+  "constat": "Les dégradés du récit, les finitions du Studio et les couleurs des alertes ont des fonctions différentes. Le laboratoire isole les six traits et ne prélève que les quatre couleurs fondatrices dans AIME_COLORS."
+ },
+ {
+  "group": "Design System agentique",
+  "title": "Les douze instruments",
+  "lead": "À chaque clé correspondent un tracé et un indicateur. Les rapports sont exprimés en pourcentage. Les valeurs dépendent du projet actif.",
+  "rows": [
+   [
+    "01   Calendrier",
+    "planning   /   CalendarDays\nséquences confirmées ÷ total séquences"
+   ],
+   [
+    "02   Invités",
+    "invites   /   UsersRound\n(confirmés + déclinés) ÷ total invités"
+   ],
+   [
+    "03   Tables",
+    "placement   /   4 cercles\ninvités placés ÷ invités confirmés"
+   ],
+   [
+    "04   Budget",
+    "budget   /   Wallet\nmontants engagés ÷ plafond validé"
+   ],
+   [
+    "05   Cagnotte",
+    "cagnotte   /   Gift\ncontributions confirmées ÷ objectif cagnotte"
+   ],
+   [
+    "06   Prestataires",
+    "prestataires   /   Handshake\nprestataires confirmés ÷ total prestataires"
+   ],
+   [
+    "07   Contrats",
+    "contrats   /   FileCheck2\ncontrats signés ÷ total contrats"
+   ],
+   [
+    "08   Logistique",
+    "logistique   /   Route\ntrajets prêts ÷ total trajets"
+   ],
+   [
+    "09   Musique",
+    "musique   /   Music\ndurée programmée ÷ 8 h de réception"
+   ],
+   [
+    "10   Messages",
+    "communication   /   MessageCircle\nmessages envoyés ÷ ensemble des messages"
+   ],
+   [
+    "11   Souvenirs",
+    "souvenirs   /   Camera\nmédias collectés ÷ cible initiale (12)"
+   ],
+   [
+    "12   Sécurité",
+    "securite   /   ShieldCheck\ncontrôles conformes ÷ total contrôles"
+   ]
+  ],
+  "note": "Si le dénominateur est nul, le moteur retourne 0. Le taux du budget est plafonné à 100 %. Montrer aussi le solde. Pour les messages, le code compte toutes les lignes malgré le libellé « brouillons ».",
+  "source": "components/ToolIcon.tsx · wedding/brief/Sections.tsx · atelier/catalogue.ts · reference/registry.js",
+  "caption": "",
+  "id": "pictogrammes",
+  "position": 6,
+  "rubrique": "Langage graphique",
+  "nom": "Pictogrammes",
+  "titre": "Pictogrammes horlogers",
+  "constat": "Le calendrier et le portefeuille sont partagés avec les métiers. La clé anglaise représente à la fois la faculté Exécuter et le métier Artisanat. Conserver leurs libellés distincts. Tables garde ses quatre cercles dans un unique tracé partagé."
+ },
+ {
+  "group": "Dessin de conception",
+  "title": "Construire la rosace",
+  "lead": "La rosace officielle se construit avec un unique cercle déplacé autour d’une petite orbite. Le centre reste libre pour le signe +.",
+  "rows": [
+   [
+    "Construction",
+    "Pour i de 0 à 39, poser θ = 2πi / 40. Placer le centre en x = 588 + 30 cos θ et y = 380 + 30 sin θ. Arrondir chaque coordonnée à une décimale, puis tracer le cercle de rayon 78."
+   ],
+   [
+    "Contrôle",
+    "L’écart angulaire est de 9°. Les rayons théoriques intérieur et extérieur sont 48 et 108. Le trait du composant Weave vaut 1,2 unité. Aucun cercle supplémentaire à 360°."
+   ],
+   [
+    "Finition",
+    "Le dégradé du tissage passe de #7FE0DD à #72BDF5, puis #AFA8F8 et #E0A0DC aux positions 0, 35, 68 et 100 %. Ses extrémités sont (480, 270) et (690, 490)."
+   ]
+  ],
+  "note": "Conserver les variantes à leur emplacement. Le générateur générique compte 30 cercles et le raccourci du tableau en compte 12. La capsule de référence en compte 40.",
+  "source": "components/Capsule.tsx · reference/circle.js · agentic/engine/radial.ts · wedding/brief/Board.tsx",
+  "caption": "40 cercles  /  Pas angulaire de 9°",
+  "id": "rosace",
+  "position": 7,
+  "rubrique": "Langage graphique",
+  "nom": "Rosace",
+  "titre": "Rosace tissée",
+  "constat": "Weave et la texture du cœur emploient 40 cercles. Le générateur radial générique en propose 30 et le raccourci du tableau en dessine 12. Ce sont des variantes, pas des substituts à la rosace officielle."
+ },
+ {
+  "group": "Design System agentique",
+  "title": "Un signe, plusieurs usages",
+  "lead": "Les 58 emplois recensés associent 12 instruments, 16 couches, 12 métiers, 12 facultés et 6 talents. Plusieurs emplois partagent le même dessin.",
+  "rows": [
+   [
+    "Taille de travail",
+    "Le laboratoire essaie les pictogrammes à 32 px dans Et si…, 44 px dans le tableau, 52 px dans Jour J et 72 px sur le cadran. Ce sont des épreuves visuelles."
+   ],
+   [
+    "Sens",
+    "Une clé anglaise peut signifier Exécuter ou Artisanat. Un calendrier peut représenter un instrument ou le métier Organisation. Toujours garder un nom accessible explicite."
+   ],
+   [
+    "Sept états",
+    "En veille, Disponible, Traitement, En cours, Décision requise, Terminé et Anomalie décrivent l’activité de l’agent. Terminer un calcul ne confirme aucune réservation."
+   ],
+   [
+    "Priorité visuelle",
+    "Pour un instrument, vérifier d’abord le verrou, puis un conflit ou une alerte critique, puis une validation en attente. L’utilisateur doit pouvoir retrouver la cause dans le détail."
+   ],
+   [
+    "Accès équivalent",
+    "Proposer la même action dans la liste et le cadran. Tester le focus visible, le contraste, les libellés, le mouvement réduit, le retour par Échap et la lecture à petite largeur."
+   ]
+  ],
+  "note": "Test de conception proposé. Masquer la couleur et désactiver les animations. Une personne doit encore pouvoir identifier la décision, son effet et le moyen de revenir.",
+  "source": "agentic/data/demoWedding.ts · wedding/presentation.ts · lib/wedding/words.ts",
+  "caption": "",
+  "id": "agents",
+  "position": 8,
+  "rubrique": "Système agentique",
+  "nom": "Agents",
+  "titre": "Agents et instruments",
+  "constat": "Planning et Calendrier, Placement et Tables, Communication et Messages désignent les mêmes identifiants. La liste éditoriale WEDDING_INSTRUMENTS n’est pas l’ordre du cadran. AGENT_ORDER fait foi."
+ },
+ {
+  "group": "Registre agentique",
+  "title": "Temps, invités et budget",
+  "lead": "Opérations 1 à 8 sur 30. La première ligne associe le nom au statut et à la permission. La seconde donne les entrées puis les sorties du registre. Suite aux planches 21 à 23.",
+  "rows": [
+   [
+    "01   planning.shift_timeline",
+    "Recalculer les créneaux horaires   ·   Local / interne\neventId, deltaMinutes → timelineMiseAJour, evenementsDecales"
+   ],
+   [
+    "02   planning.activate_plan_b",
+    "Basculer vers le Plan B Orangerie   ·   Simulation / accord humain\nmeteoAlerte → nouvellesZones"
+   ],
+   [
+    "03   invites.update_rsvp",
+    "Actualiser les présences RSVP   ·   Local / interne\nguestId, nouveauStatut → effectifConfirme, invitesNonPlaces"
+   ],
+   [
+    "04   placement.rebalance_tables",
+    "Rééquilibrer les tables circulaires   ·   Local / interne\ninvitesConfirmes, tables → tablesEquilibrees, placesLibres"
+   ],
+   [
+    "05   budget.recalc_catering",
+    "Recalculer le poste traiteur exact   ·   Local / interne\neffectifConfirme, tarifUnitaire → totalTraiteur, margeRestante"
+   ],
+   [
+    "06   budget.savings_plan",
+    "Élaborer un plan d’économie   ·   Local / interne\nobjectifEconomieEur → pistesEconomie, budgetProjete"
+   ],
+   [
+    "07   cagnotte.register_contribution",
+    "Consolider une contribution   ·   Simulation / interne\nmontantEur, contributeur → fondsConfirmes, tauxObjectif"
+   ],
+   [
+    "08   cagnotte.collect_payment",
+    "Encaisser un paiement réel (Stripe)   ·   À connecter / bloqué\nmontantEur, moyenPaiement → recuPaiement"
+   ]
+  ],
+  "note": "Une capacité interne peut être simulée. La consolidation d’une contribution ne déclenche aucun encaissement.",
+  "source": "agentic/engine/capabilities.ts · agentic/engine/axes.ts · atelier/catalogue.ts",
+  "caption": "",
+  "id": "capacites",
+  "position": 9,
+  "rubrique": "Système agentique",
+  "nom": "Capacités",
+  "titre": "Registre des capacités",
+  "constat": "Une faculté et un métier peuvent désigner la même opération. Une dépendance ne donne pas de permission. Les connecteurs bloqués restent distincts des simulations. Mémoire vivante et Point zéro ne sont pas des étapes composables."
+ },
+ {
+  "group": "Registre agentique",
+  "title": "Les formules de départ",
+  "lead": "Chaque séquence renvoie aux numéros du registre. Vérifier le déclencheur et le résultat attendu avant de reprendre une suite d’opérations. Suite à la planche 24.",
+  "rows": [
+   [
+    "Désistement d’un invité",
+    "03 → 04 → 05 → 09 → 14     /     Un invité passe au statut Décliné\nContrôle attendu — Total traiteur = confirmés × tarif unitaire."
+   ],
+   [
+    "Retard d’un prestataire",
+    "01 → 12 → 13 → 14     /     Un prestataire signale un retard (+15 à +60 min)\nContrôle attendu — Aucune collision entre créneaux navettes et fin de dîner."
+   ],
+   [
+    "Contribution confirmée",
+    "07 → 05 → 10 → 09     /     Nouvelle contribution confirmée\nContrôle attendu — Plafond respecté et encaissement réel bloqué sans Stripe."
+   ],
+   [
+    "Dépassement budgétaire",
+    "06 → 07 → 17     /     Budget engagé supérieur à l’enveloppe\nContrôle attendu — Budget projeté ≤ plafond."
+   ],
+   [
+    "Échéance contractuelle",
+    "10 → 05 → 17 → 14     /     J-15 avant une échéance contractuelle\nContrôle attendu — Aucune signature automatique autorisée."
+   ]
+  ],
+  "note": "Une formule contient au plus huit étapes. Vérifier les identifiants, les types, les dépendances circulaires, les droits et les validations. Simuler sur une copie et rendre le résultat lisible avant décision.",
+  "source": "agentic/data/initialFormulas.ts · agentic/engine/formulaEngine.ts · atelier/formules.ts",
+  "caption": "",
+  "id": "formules",
+  "position": 10,
+  "rubrique": "Système agentique",
+  "nom": "Formules",
+  "titre": "Formules AIME®",
+  "constat": "Retard d’un prestataire et Changement de programme partagent quatre opérations dans le même ordre. Leurs déclencheurs et leurs règles de vérification diffèrent. Conserver les deux modèles et réutiliser les opérations, sans les exécuter en mode réel."
+ },
+ {
+  "group": "Registre agentique",
+  "title": "Dix fonctions transversales",
+  "lead": "Chaque fonction transversale réutilise des opérations du registre, repérées par leurs numéros.",
+  "rows": [
+   [
+    "Anticipation des risques",
+    "10, 12, 17   /   Détecte faits, prévisions et hypothèses avant qu’un blocage n’apparaisse."
+   ],
+   [
+    "Exploration de scénarios",
+    "01, 02, 03   /   Clone la mémoire collective pour tester des futurs isolés sans effet réel."
+   ],
+   [
+    "Optimisation sous contraintes",
+    "06, 05, 04   /   Compare les options Économique, Équilibré et Confort selon vos priorités."
+   ],
+   [
+    "Protection des engagements",
+    "10, 17   /   Verrouille les contrats signés, acomptes payés et préférences indispensables."
+   ],
+   [
+    "Mémorisation des préférences",
+    "16   /   Conserve ce qui est indispensable, souhaitable, flexible ou exclu dans le projet."
+   ],
+   [
+    "Coordination des conséquences",
+    "09, 13, 14   /   Propage les impacts sur les 12 agents via le graphe de dépendances."
+   ],
+   [
+    "AIME CONVERGENCE",
+    "03, 04, 05, 06, 07, 01, 13, 12, 10, 14, 17   /   Recherche bornée déterministe de combinaisons réalisables sous contraintes entre les 12 agents."
+   ],
+   [
+    "AIME AUTOPILOT",
+    "03, 04, 05, 06, 10, 01, 14, 17   /   Boucle autonome supervisée (Observer → Vérifier) poursuivant les objectifs avec garde-fous et pause immédiate."
+   ],
+   [
+    "AIME GENESIS",
+    "01, 03, 04, 05, 10, 12, 13, 14, 16, 17   /   Composition évolutive d’un mariage en 3 scénarios à partir d’une intention humaine, sans données fictives."
+   ],
+   [
+    "AIME SYNAPSE",
+    "16, 17, 10   /   Capitalisation déterministe locale des expériences vérifiées et export/import anonyme versionné."
+   ]
+  ],
+  "note": "La description d’un moteur exprime son rôle dans le registre. Son activation, la disponibilité des données et ses résultats sont à contrôler dans le projet courant.",
+  "source": "agentic/engine/collectiveMemory.ts · agentic/engine/capabilities.ts · atelier/prism.ts",
+  "caption": "",
+  "id": "moteurs",
+  "position": 11,
+  "rubrique": "Système agentique",
+  "nom": "Moteurs",
+  "titre": "Moteurs et transversalités",
+  "constat": "Les dépendances déclarées d’un agent ne sont pas le graphe d’impact des données. Le Prisme, le jumeau, Convergence et le suivi supervisé réemploient des opérations existantes. Ne pas créer de deuxième graphe métier."
+ },
+ {
+  "group": "Transmission",
+  "title": "Recette et limites",
+  "lead": "Critères de contrôle pour une reprise de l’application. Les résultats attendus ci-dessous servent à comparer deux versions. Ils ne constituent pas une nouvelle campagne de tests du logiciel.",
+  "rows": [
+   [
+    "Dessin",
+    "Retrouver 40 cercles, 12 positions espacées de 30°, 144 pas de 10 minutes et trois piles de 5, 6 et 5 couches. Vérifier les équivalents en liste et au clavier."
+   ],
+   [
+    "Registre",
+    "Compter 30 clés uniques, 9 modèles et 10 fonctions transversales. Résoudre chaque référence. Contrôler les statuts et refuser les cinq connecteurs bloqués."
+   ],
+   [
+    "Parcours",
+    "Rejouer les trois essais du dossier. Abandonner puis recharger. Tester le retour au brouillon Traiteur, le double clic, la révocation d’un champ et le refus d’une révision périmée."
+   ],
+   [
+    "Confidentialité",
+    "Tester séparément deux projets homonymes. Rechercher un texte privé témoin dans la projection et dans la copie de lecture. Restaurer une archive sur un profil vierge."
+   ],
+   [
+    "Livraison",
+    "Dans un dépôt complet, exécuter npm ci, npm run lint, npm test, npm run build puis npm run test:navigateur. Lire les résultats avant toute publication. Garder Point zéro fermé."
+   ]
+  ],
+  "note": "Source de cette édition — aime-universal-agentic-experience (26).zip et trois captures du mode d’emploi, 27 décembre 2026. Dessins reconstruits pour la lecture. Aucun plan de fabrication certifié.",
+  "source": "design-system/reference.ts · tests/systeme.py",
+  "caption": "",
+  "id": "audit",
+  "position": 12,
+  "rubrique": "Révision",
+  "nom": "Audit du système",
+  "titre": "Audit du système",
+  "constat": "Ces contrôles vérifient les clés, les angles, les références et les modèles livrés. Avant de généraliser le dessin à l’encre noire sur fond blanc, il reste à valider la direction artistique et à tester la lisibilité sur les appareils cibles."
+ },
+ {
+  "group": "Mode d’emploi",
+  "title": "Trois gestes pour commencer",
+  "lead": "Un musicien renseigne son savoir-faire une fois. Le couple peut ensuite essayer une prestation dans le déroulé de son mariage et en voir le coût.",
+  "rows": [
+   [
+    "ME  /  Conserver",
+    "Dans Ma capsule, ouvrez ME puis Acquis. Enregistrez « saxophone alto ». Dans Préférences, choisissez les champs que la capsule pourra proposer au partage."
+   ],
+   [
+    "AI  /  Proposer",
+    "Ouvrez Compétences, activez le saxophone et composez une prestation avec sa durée et son prix. Retirer un talent de l’offre conserve l’acquis dans ME."
+   ],
+   [
+    "+  /  Relier",
+    "Depuis le projet destinataire, choisissez Connecter une capsule. Recherchez « saxophoniste », ouvrez la fiche et sélectionnez Simuler. Lisez le coût et les horaires avant toute confirmation."
+   ]
+  ],
+  "note": "AI désigne ici les talents et les possibilités mobilisables. Ces recherches locales fonctionnent sans appel à un modèle d’IA distant.",
+  "source": "pages/Guide.tsx   ·   capsules/levels.ts",
+  "caption": "Face de commande. Le projet qui reçoit la prestation ouvre la connexion.",
+  "nom": "Trois gestes",
+  "id": "guide13",
+  "titre": "Trois gestes pour commencer",
+  "position": 13,
+  "rubrique": "Mode d’emploi",
+  "constat": "Un musicien renseigne son savoir-faire une fois. Le couple peut ensuite essayer une prestation dans le déroulé de son mariage et en voir le coût."
+ },
+ {
+  "group": "Mode d’emploi",
+  "title": "Du premier essai à la sauvegarde",
+  "lead": "Pour apprendre sans toucher à un projet personnel, ouvrez Découvrir puis Démo mariage. Choisissez Camille & Gabriel au Mont Noir.",
+  "rows": [
+   [
+    "01   Se repérer",
+    "Vérifiez le titre et le lieu. Le projet Provence porte les mêmes prénoms. Le sélecteur conserve deux identifiants distincts."
+   ],
+   [
+    "02   Essayer",
+    "Dans la capsule du tableau, saisissez « Inviter 20 personnes de plus ». Ouvrez Et si… et comparez repas, tables et budget. Ajustez ou abandonnez pour garder l’état initial."
+   ],
+   [
+    "03   Décider",
+    "Choisissez un instrument du cadran. Aperçu présente ses actions, À faire ses priorités et Historique ses changements. Retenir demande une confirmation et un contrôle de la version courante."
+   ],
+   [
+    "04   Sauvegarder",
+    "Dans ME, ouvrez Sauvegarde et restauration. Choisissez une phrase secrète, téléchargez le fichier .aime et gardez la phrase séparément. Vérifiez la restauration sur une copie avant de changer d’appareil."
+   ]
+  ],
+  "note": "Le projet reste dans ce profil de navigateur. Une archive correspond à une capsule. Les liens restaurés attendent une nouvelle validation.",
+  "source": "pages/Guide.tsx   ·   wedding/Controls.tsx   ·   README.md",
+  "caption": "Parcours du guide mariage. Dans une capsule personnelle, commencez par le partage.",
+  "nom": "Sauvegarde",
+  "id": "guide14",
+  "titre": "Du premier essai à la sauvegarde",
+  "position": 14,
+  "rubrique": "Mode d’emploi",
+  "constat": "Pour apprendre sans toucher à un projet personnel, ouvrez Découvrir puis Démo mariage. Choisissez Camille & Gabriel au Mont Noir."
+ },
+ {
+  "group": "Dessin de conception",
+  "title": "Le cœur en vue éclatée",
+  "lead": "La décomposition du volume et celle de l’interface se ressemblent. Elles répondent à deux questions différentes. Que contient le modèle et où se trouve la commande ?",
+  "rows": [
+   [
+    "01–02   Structure",
+    "La couronne extérieure entoure la lunette interne. La finition titane est une hypothèse esthétique. R désigne le rayon extérieur du modèle et RI celui de son ouverture."
+   ],
+   [
+    "03–05   Surface",
+    "Le filet occupe la bande de 0,82 R à 0,855 R. Le fond de cavité est un disque de rayon RI + 0,01. Le plan de texture de la rosace a pour côté 2,04 × (RI − 0,02)."
+   ],
+   [
+    "Commande +",
+    "Sur la face SVG, deux segments de 50 unités se croisent sur un disque de rayon 46. La planche du guide compte ce signe parmi ses cinq éléments graphiques. Le volume compte le fond à sa place."
+   ]
+  ],
+  "note": "Seul le cœur possède un modèle en volume. Les dos de AI et ME, les matériaux, les tolérances, les fixations et l’électronique restent à définir.",
+  "source": "reference/circle.js   ·   design-system/Volume.tsx   ·   components/Capsule.tsx",
+  "caption": "Cœur CIRCLE +   /   Vue éclatée de la face graphique.",
+  "nom": "Vue éclatée",
+  "id": "guide15",
+  "titre": "Le cœur en vue éclatée",
+  "position": 15,
+  "rubrique": "Mode d’emploi",
+  "constat": "La décomposition du volume et celle de l’interface se ressemblent. Elles répondent à deux questions différentes. Que contient le modèle et où se trouve la commande ?"
+ },
+ {
+  "group": "Parcours et décisions",
+  "title": "Vingt invités de plus",
+  "lead": "Dans la démonstration Mont Noir, la demande porte sur les repas à prévoir. Les réponses déjà reçues et les sommes engagées restent des faits distincts.",
+  "rows": [
+   [
+    "Hypothèses",
+    "80 repas au départ, 145 € par repas, 8 places par table. Le plafond de 25 000 € est aussi la prévision initiale dans cet essai."
+   ],
+   [
+    "Repas",
+    "80 × 145 € = 11 600 €. Après la demande, 100 × 145 € = 14 500 €. L’écart de 2 900 € correspond à 20 repas supplémentaires."
+   ],
+   [
+    "Tables",
+    "Arrondir l’effectif divisé par 8 à l’entier supérieur. Passer de 10 à 13 tables ajoute trois tables. Les 104 places théoriques laissent quatre sièges libres."
+   ],
+   [
+    "Budget",
+    "25 000 € + 2 900 € = 27 900 € prévus. La marge par rapport au plafond devient −2 900 €. Les 23 980 € engagés restent inchangés."
+   ],
+   [
+    "Décision",
+    "Les 72 confirmations restent à 72. Ouvrir Budget puis Traiteur pour corriger le tarif ou revenir à Et si… pour ajuster l’effectif. Abandonner doit restituer les données initiales."
+   ]
+  ],
+  "note": "Erreur à éviter. Utiliser les 72 réponses comme base de cette prévision donnerait 28 repas supplémentaires. La base demandée ici est 80.",
+  "source": "README.md   ·   tests/mariage.mjs   ·   wedding/brief/",
+  "caption": "Essai A   /   Projection sur copie. Aucun invité ajouté nominativement.",
+  "nom": "Invités et tables",
+  "id": "guide16",
+  "titre": "Vingt invités de plus",
+  "position": 16,
+  "rubrique": "Applications",
+  "constat": "Dans la démonstration Mont Noir, la demande porte sur les repas à prévoir. Les réponses déjà reçues et les sommes engagées restent des faits distincts."
+ },
+ {
+  "group": "Parcours et décisions",
+  "title": "Le saxophone et le DJ",
+  "lead": "Ouvrez la fiche Matt Mez Sax depuis la démonstration. Les montants servent uniquement à tester le projet. Ils ne constituent ni un devis ni un tarif commercial.",
+  "rows": [
+   [
+    "Un seul moment",
+    "Partir de 23 980 € engagés. Ajouter le vin d’honneur à 650 € donne 24 630 € dans l’essai. Il reste 370 € sous le plafond."
+   ],
+   [
+    "Deux moments",
+    "Ajouter la soirée à 850 € donne 25 480 €. L’écart au plafond devient −480 €. Les postes déjà inscrits restent comptés une seule fois."
+   ],
+   [
+    "Conflit horaire",
+    "Essayer un début à 17 h 45 pour le vin d’honneur. Le dépassement du cocktail atteint 45 minutes et bloque la validation. Revenir à 16 h 15 puis ouvrir Voir dans Jour J."
+   ],
+   [
+    "Coordination",
+    "À 22 h 30, prévoir 45 minutes de coordination avec le DJ. Distinguer visuellement l’essai violet et l’intervention validée en vert d’eau, avec leur statut écrit."
+   ]
+  ],
+  "note": "Cet essai utilise le montant engagé comme point de départ. Le calcul des vingt invités utilise la prévision. Afficher la base à côté de chaque résultat évite de confondre les deux.",
+  "source": "README.md   ·   monde/Profile.tsx   ·   wedding/DayDial.tsx",
+  "caption": "Essai B   /   Deux moments de démonstration, sans prise de contact.",
+  "nom": "Saxophone et DJ",
+  "id": "guide17",
+  "titre": "Le saxophone et le DJ",
+  "position": 17,
+  "rubrique": "Applications",
+  "constat": "Ouvrez la fiche Matt Mez Sax depuis la démonstration. Les montants servent uniquement à tester le projet. Ils ne constituent ni un devis ni un tarif commercial."
+ },
+ {
+  "group": "Parcours et décisions",
+  "title": "Le jour du mariage",
+  "lead": "Pour savoir ce que les invités doivent voir, partir d’un événement précis. Le couple peut suivre la préparation complète et ne projeter que l’horaire du prochain moment.",
+  "rows": [
+   [
+    "Observer",
+    "Dans Jour J, choisir une séquence. Repérer l’heure prévue, le début effectivement saisi et l’horaire recalculé. Lecture, pause et vitesse permettent de parcourir la journée."
+   ],
+   [
+    "Simuler",
+    "Signaler un retard et rechercher les chevauchements sur les navettes, le dîner et la musique. Une cérémonie fixe au Mont Noir appelle une demande de révision. Conserver son horaire tant que le choix est en attente."
+   ],
+   [
+    "Projeter",
+    "Sélectionner explicitement les moments permis. Choisir séparément d’inclure les débuts relevés. Avec un seul moment autorisé, vérifier que la projection montre « Moment 1 » et son horaire."
+   ],
+   [
+    "Revenir",
+    "Arrêter le partage d’écran avant de sortir de la projection. Retrouver la vue privée et vérifier que le journal ne relance aucune action lors de sa consultation."
+   ]
+  ],
+  "note": "Une projection restreint ce qui est affiché. Les données restent dans le navigateur. Les horaires constatés supposent une saisie humaine.",
+  "source": "wedding/Projection.tsx   ·   wedding/DayDial.tsx   ·   agentic/engine/temporalEngine.ts",
+  "caption": "",
+  "nom": "Jour J",
+  "id": "guide18",
+  "titre": "Le jour du mariage",
+  "position": 18,
+  "rubrique": "Applications",
+  "constat": "Pour savoir ce que les invités doivent voir, partir d’un événement précis. Le couple peut suivre la préparation complète et ne projeter que l’horaire du prochain moment."
+ },
+ {
+  "group": "Parcours et décisions",
+  "title": "L’Atelier métiers",
+  "lead": "Une même demande peut mobiliser plusieurs savoir-faire. Dans l’Atelier, une formule prépare les livrables à partir des informations que la personne a réellement fournies.",
+  "rows": [
+   [
+    "Intention",
+    "Décrire une série de 20 bougies. Préciser les matières, la quantité et une cadence de cinq pièces par jour. Distinguer les prix renseignés des données encore manquantes."
+   ],
+   [
+    "Simulation",
+    "Le jeu d’essai documenté donne 138 € et quatre jours de production. Une demande sur deux jours bloque la préparation à cette cadence. Changer la durée ou la quantité puis recalculer."
+   ],
+   [
+    "Documents",
+    "Relire la nomenclature, le coût et la séquence. Selon la formule, télécharger les fichiers locaux de travail en texte, CSV ou SVG. Ranger la synthèse dans ME."
+   ],
+   [
+    "Partage",
+    "Une fiche de travail peut contenir une méthode privée. Vérifier la copie destinée au partage. Une machine ou une commande réelle exige une intégration distincte, actuellement bloquée."
+   ]
+  ],
+  "note": "La cadence suffit à calculer la durée. Le coût de 138 € vient du cas de test. Ne jamais le déduire du seul nombre de bougies.",
+  "source": "atelier/formules.ts   ·   atelier/Atelier.tsx   ·   tests/atelier.mjs   ·   docs/BILAN.md",
+  "caption": "Essai C   /   Les fichiers sont produits localement. Les objets restent à fabriquer.",
+  "nom": "Atelier métiers",
+  "id": "guide19",
+  "titre": "L’Atelier métiers",
+  "position": 19,
+  "rubrique": "Applications",
+  "constat": "Une même demande peut mobiliser plusieurs savoir-faire. Dans l’Atelier, une formule prépare les livrables à partir des informations que la personne a réellement fournies."
+ },
+ {
+  "group": "Parcours et décisions",
+  "title": "Ce que ME garde privé",
+  "lead": "Une capsule personnelle conserve un parcours, des notes et des documents. Le lien avec une couche et la diffusion d’une copie de lecture relèvent de deux choix distincts.",
+  "rows": [
+   [
+    "Mémoire vivante",
+    "Dans Ma capsule, ouvrez Menu puis Mémoire vivante. Rédigez le chapitre en brouillon privé. Relisez-le avant de décocher le brouillon. Choisissez les liens internes puis les chapitres à inclure dans la copie HTML."
+   ],
+   [
+    "Identité",
+    "Un visuel importé reste privé par défaut. Activer son affichage dans l’annuaire local ne le publie pas sur Internet. Après restauration, vérifier à nouveau ses permissions."
+   ],
+   [
+    "Copie",
+    "Le JSON de travail peut contenir les données privées en clair. Pour déplacer la capsule, préférer la sauvegarde chiffrée .aime. Un retrait ultérieur ne rappelle aucune copie déjà remise."
+   ],
+   [
+    "Association",
+    "LE MONDE AIME présente une proposition de missions. Consulter une fiche ou relier une compétence ne nomme personne à une fonction et ne donne aucun mandat."
+   ],
+   [
+    "Point zéro",
+    "Le dossier mariage utilise un résumé fictif. Corriger, retirer ou effacer dans la simulation. Aucun dépôt réel, vote, virement ou engagement ne peut être confié à une formule."
+   ]
+  ],
+  "note": "Le profil de navigateur est partagé avec toute personne qui y accède. Écarter les données irremplaçables ou sensibles de cette démonstration locale.",
+  "source": "docs/MEMOIRE.md   ·   docs/BILAN.md   ·   server/point-zero.mjs",
+  "caption": "",
+  "nom": "Mémoire et droits",
+  "id": "guide20",
+  "titre": "Ce que ME garde privé",
+  "position": 20,
+  "rubrique": "Applications",
+  "constat": "Une capsule personnelle conserve un parcours, des notes et des documents. Le lien avec une couche et la diffusion d’une copie de lecture relèvent de deux choix distincts."
+ },
+ {
+  "group": "Registre agentique",
+  "title": "Engagements et échanges",
+  "lead": "Opérations 9 à 15 sur 30. La première ligne associe le nom au statut et à la permission. La seconde donne les entrées puis les sorties du registre.",
+  "rows": [
+   [
+    "09   prestataires.prepare_update",
+    "Préparer une mise à jour prestataire   ·   Local / interne\nprestataireId, motif → propositionAvenant"
+   ],
+   [
+    "10   contrats.check_deadlines",
+    "Vérifier les échéances documentaires   ·   Local / interne\ncontrats, fondsDisponibles → echeancesPrioritaires"
+   ],
+   [
+    "11   contrats.esign",
+    "Signature électronique contractuelle   ·   À connecter / bloqué\ncontratId → preuveSignature"
+   ],
+   [
+    "12   logistique.check_dependencies",
+    "Analyser l’impact navettes & flux   ·   Local / interne\ndeltaMinutes, zone → alertesLogistiques"
+   ],
+   [
+    "13   musique.adapt_set",
+    "Adapter la séquence musicale   ·   Local / interne\ndeltaMinutes → programmeMusicalAdapte"
+   ],
+   [
+    "14   communication.draft_notice",
+    "Soumettre un message à validation   ·   Local / accord humain\ndestinataire, sujet, corps → brouillonEnAttente"
+   ],
+   [
+    "15   communication.send_external",
+    "Envoi réel Email / SMS (Resend)   ·   À connecter / bloqué\nbrouillonValide → accuseEnvoi"
+   ]
+  ],
+  "note": "Préparer un brouillon et le transmettre sont deux opérations distinctes. Un accord sur le texte ne connecte aucun service.",
+  "source": "agentic/engine/capabilities.ts   ·   agentic/engine/axes.ts",
+  "caption": "",
+  "nom": "Engagements",
+  "id": "guide21",
+  "titre": "Engagements et échanges",
+  "position": 21,
+  "rubrique": "Opérations",
+  "constat": "Opérations 9 à 15 sur 30. La première ligne associe le nom au statut et à la permission. La seconde donne les entrées puis les sorties du registre."
+ },
+ {
+  "group": "Registre agentique",
+  "title": "Mémoire et conception",
+  "lead": "Opérations 16 à 23 sur 30. La première ligne associe le nom au statut et à la permission. La seconde donne les entrées puis les sorties du registre.",
+  "rows": [
+   [
+    "16   souvenirs.log_event",
+    "Archiver la décision dans la mémoire   ·   Local / interne\ntitre, auteur → noteArchivee"
+   ],
+   [
+    "17   securite.audit_gates",
+    "Vérifier les garde-fous et doublons   ·   Local / interne\nformule → rapportConformite"
+   ],
+   [
+    "18   atelier.intention",
+    "Lire l’intention   ·   Local / interne\nintention, métier → conception"
+   ],
+   [
+    "19   atelier.visuel",
+    "Composition graphique   ·   Local / interne\nconception, titre, dimensions, style, quantité → maquette"
+   ],
+   [
+    "20   atelier.matieres",
+    "Nomenclature et fournitures   ·   Local / interne\nconception, quantité, matières → nomenclature"
+   ],
+   [
+    "21   atelier.cout",
+    "Chiffrage de la série   ·   Simulation / interne\nnomenclature, tarif, quantité → chiffrage"
+   ],
+   [
+    "22   atelier.sequence",
+    "Séquence de production   ·   Simulation / interne\nconception, quantité, cadence, étapes → séquence"
+   ],
+   [
+    "23   atelier.fiche",
+    "Fiche technique   ·   Local / interne\nconception, quantité, dimensions → fiche"
+   ]
+  ],
+  "note": "Un métier et une faculté sont deux chemins vers la même opération. Utiliser son identifiant pour éviter un doublon.",
+  "source": "agentic/engine/capabilities.ts   ·   agentic/engine/axes.ts",
+  "caption": "",
+  "nom": "Conception",
+  "id": "guide22",
+  "titre": "Mémoire et conception",
+  "position": 22,
+  "rubrique": "Opérations",
+  "constat": "Opérations 16 à 23 sur 30. La première ligne associe le nom au statut et à la permission. La seconde donne les entrées puis les sorties du registre."
+ },
+ {
+  "group": "Registre agentique",
+  "title": "Production et livraison",
+  "lead": "Opérations 24 à 30 sur 30. La première ligne associe le nom au statut et à la permission. La seconde donne les entrées puis les sorties du registre.",
+  "rows": [
+   [
+    "24   atelier.annuaire",
+    "Talents et prestations   ·   Local / interne\nconception, besoin → correspondances"
+   ],
+   [
+    "25   atelier.repas",
+    "Repas et tables   ·   Simulation / interne\nconception, effectif, places, prix du repas → réception"
+   ],
+   [
+    "26   atelier.bilan",
+    "Bilan du budget   ·   Local / interne\nconception, budget → bilan"
+   ],
+   [
+    "27   atelier.programme",
+    "Programme des interventions   ·   Local / interne\nconception, calendrier → programme"
+   ],
+   [
+    "28   atelier.dossier",
+    "Produire les fichiers métier   ·   Local / accord humain\nconception → dossier"
+   ],
+   [
+    "29   atelier.machine",
+    "Fabrication physique   ·   À connecter / bloqué\ncontrôles métier → pièce fabriquée"
+   ],
+   [
+    "30   atelier.commande",
+    "Réservation ou commande réelle   ·   À connecter / bloqué\naccord du prestataire → commande confirmée"
+   ]
+  ],
+  "note": "Le registre décrit 20 opérations locales, 5 simulations et 5 opérations à connecter. Les sorties de ces dernières restent théoriques.",
+  "source": "agentic/engine/capabilities.ts   ·   agentic/engine/axes.ts",
+  "caption": "",
+  "nom": "Livraison",
+  "id": "guide23",
+  "titre": "Production et livraison",
+  "position": 23,
+  "rubrique": "Opérations",
+  "constat": "Opérations 24 à 30 sur 30. La première ligne associe le nom au statut et à la permission. La seconde donne les entrées puis les sorties du registre."
+ },
+ {
+  "group": "Registre agentique",
+  "title": "Les formules de coordination",
+  "lead": "Chaque séquence renvoie aux numéros du registre. Vérifier le déclencheur et le résultat attendu avant de reprendre une suite d’opérations.",
+  "rows": [
+   [
+    "Changement de programme",
+    "01 → 12 → 13 → 14     /     Décalage manuel d’une séquence\nContrôle attendu — Durées musicales ≥ temps de cocktail."
+   ],
+   [
+    "Problème de placement",
+    "03 → 04 → 17     /     Invité confirmé sans table ou table pleine\nContrôle attendu — Aucun siège en double."
+   ],
+   [
+    "Météo défavorable (Plan B)",
+    "02 → 12 → 13 → 09 → 14     /     Alerte pluie / orage sur Mont Noir\nContrôle attendu — Validation humaine obligatoire avant toute communication."
+   ],
+   [
+    "Coordination des prestataires",
+    "09 → 10 → 12 → 16     /     Point de contrôle hebdomadaire (simulé)\nContrôle attendu — Tous les contrats non signés remontés."
+   ]
+  ],
+  "note": "Retard d’un prestataire et Changement de programme réutilisent les mêmes opérations. Leurs déclencheurs et leurs contrôles diffèrent. Conserver les deux modèles.",
+  "source": "agentic/data/initialFormulas.ts   ·   agentic/engine/formulaEngine.ts",
+  "caption": "",
+  "nom": "Coordination",
+  "id": "guide24",
+  "titre": "Les formules de coordination",
+  "position": 24,
+  "rubrique": "Opérations",
+  "constat": "Chaque séquence renvoie aux numéros du registre. Vérifier le déclencheur et le résultat attendu avant de reprendre une suite d’opérations."
+ },
+ {
+  "group": "Transmission",
+  "title": "Une seule mémoire de projet",
+  "lead": "Le tableau, la capsule et Jour J présentent un même état. Pour modifier une valeur depuis plusieurs vues, conserver une porte d’écriture et une seule clé par information.",
+  "rows": [
+   [
+    "Projet",
+    "Workspace.tsx sélectionne le projet et centralise les écritures. local.ts contrôle révision, verrous, engagements protégés et archives. Une révision concurrente impose une nouvelle lecture."
+   ],
+   [
+    "Données",
+    "snapshot.wedding, snapshot.agents, snapshot.validations et snapshot.events appartiennent au même projet que capsule, docs et formulas. Project.parcours reste la version de travail du récit."
+   ],
+   [
+    "Calculs",
+    "collectiveMemory.ts porte le graphe d’impact. calculations.ts et metrics.ts produisent les valeurs. temporalEngine.ts traite le temps. Une dépendance d’exécution ne décrit pas nécessairement un impact métier."
+   ],
+   [
+    "Recherche",
+    "proactiveEngine.evaluateConvergence décrit l’état. convergenceEngine.runAimeConvergence explore des combinaisons bornées. Garder les hypothèses séparées des faits."
+   ],
+   [
+    "Isolation",
+    "Le laboratoire valide et simule sur une copie de démonstration. L’archive, l’URL, le journal de diagnostic et la projection ne doivent jamais servir de raccourcis pour contourner les permissions."
+   ]
+  ],
+  "note": "Règle de reprise. Relier une nouvelle vue au projet sélectionné par identifiant. Aucun rapprochement automatique par prénoms, nom de fichier ou similarité de texte.",
+  "source": "AGENTS.md   ·   wedding/Workspace.tsx   ·   wedding/local.ts   ·   agentic/engine/",
+  "caption": "",
+  "nom": "Projet unique",
+  "id": "guide25",
+  "titre": "Une seule mémoire de projet",
+  "position": 25,
+  "rubrique": "Transmission",
+  "constat": "Le tableau, la capsule et Jour J présentent un même état. Pour modifier une valeur depuis plusieurs vues, conserver une porte d’écriture et une seule clé par information."
+ },
+ {
+  "group": "Transmission",
+  "title": "Un seul mode d’emploi",
+  "lead": "Proposition pour simplifier l’application. Le mode d’emploi devient la destination unique de la documentation. Les gestes opérationnels restent dans le contexte où l’on agit.",
+  "rows": [
+   [
+    "Accès unique",
+    "Conserver Réglages puis Mode d’emploi. Les anciens liens d’aide pointent sur la section correspondante. Un retour ramène au projet et au brouillon d’origine."
+   ],
+   [
+    "Première lecture",
+    "Ouvrir directement la page des trois gestes pour une première visite. Depuis une table ou un contrat, rejoindre la bonne page avec son ancre. Éviter les écrans de choix intermédiaires."
+   ],
+   [
+    "Planche et action",
+    "Dans le manuel, montrer le dessin, les entrées et les effets. Dans l’application, garder une seule commande d’exécution pour l’action courante. Une illustration du manuel ne valide rien."
+   ],
+   [
+    "Atelier de conception",
+    "Rassembler les explications du laboratoire ici. Garder les outils de mesure et de test dans une vue de conception tant que leur remplacement fonctionnel n’est pas vérifié."
+   ],
+   [
+    "Mesure",
+    "Comparer avant et après sur trois tâches identiques. Compter écrans, clics et retours en arrière pour simuler 20 repas, retrouver un contrat et restaurer une capsule. Vérifier aussi les erreurs et abandons."
+   ]
+  ],
+  "note": "Cette organisation est proposée pour l’application. Le présent manuel réunit déjà les dessins et les explications dans une seule interface.",
+  "source": "Proposition éditoriale   /   Guide et laboratoire",
+  "caption": "",
+  "nom": "Navigation",
+  "id": "guide26",
+  "titre": "Un seul mode d’emploi",
+  "position": 26,
+  "rubrique": "Transmission",
+  "constat": "Proposition pour simplifier l’application. Le mode d’emploi devient la destination unique de la documentation. Les gestes opérationnels restent dans le contexte où l’on agit."
+ },
+ {
+  "group": "Transmission",
+  "title": "Consignes pour une IA",
+  "lead": "Transmettre cette page avec le dossier. Pour modifier le logiciel, joindre aussi les sources concernées. Le texte ci-dessous peut être repris comme instruction de travail.",
+  "rows": [
+   [
+    "01   Lire",
+    "Identifie la tâche, le projet actif et les pages pertinentes. Cite les clés et les sources utilisées. Distingue les faits de la version 26, les démonstrations, les propositions et les données manquantes."
+   ],
+   [
+    "02   Réutiliser",
+    "Cherche d’abord le composant, l’opération et le modèle par identifiant. Conserve Weave, ToolIcon, AGENT_ORDER et les seize couches. Ne recrée aucun registre ni stockage parallèle."
+   ],
+   [
+    "03   Simuler",
+    "Pour chaque changement, énumère la valeur initiale, son unité, la règle de calcul, le résultat et les effets indirects. Si une entrée manque, indique le manque. Ne fabrique aucun accord, prix ou horaire."
+   ],
+   [
+    "04   Protéger",
+    "Travaille sur une copie. Respecte les verrous, la version, les permissions et la confirmation humaine. N’active aucun service externe, paiement, signature, envoi, dépôt ou commande."
+   ],
+   [
+    "05   Restituer",
+    "Rends une réponse avec les rubriques Demande, Sources, Hypothèses, Avant et après, Décision requise, Tests et Limites. Indique les contrôles réellement passés et les éléments qui restent à vérifier."
+   ]
+  ],
+  "note": "Le HTML contient les registres dans le bloc aime-data. L’export texte rassemble le manuel et les données. Les clés du code font autorité.",
+  "source": "Convention de transmission   /   AIME 26",
+  "caption": "",
+  "nom": "Transmission IA",
+  "id": "guide27",
+  "titre": "Consignes pour une IA",
+  "position": 27,
+  "rubrique": "Transmission",
+  "constat": "Transmettre cette page avec le dossier. Pour modifier le logiciel, joindre aussi les sources concernées. Le texte ci-dessous peut être repris comme instruction de travail."
+ },
+ {
+  "group": "Transmission",
+  "title": "Index des douze planches",
+  "lead": "Ces douze planches reprennent le laboratoire. Pour retrouver leur origine, compléter la route #/design-system/ avec la clé indiquée.",
+  "rows": [
+   [
+    "01   Cadran",
+    "cadran   /   wedding/Wheel.tsx"
+   ],
+   [
+    "02   Capsule AI + ME",
+    "capsule   /   components/Capsule.tsx"
+   ],
+   [
+    "03   Couches",
+    "couches   /   capsules/Circles.tsx"
+   ],
+   [
+    "04   CIRCLE +",
+    "flux   /   capsules/Circuit.tsx"
+   ],
+   [
+    "05   Fondations",
+    "fondations   /   agentic/design/tokens.ts"
+   ],
+   [
+    "06   Pictogrammes",
+    "pictogrammes   /   components/ToolIcon.tsx"
+   ],
+   [
+    "07   Rosace",
+    "rosace   /   components/Capsule.tsx"
+   ],
+   [
+    "08   Agents",
+    "agents   /   agentic/data/demoWedding.ts"
+   ],
+   [
+    "09   Capacités",
+    "capacites   /   agentic/engine/capabilities.ts"
+   ],
+   [
+    "10   Formules",
+    "formules   /   agentic/data/initialFormulas.ts"
+   ],
+   [
+    "11   Moteurs",
+    "moteurs   /   agentic/engine/collectiveMemory.ts"
+   ],
+   [
+    "12   Audit du système",
+    "audit   /   design-system/reference.ts"
+   ]
+  ],
+  "note": "Sources complémentaires dans l’archive 26. Lire le guide dans pages/Guide.tsx, les notices dans public/planches.json et les arbitrages dans docs/DESIGN-SYSTEM.md.",
+  "source": "AIME®   /   Matthieu Lecointre   /   27 décembre 2026",
+  "caption": "",
+  "nom": "Index",
+  "id": "guide28",
+  "titre": "Index des douze planches",
+  "position": 28,
+  "rubrique": "Transmission",
+  "constat": "Ces douze planches reprennent le laboratoire. Pour retrouver leur origine, compléter la route #/design-system/ avec la clé indiquée."
+ },
+ {
+  "position": 29,
+  "id": "guide29",
+  "rubrique": "Transmission",
+  "titre": "Les espaces du site",
+  "nom": "Espaces du site",
+  "lead": "Une même capsule peut décrire une personne, un collectif ou un événement. L’espace actif détermine quelles informations lire.",
+  "rows": [
+   [
+    "Découvrir",
+    "Le récit présente les connexions et le parcours du fondateur. Le portrait de démonstration reste distinct de la mémoire privée."
+   ],
+   [
+    "Ma capsule",
+    "Sélectionner le projet par son titre. Les trois commandes donnent accès aux talents, aux connexions et aux informations personnelles."
+   ],
+   [
+    "Studio",
+    "Personnaliser les informations, les offres et les couches. Une association relie deux références du projet courant."
+   ],
+   [
+    "Atelier",
+    "Partir d’une intention pour préparer une fiche, un devis indicatif ou un fichier de travail."
+   ],
+   [
+    "LE MONDE AIME",
+    "Consulter les missions envisagées du collectif. L’attribution d’une responsabilité reste une décision humaine."
+   ]
+  ],
+  "note": "Cette édition documente les espaces du site. Elle ne contient aucune donnée personnelle de navigateur.",
+  "source": "README.md   ·   AGENTS.md",
+  "constat": "Une même capsule peut décrire une personne, un collectif ou un événement. L’espace actif détermine quelles informations lire."
+ },
+ {
+  "position": 30,
+  "id": "guide30",
+  "rubrique": "Transmission",
+  "titre": "Une seule capsule",
+  "nom": "Dossier IA",
+  "lead": "Architecture Intelligente de la Mémoire Ensemble. Une personne peut proposer le même savoir-faire à plusieurs projets. Chaque projet conserve ses propres décisions.",
+  "rows": [
+   [
+    "Explorer",
+    "Les planches 01 à 12 reprennent le laboratoire, ses instruments et leurs règles. Sélectionnez un élément pour lire son rôle dans l’inspecteur."
+   ],
+   [
+    "Utiliser",
+    "Les planches 13 à 20 décrivent les gestes et les essais. Les planches 21 à 24 complètent les opérations et les modèles."
+   ],
+   [
+    "Transmettre",
+    "Les planches suivantes détaillent le temps, les pictogrammes, les formules et les spécialisations métier. Exportez le dossier IA pour transmettre les règles à un agent."
+   ]
+  ],
+  "note": "Conception et direction artistique — Matthieu Lecointre. Édition du 27 décembre 2026.",
+  "source": "README.md   ·   AGENTS.md",
+  "constat": "Architecture Intelligente de la Mémoire Ensemble. Une personne peut proposer le même savoir-faire à plusieurs projets. Chaque projet conserve ses propres décisions."
+ },
+ {
+  "id": "guide31",
+  "position": 31,
+  "rubrique": "Radial Jour",
+  "nom": "Journée",
+  "titre": "La journée sur quatre anneaux",
+  "lead": "Lire du centre vers la couronne. Chaque séquence garde son identifiant, son début et sa durée. Les instants sans durée apparaissent comme des points.",
+  "rows": [
+   [
+    "01   Moments • r 165",
+    "Accueil, cérémonie, cocktail, dîner et bal structurent la journée. Le début et la durée restent en minutes."
+   ],
+   [
+    "02   Prestataires • r 210",
+    "Relier les interventions au moment parent. Un morceau déjà représenté par une prestation liée ne doit pas créer un doublon."
+   ],
+   [
+    "03   Préparation • r 255",
+    "Les trajets, livraisons, préparatifs et installations occupent le troisième anneau. Une navette ponctuelle a une durée nulle."
+   ],
+   [
+    "04   Changements • r 281",
+    "Repérer les modifications et les conflits. Masquer un anneau filtre la vue sans supprimer de donnée."
+   ]
+  ],
+  "note": "Coordonnées dans un repère de 1 000 × 1 000, centre (500, 500). Le dessin reprend les données de démonstration du Mont Noir.",
+  "source": "wedding/DayDial.tsx   ·   wedding/day.ts   ·   agentic/engine/radial.ts",
+  "constat": "Lire du centre vers la couronne. Chaque séquence garde son identifiant, son début et sa durée. Les instants sans durée apparaissent comme des points.",
+  "kind": "jour",
+  "mode": 0,
+  "caption": "Journée   /   Radial Jour"
+ },
+ {
+  "id": "guide32",
+  "position": 32,
+  "rubrique": "Radial Jour",
+  "nom": "Jour J",
+  "titre": "Le retard de la cérémonie",
+  "lead": "Le scénario ajoute trente minutes à la cérémonie e4. Les deux vues proviennent du calcul dayEvents sur une copie de la démonstration.",
+  "rows": [
+   [
+    "15 h 00 → 15 h 30",
+    "La cérémonie garde 45 minutes. Elle se termine à 16 h 15. Un déplacement simulé ne vaut pas accord sur le changement."
+   ],
+   [
+    "16 h 00 → 16 h 15",
+    "Le cocktail passe de 120 à 105 minutes. Le calcul absorbe 15 minutes en respectant le minimum de 75 minutes. La fin reste à 18 h."
+   ],
+   [
+    "23 h 00 • horaire fixe",
+    "La navette présente un conflit avec la fin du bal. Cette alerte existe déjà dans la journée initiale. Ne pas l’attribuer automatiquement au retard."
+   ],
+   [
+    "Retour",
+    "Repasser sur Prévu puis vérifier le projet. Un créneau à 22 h de 210 minutes se termine à 1 h 30 le lendemain."
+   ]
+  ],
+  "note": "La simulation illustre une conséquence. Vérifier les contraintes et la révision du projet avant de retenir un changement.",
+  "source": "wedding/DayDial.tsx   ·   wedding/day.ts   ·   agentic/engine/radial.ts",
+  "constat": "Le scénario ajoute trente minutes à la cérémonie e4. Les deux vues proviennent du calcul dayEvents sur une copie de la démonstration.",
+  "kind": "jour",
+  "mode": 1,
+  "caption": "Jour J   /   Radial Jour"
+ },
+ {
+  "id": "guide33",
+  "position": 33,
+  "rubrique": "Radial Jour",
+  "nom": "Lecture et relevés",
+  "titre": "Prévu, simulé et réel",
+  "lead": "En mode Réel, l’affichage utilise le relevé si celui-ci existe. À défaut, l’heure prévue sert de repère et doit rester identifiée comme telle.",
+  "rows": [
+   [
+    "Angle",
+    "Pour m minutes depuis minuit, θ = m / 4 − 90°. Une durée de d minutes ajoute d / 4 degrés. Conserver la date avant de ramener l’angle sur un tour."
+   ],
+   [
+    "Lecture",
+    "La couronne comporte 144 graduations. Le curseur parcourt 0 à 1 439 minutes par pas de 1 minute. Vitesses de lecture disponibles : 1, 5, 15 ou 60 minutes par seconde."
+   ],
+   [
+    "Relevé",
+    "Seul un événement local hors essai peut recevoir un début constaté. Ne jamais fabriquer une heure réelle à partir de l’horloge de lecture."
+   ],
+   [
+    "Contrôle",
+    "Si deux marqueurs se touchent, décaler les repères visuels. Conserver les heures et les limites contractuelles. Fournir en parallèle la liste chronologique."
+   ]
+  ],
+  "note": "Aucun relevé personnel dans cette planche. La lecture automatique sert à parcourir la journée, sans agir sur les engagements.",
+  "source": "wedding/DayDial.tsx   ·   wedding/day.ts   ·   agentic/engine/radial.ts",
+  "constat": "En mode Réel, l’affichage utilise le relevé si celui-ci existe. À défaut, l’heure prévue sert de repère et doit rester identifiée comme telle.",
+  "kind": "jour",
+  "mode": 2,
+  "caption": "Lecture et relevés   /   Radial Jour"
+ },
+ {
+  "id": "guide34",
+  "position": 34,
+  "rubrique": "Bibliothèque radiale",
+  "nom": "R01 à R04",
+  "titre": "Les échelles de temps",
+  "lead": "Choisir le modèle en fonction de la question posée. Les valeurs illustrent la géométrie de référence.",
+  "rows": [
+   [
+    "R01   Jour J",
+    "24 h · 144 graduations · Reporter les moments autorisés sur 24 heures."
+   ],
+   [
+    "R02   Quotidien",
+    "Rendez-vous · journée · Filtrer sur la date choisie."
+   ],
+   [
+    "R03   Hebdomadaire",
+    "7 jours · charge · Conserver les jours sans rendez-vous."
+   ],
+   [
+    "R04   Mensuel",
+    "Dates · échéances · Adapter la longueur au mois réel."
+   ]
+  ],
+  "note": "Le kit contient les SVG d’origine. La planche en donne une lecture à l’encre. Les 24 spécimens ne représentent pas 24 agents.",
+  "source": "lib/wedding/radial-official.ts",
+  "constat": "Choisir le modèle en fonction de la question posée. Les valeurs illustrent la géométrie de référence.",
+  "kind": "rad",
+  "start": 0,
+  "count": 4,
+  "caption": "R01 à R04   /   Bibliothèque radiale"
+ },
+ {
+  "id": "guide35",
+  "position": 35,
+  "rubrique": "Bibliothèque radiale",
+  "nom": "R05 à R08",
+  "titre": "Du rythme au budget",
+  "lead": "Choisir le modèle en fonction de la question posée. Les valeurs illustrent la géométrie de référence.",
+  "rows": [
+   [
+    "R05   Annuel",
+    "12 mois · saisons · Séparer les saisons par mois."
+   ],
+   [
+    "R06   Musical",
+    "Tempo · mesures · Ne pas confondre battements et minutes."
+   ],
+   [
+    "R07   Événementiel",
+    "Scènes · programme · Vérifier la scène et la durée."
+   ],
+   [
+    "R08   Budget",
+    "Catégories · répartition · Distinguer le prévu, l’engagé et le payé."
+   ]
+  ],
+  "note": "Le kit contient les SVG d’origine. La planche en donne une lecture à l’encre. Les 24 spécimens ne représentent pas 24 agents.",
+  "source": "lib/wedding/radial-official.ts",
+  "constat": "Choisir le modèle en fonction de la question posée. Les valeurs illustrent la géométrie de référence.",
+  "kind": "rad",
+  "start": 4,
+  "count": 4,
+  "caption": "R05 à R08   /   Bibliothèque radiale"
+ },
+ {
+  "id": "guide36",
+  "position": 36,
+  "rubrique": "Bibliothèque radiale",
+  "nom": "R09 à R12",
+  "titre": "Objectifs et personnes",
+  "lead": "Choisir le modèle en fonction de la question posée. Les valeurs illustrent la géométrie de référence.",
+  "rows": [
+   [
+    "R09   Financement participatif",
+    "Collecte · objectif · Séparer promesses et montants confirmés."
+   ],
+   [
+    "R10   Progression",
+    "Étapes · avancement · Indiquer le nombre total d’étapes."
+   ],
+   [
+    "R11   Projets",
+    "Jalons · livrables · Relier chaque jalon à un livrable."
+   ],
+   [
+    "R12   Famille",
+    "Personnes · liens · Limiter les personnes visibles au périmètre autorisé."
+   ]
+  ],
+  "note": "Le kit contient les SVG d’origine. La planche en donne une lecture à l’encre. Les 24 spécimens ne représentent pas 24 agents.",
+  "source": "lib/wedding/radial-official.ts",
+  "constat": "Choisir le modèle en fonction de la question posée. Les valeurs illustrent la géométrie de référence.",
+  "kind": "rad",
+  "start": 8,
+  "count": 4,
+  "caption": "R09 à R12   /   Bibliothèque radiale"
+ },
+ {
+  "id": "guide37",
+  "position": 37,
+  "rubrique": "Bibliothèque radiale",
+  "nom": "R13 à R16",
+  "titre": "Rôles, places et mémoire",
+  "lead": "Choisir le modèle en fonction de la question posée. Les valeurs illustrent la géométrie de référence.",
+  "rows": [
+   [
+    "R13   Association",
+    "Membres · rôles · Un rôle affiché ne confère aucun mandat."
+   ],
+   [
+    "R14   Placement",
+    "Tables · invités · Compter uniquement les sièges occupés."
+   ],
+   [
+    "R15   Compétences",
+    "Axes · maîtrise · Préciser l’échelle de chaque axe."
+   ],
+   [
+    "R16   Mémoire",
+    "Époques · souvenirs · Sélectionner les chapitres partageables."
+   ]
+  ],
+  "note": "Le kit contient les SVG d’origine. La planche en donne une lecture à l’encre. Les 24 spécimens ne représentent pas 24 agents.",
+  "source": "lib/wedding/radial-official.ts",
+  "constat": "Choisir le modèle en fonction de la question posée. Les valeurs illustrent la géométrie de référence.",
+  "kind": "rad",
+  "start": 12,
+  "count": 4,
+  "caption": "R13 à R16   /   Bibliothèque radiale"
+ },
+ {
+  "id": "guide38",
+  "position": 38,
+  "rubrique": "Bibliothèque radiale",
+  "nom": "R17 à R20",
+  "titre": "Relations et composition",
+  "lead": "Choisir le modèle en fonction de la question posée. Les valeurs illustrent la géométrie de référence.",
+  "rows": [
+   [
+    "R17   Convergence",
+    "Actions · centre · Montrer la décision attendue au centre."
+   ],
+   [
+    "R18   Dépendances",
+    "Prérequis · relations · Orienter les liens du prérequis vers le résultat."
+   ],
+   [
+    "R19   12 univers",
+    "Navigation · 12 univers · Filtrer les univers hors contexte."
+   ],
+   [
+    "R20   Composition",
+    "Capacités · résultat · Dédupliquer les producteurs communs."
+   ]
+  ],
+  "note": "Le kit contient les SVG d’origine. La planche en donne une lecture à l’encre. Les 24 spécimens ne représentent pas 24 agents.",
+  "source": "lib/wedding/radial-official.ts",
+  "constat": "Choisir le modèle en fonction de la question posée. Les valeurs illustrent la géométrie de référence.",
+  "kind": "rad",
+  "start": 16,
+  "count": 4,
+  "caption": "R17 à R20   /   Bibliothèque radiale"
+ },
+ {
+  "id": "guide39",
+  "position": 39,
+  "rubrique": "Bibliothèque radiale",
+  "nom": "R21 à R24",
+  "titre": "Cycles et disponibilité",
+  "lead": "Choisir le modèle en fonction de la question posée. Les valeurs illustrent la géométrie de référence.",
+  "rows": [
+   [
+    "R21   Point Zéro",
+    "Spirale · proportion · La spirale exprime une proportion."
+   ],
+   [
+    "R22   Récurrences",
+    "Cycles · répétition · Préciser fréquence et fin de répétition."
+   ],
+   [
+    "R23   Comparaison",
+    "Deux séries · écarts · Afficher une différence de taux en points."
+   ],
+   [
+    "R24   Disponibilité",
+    "Créneaux · disponibilité · N’affirmer une disponibilité que sur les créneaux renseignés."
+   ]
+  ],
+  "note": "Le kit contient les SVG d’origine. La planche en donne une lecture à l’encre. Les 24 spécimens ne représentent pas 24 agents.",
+  "source": "lib/wedding/radial-official.ts",
+  "constat": "Choisir le modèle en fonction de la question posée. Les valeurs illustrent la géométrie de référence.",
+  "kind": "rad",
+  "start": 20,
+  "count": 4,
+  "caption": "R21 à R24   /   Bibliothèque radiale"
+ },
+ {
+  "id": "guide40",
+  "position": 40,
+  "rubrique": "Pictogrammes",
+  "nom": "Instruments",
+  "titre": "Instruments en médaillon",
+  "lead": "La clé interne relie le cadran, le tableau et les formules.",
+  "rows": [
+   [
+    "01–04",
+    "Calendrier / planning   ·   Invités / invites   ·   Tables / placement   ·   Budget / budget"
+   ],
+   [
+    "05–08",
+    "Cagnotte / cagnotte   ·   Prestataires / prestataires   ·   Contrats / contrats   ·   Logistique / logistique"
+   ],
+   [
+    "09–12",
+    "Musique / musique   ·   Messages / communication   ·   Souvenirs / souvenirs   ·   Sécurité / securite"
+   ]
+  ],
+  "note": "Nom du fichier dans pictos/ : instrument-<clé>.svg. Conserver un libellé visible ou un nom accessible.",
+  "source": "design-system/Graphic.tsx   ·   design-system/Ink.tsx",
+  "constat": "La clé interne relie le cadran, le tableau et les formules.",
+  "kind": "pic",
+  "start": 0,
+  "count": 12,
+  "caption": "Instruments   /   Pictogrammes"
+ },
+ {
+  "id": "guide41",
+  "position": 41,
+  "rubrique": "Pictogrammes",
+  "nom": "Couches",
+  "titre": "Couches en médaillon",
+  "lead": "Les couches pointent vers ME, AI ou CIRCLE +. Leur clé permet de relire la valeur à la source.",
+  "rows": [
+   [
+    "01–04",
+    "Talents / talents   ·   Services / services   ·   Compétences / mobilisables   ·   Formules / formules"
+   ],
+   [
+    "05–08",
+    "Possibilités / possibilites   ·   Organisation / organisation   ·   Calendrier / calendrier   ·   Connexions / connexions"
+   ],
+   [
+    "09–12",
+    "Projets / projets   ·   Simulations / simulations   ·   Décisions / decisions   ·   Identité / identite"
+   ],
+   [
+    "13–16",
+    "Parcours / parcours   ·   Acquis / acquis   ·   Documents / documents   ·   Préférences / preferences"
+   ]
+  ],
+  "note": "Nom du fichier dans pictos/ : couche-<clé>.svg. Conserver un libellé visible ou un nom accessible.",
+  "source": "design-system/Graphic.tsx   ·   design-system/Ink.tsx",
+  "constat": "Les couches pointent vers ME, AI ou CIRCLE +. Leur clé permet de relire la valeur à la source.",
+  "kind": "pic",
+  "start": 12,
+  "count": 16,
+  "caption": "Couches   /   Pictogrammes"
+ },
+ {
+  "id": "guide42",
+  "position": 42,
+  "rubrique": "Pictogrammes",
+  "nom": "Facultés",
+  "titre": "Facultés en médaillon",
+  "lead": "La faculté décrit le type de raisonnement ou d’action. Elle sert à sélectionner des capacités.",
+  "rows": [
+   [
+    "01–04",
+    "Observer / observer   ·   Comprendre / comprendre   ·   Rechercher / rechercher   ·   Connecter / connecter"
+   ],
+   [
+    "05–08",
+    "Organiser / organiser   ·   Calculer / calculer   ·   Anticiper / anticiper   ·   Simuler / simuler"
+   ],
+   [
+    "09–12",
+    "Vérifier / verifier   ·   Exécuter / executer   ·   Créer / creer   ·   Mémoriser / memoriser"
+   ]
+  ],
+  "note": "Nom du fichier dans pictos/ : cognition-<clé>.svg. Conserver un libellé visible ou un nom accessible.",
+  "source": "design-system/Graphic.tsx   ·   design-system/Ink.tsx",
+  "constat": "La faculté décrit le type de raisonnement ou d’action. Elle sert à sélectionner des capacités.",
+  "kind": "pic",
+  "start": 28,
+  "count": 12,
+  "caption": "Facultés   /   Pictogrammes"
+ },
+ {
+  "id": "guide43",
+  "position": 43,
+  "rubrique": "Pictogrammes",
+  "nom": "Métiers",
+  "titre": "Métiers en médaillon",
+  "lead": "Un métier peut mobiliser plusieurs facultés. Le site spécialisé retient uniquement les fonctions utiles.",
+  "rows": [
+   [
+    "01–04",
+    "Organisation / organisation   ·   Finances / finances   ·   Invités / invites   ·   Réception / reception"
+   ],
+   [
+    "05–08",
+    "Gastronomie / gastronomie   ·   Musique / musique   ·   Image / image   ·   Décoration / decoration"
+   ],
+   [
+    "09–12",
+    "Mode et beauté / mode   ·   Artisanat / artisanat   ·   Création digitale / digital   ·   Mémoire et administration / memoire"
+   ]
+  ],
+  "note": "Nom du fichier dans pictos/ : metier-<clé>.svg. Conserver un libellé visible ou un nom accessible.",
+  "source": "design-system/Graphic.tsx   ·   design-system/Ink.tsx",
+  "constat": "Un métier peut mobiliser plusieurs facultés. Le site spécialisé retient uniquement les fonctions utiles.",
+  "kind": "pic",
+  "start": 40,
+  "count": 12,
+  "caption": "Métiers   /   Pictogrammes"
+ },
+ {
+  "id": "guide44",
+  "position": 44,
+  "rubrique": "Pictogrammes",
+  "nom": "Talents",
+  "titre": "Talents en médaillon",
+  "lead": "Six associations éditoriales de talents sont décrites dans le registre. Elles suggèrent un usage sans déclencher d’action.",
+  "rows": [
+   [
+    "Profitez de votre mariage. Organisez le reste.",
+    "wedding + organize"
+   ],
+   [
+    "Donnez une musique à chaque souvenir.",
+    "wedding + music"
+   ],
+   [
+    "Transformez vos inspirations en créations.",
+    "music + create"
+   ],
+   [
+    "Découvrez le monde à votre rythme.",
+    "lang + learn"
+   ],
+   [
+    "Faites grandir vos projets dans la durée.",
+    "organize + learn"
+   ],
+   [
+    "Partagez vos idées au-delà des frontières.",
+    "create + lang"
+   ]
+  ],
+  "note": "Ces exemples de rapprochement sont distincts des graphes de calcul. Registre associations.json.",
+  "source": "design-system/Graphic.tsx   ·   design-system/Ink.tsx",
+  "constat": "Le talent est déclaré dans ME puis proposé dans AI. Son pictogramme ne constitue pas une preuve de qualification.",
+  "kind": "pic",
+  "start": 52,
+  "count": 6,
+  "caption": "Talents   /   Pictogrammes"
+ },
+ {
+  "id": "guide45",
+  "position": 45,
+  "rubrique": "Icônes de l’interface",
+  "nom": "001 – 020",
+  "titre": "Interface · Archive à ChefHat",
+  "lead": "Inventaire des imports Lucide nommés du code source. Le nom de chaque dessin correspond au fichier SVG et au composant.",
+  "rows": [
+   [
+    "Ligne 1",
+    "Archive, ArchiveRestore, ArrowDown, ArrowLeft, ArrowRight"
+   ],
+   [
+    "Ligne 2",
+    "ArrowUp, ArrowUpRight, BadgeCheck, BookOpen, Box"
+   ],
+   [
+    "Ligne 3",
+    "Boxes, BriefcaseBusiness, Bus, Calculator, CalendarClock"
+   ],
+   [
+    "Ligne 4",
+    "CalendarDays, Camera, ChartNoAxesColumn, Check, ChefHat"
+   ]
+  ],
+  "note": "Conserver le viewBox 24 × 24. Un même tracé peut porter plusieurs usages. Choisir le nom accessible selon l’action.",
+  "source": "src/   ·   Imports lucide-react   ·   interface/",
+  "constat": "Inventaire des imports Lucide nommés du code source. Le nom de chaque dessin correspond au fichier SVG et au composant.",
+  "kind": "guis",
+  "start": 0,
+  "count": 20,
+  "caption": "001 – 020   /   Icônes de l’interface"
+ },
+ {
+  "id": "guide46",
+  "position": 46,
+  "rubrique": "Icônes de l’interface",
+  "nom": "021 – 040",
+  "titre": "Interface · ChevronDown à Disc3",
+  "lead": "Inventaire des imports Lucide nommés du code source. Le nom de chaque dessin correspond au fichier SVG et au composant.",
+  "rows": [
+   [
+    "Ligne 1",
+    "ChevronDown, ChevronLeft, ChevronRight, ChevronsRightLeft, CircleAlert"
+   ],
+   [
+    "Ligne 2",
+    "CircleCheck, CircleDot, CircleHelp, CirclePlay, ClipboardCheck"
+   ],
+   [
+    "Ligne 3",
+    "ClipboardList, Clock, Clock3, CloudRain, Coins"
+   ],
+   [
+    "Ligne 4",
+    "Compass, Component, ContactRound, Cpu, Disc3"
+   ]
+  ],
+  "note": "Conserver le viewBox 24 × 24. Un même tracé peut porter plusieurs usages. Choisir le nom accessible selon l’action.",
+  "source": "src/   ·   Imports lucide-react   ·   interface/",
+  "constat": "Inventaire des imports Lucide nommés du code source. Le nom de chaque dessin correspond au fichier SVG et au composant.",
+  "kind": "guis",
+  "start": 20,
+  "count": 20,
+  "caption": "021 – 040   /   Icônes de l’interface"
+ },
+ {
+  "id": "guide47",
+  "position": 47,
+  "rubrique": "Icônes de l’interface",
+  "nom": "041 – 060",
+  "titre": "Interface · Download à HeartHandshake",
+  "lead": "Inventaire des imports Lucide nommés du code source. Le nom de chaque dessin correspond au fichier SVG et au composant.",
+  "rows": [
+   [
+    "Ligne 1",
+    "Download, Expand, Eye, EyeOff, FileCheck2"
+   ],
+   [
+    "Ligne 2",
+    "FileDown, FileMusic, FilePlus2, FileText, Files"
+   ],
+   [
+    "Ligne 3",
+    "Flower2, Folder, FolderKanban, Gift, Grid2X2"
+   ],
+   [
+    "Ligne 4",
+    "HandHeart, Handshake, Headphones, Heart, HeartHandshake"
+   ]
+  ],
+  "note": "Conserver le viewBox 24 × 24. Un même tracé peut porter plusieurs usages. Choisir le nom accessible selon l’action.",
+  "source": "src/   ·   Imports lucide-react   ·   interface/",
+  "constat": "Inventaire des imports Lucide nommés du code source. Le nom de chaque dessin correspond au fichier SVG et au composant.",
+  "kind": "guis",
+  "start": 40,
+  "count": 20,
+  "caption": "041 – 060   /   Icônes de l’interface"
+ },
+ {
+  "id": "guide48",
+  "position": 48,
+  "rubrique": "Icônes de l’interface",
+  "nom": "061 – 080",
+  "titre": "Interface · History à MapPin",
+  "lead": "Inventaire des imports Lucide nommés du code source. Le nom de chaque dessin correspond au fichier SVG et au composant.",
+  "rows": [
+   [
+    "Ligne 1",
+    "History, Image, ImagePlus, Images, Info"
+   ],
+   [
+    "Ligne 2",
+    "KeyRound, Layers, Layers3, LayoutDashboard, LayoutGrid"
+   ],
+   [
+    "Ligne 3",
+    "Lightbulb, Link2, Link2Off, List, ListChecks"
+   ],
+   [
+    "Ligne 4",
+    "LoaderCircle, LockKeyhole, Mail, MailCheck, MapPin"
+   ]
+  ],
+  "note": "Conserver le viewBox 24 × 24. Un même tracé peut porter plusieurs usages. Choisir le nom accessible selon l’action.",
+  "source": "src/   ·   Imports lucide-react   ·   interface/",
+  "constat": "Inventaire des imports Lucide nommés du code source. Le nom de chaque dessin correspond au fichier SVG et au composant.",
+  "kind": "guis",
+  "start": 60,
+  "count": 20,
+  "caption": "061 – 080   /   Icônes de l’interface"
+ },
+ {
+  "id": "guide49",
+  "position": 49,
+  "rubrique": "Icônes de l’interface",
+  "nom": "081 – 100",
+  "titre": "Interface · Maximize à Pencil",
+  "lead": "Inventaire des imports Lucide nommés du code source. Le nom de chaque dessin correspond au fichier SVG et au composant.",
+  "rows": [
+   [
+    "Ligne 1",
+    "Maximize, Maximize2, Menu, MessageCircle, MicVocal"
+   ],
+   [
+    "Ligne 2",
+    "Minimize, Minimize2, Minus, Mouse, MoveHorizontal"
+   ],
+   [
+    "Ligne 3",
+    "Music, Music2, Network, Orbit, PackageOpen"
+   ],
+   [
+    "Ligne 4",
+    "Palette, Pause, PenLine, PenTool, Pencil"
+   ]
+  ],
+  "note": "Conserver le viewBox 24 × 24. Un même tracé peut porter plusieurs usages. Choisir le nom accessible selon l’action.",
+  "source": "src/   ·   Imports lucide-react   ·   interface/",
+  "constat": "Inventaire des imports Lucide nommés du code source. Le nom de chaque dessin correspond au fichier SVG et au composant.",
+  "kind": "guis",
+  "start": 80,
+  "count": 20,
+  "caption": "081 – 100   /   Icônes de l’interface"
+ },
+ {
+  "id": "guide50",
+  "position": 50,
+  "rubrique": "Icônes de l’interface",
+  "nom": "101 – 120",
+  "titre": "Interface · Play à Trash2",
+  "lead": "Inventaire des imports Lucide nommés du code source. Le nom de chaque dessin correspond au fichier SVG et au composant.",
+  "rows": [
+   [
+    "Ligne 1",
+    "Play, Plus, Printer, Radio, RefreshCw"
+   ],
+   [
+    "Ligne 2",
+    "RotateCcw, RotateCw, Route, Save, Scissors"
+   ],
+   [
+    "Ligne 3",
+    "Search, Settings2, Share2, ShieldCheck, SlidersHorizontal"
+   ],
+   [
+    "Ligne 4",
+    "Sparkles, Square, Star, Sun, Trash2"
+   ]
+  ],
+  "note": "Conserver le viewBox 24 × 24. Un même tracé peut porter plusieurs usages. Choisir le nom accessible selon l’action.",
+  "source": "src/   ·   Imports lucide-react   ·   interface/",
+  "constat": "Inventaire des imports Lucide nommés du code source. Le nom de chaque dessin correspond au fichier SVG et au composant.",
+  "kind": "guis",
+  "start": 100,
+  "count": 20,
+  "caption": "101 – 120   /   Icônes de l’interface"
+ },
+ {
+  "id": "guide51",
+  "position": 51,
+  "rubrique": "Icônes de l’interface",
+  "nom": "121 – 140",
+  "titre": "Interface · Triangle à ZoomOut",
+  "lead": "Inventaire des imports Lucide nommés du code source. Le nom de chaque dessin correspond au fichier SVG et au composant.",
+  "rows": [
+   [
+    "Ligne 1",
+    "Triangle, TriangleAlert, Truck, Undo2, Upload"
+   ],
+   [
+    "Ligne 2",
+    "UserRound, Users, UsersRound, Utensils, Video"
+   ],
+   [
+    "Ligne 3",
+    "Volume2, Wallet, WandSparkles, Waypoints, Wine"
+   ],
+   [
+    "Ligne 4",
+    "Workflow, Wrench, X, ZoomIn, ZoomOut"
+   ]
+  ],
+  "note": "Conserver le viewBox 24 × 24. Un même tracé peut porter plusieurs usages. Choisir le nom accessible selon l’action.",
+  "source": "src/   ·   Imports lucide-react   ·   interface/",
+  "constat": "Inventaire des imports Lucide nommés du code source. Le nom de chaque dessin correspond au fichier SVG et au composant.",
+  "kind": "guis",
+  "start": 120,
+  "count": 20,
+  "caption": "121 – 140   /   Icônes de l’interface"
+ },
+ {
+  "id": "guide52",
+  "position": 52,
+  "rubrique": "Composition",
+  "nom": "Combinaisons",
+  "titre": "Composer une formule",
+  "lead": "Le moteur part des résultats demandés et remonte les entrées. Exemple de série artisanale avec coût, cadence et fiche technique.",
+  "rows": [
+   [
+    "Choisir",
+    "Sélectionner de 1 à 6 objectifs distincts. Chaque objectif doit être reconnu par le registre de l’Atelier."
+   ],
+   [
+    "Résoudre",
+    "Ajouter la lecture de l’intention. Le chiffrage réclame une nomenclature. La produire une seule fois même si plusieurs sorties la demandent."
+   ],
+   [
+    "Contrôler",
+    "Rejeter toute dépendance circulaire, ambiguë, absente ou placée après son consommateur. Arrêter au-delà de huit étapes, intention et dossier compris."
+   ],
+   [
+    "Valider",
+    "Une simulation vérifie les hypothèses. La production de fichiers demande une confirmation humaine. Une commande réelle reste bloquée."
+   ]
+  ],
+  "note": "Les flèches représentent des dépendances de données. Le numéro identifie l’ordre retenu dans le registre.",
+  "source": "atelier/formules.ts   ·   agentic/engine/formulaEngine.ts",
+  "constat": "Le moteur part des résultats demandés et remonte les entrées. Exemple de série artisanale avec coût, cadence et fiche technique.",
+  "kind": "formula",
+  "formula": {
+   "id": "C01792",
+   "goals": [
+    "atelier.cout",
+    "atelier.sequence",
+    "atelier.fiche"
+   ],
+   "steps": [
+    "atelier.intention",
+    "atelier.matieres",
+    "atelier.cout",
+    "atelier.sequence",
+    "atelier.fiche",
+    "atelier.dossier"
+   ],
+   "dependencies": [
+    [],
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     3,
+     4,
+     5,
+     1
+    ]
+   ]
+  },
+  "caption": "Combinaisons   /   Composition"
+ },
+ {
+  "id": "guide53",
+  "position": 53,
+  "rubrique": "Composition",
+  "nom": "Dénombrement",
+  "titre": "Les 2 257 compositions",
+  "lead": "Le périmètre exhaustif est celui des ensembles d’objectifs du composeur Atelier de la version 26. Les permutations équivalentes ne sont pas recomptées.",
+  "rows": [
+   [
+    "17 objectifs détectables",
+    "12 sont candidats sans connecteur bloqué. Les 5 demandes externes sont identifiées puis écartées."
+   ],
+   [
+    "21 777 sélections examinées",
+    "16 517 écartées après assemblage pour blocage et 3 003 arrêtées à la limite de huit étapes. Le premier motif rencontré détermine le classement."
+   ],
+   [
+    "2 257 structures retenues",
+    "1 résultat : 12. Deux : 66. Trois : 220. Quatre : 495. Cinq : 792. Six : 672. Les six objectifs incluant le coût sans la nomenclature exigent une étape supplémentaire."
+   ],
+   [
+    "Portée",
+    "Les modèles événementiels, le texte libre, les prix et les dates ne sont pas dénombrés comme de nouvelles combinaisons. Une structure valide peut manquer de données."
+   ]
+  ],
+  "note": "Chaque entrée du fichier combinaisons.json contient les objectifs, étapes et dépendances numérotées à partir de 1.",
+  "source": "atelier/formules.ts   ·   agentic/engine/formulaEngine.ts",
+  "constat": "Le périmètre exhaustif est celui des ensembles d’objectifs du composeur Atelier de la version 26. Les permutations équivalentes ne sont pas recomptées.",
+  "kind": "formula",
+  "formula": {
+   "id": "C18432",
+   "goals": [
+    "atelier.annuaire",
+    "atelier.programme"
+   ],
+   "steps": [
+    "atelier.intention",
+    "atelier.annuaire",
+    "atelier.programme",
+    "atelier.dossier"
+   ],
+   "dependencies": [
+    [],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     2,
+     3,
+     1
+    ]
+   ]
+  },
+  "caption": "Dénombrement   /   Composition"
+ },
+ {
+  "id": "guide54",
+  "position": 54,
+  "rubrique": "Composition",
+  "nom": "Le Prisme",
+  "titre": "Du besoin à la décision",
+  "lead": "Le Prisme propose des chemins vers des sorties existantes. Pour préparer un repas, demander l’effectif, les places par table et le prix unitaire.",
+  "rows": [
+   [
+    "Besoin",
+    "Pour 100 convives, 8 sièges par table et 145 € par repas, calculer 13 tables et 14 500 € de repas."
+   ],
+   [
+    "Informations manquantes",
+    "Si le prix manque, conserver le calcul des tables dans la présentation et signaler que le chiffrage complet reste à renseigner."
+   ],
+   [
+    "Accès",
+    "Vérifier les instruments dépendants et les autorisations du projet. Un résultat visible ne donne aucun droit sur un autre espace."
+   ],
+   [
+    "Décision",
+    "Comparer les hypothèses. Demander l’accord avant de produire un fichier. Ne modifier aucune réponse RSVP à partir d’une projection."
+   ]
+  ],
+  "note": "Les 19 chemins sont documentés dans prisme.json, y compris les demandes à bloquer.",
+  "source": "atelier/formules.ts   ·   agentic/engine/formulaEngine.ts",
+  "constat": "Le Prisme propose des chemins vers des sorties existantes. Pour préparer un repas, demander l’effectif, les places par table et le prix unitaire.",
+  "kind": "formula",
+  "formula": {
+   "id": "C04096",
+   "goals": [
+    "atelier.repas"
+   ],
+   "steps": [
+    "atelier.intention",
+    "atelier.repas",
+    "atelier.dossier"
+   ],
+   "dependencies": [
+    [],
+    [
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ]
+  },
+  "caption": "Le Prisme   /   Composition"
+ },
+ {
+  "id": "guide55",
+  "position": 55,
+  "rubrique": "Modèles mariage",
+  "nom": "Désistement d’un invité",
+  "titre": "Désistement d’un invité",
+  "lead": "Un invité passe au statut Décliné.",
+  "rows": [
+   [
+    "Prérequis",
+    "Invité précédemment confirmé"
+   ],
+   [
+    "Résultat attendu",
+    "Effectif, tables et traiteur synchronisés ; message au traiteur soumis à validation."
+   ],
+   [
+    "Règle de contrôle",
+    "Total traiteur = confirmés × tarif unitaire."
+   ],
+   [
+    "Reprise",
+    "Reprise sûre via clé d’idempotence."
+   ]
+  ],
+  "note": "Modèle de bibliothèque. Aucune opération externe n’est lancée. Le graphe conserve les identifiants de capacité du moteur.",
+  "source": "agentic/data/initialFormulas.ts   ·   f-guest-cancel",
+  "constat": "Un invité passe au statut Décliné.",
+  "kind": "formula",
+  "formula": {
+   "id": "f-guest-cancel",
+   "steps": [
+    "invites.update_rsvp",
+    "placement.rebalance_tables",
+    "budget.recalc_catering",
+    "prestataires.prepare_update",
+    "communication.draft_notice"
+   ],
+   "dependencies": [
+    [],
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4
+    ]
+   ]
+  },
+  "caption": "Désistement d’un invité   /   Modèles mariage"
+ },
+ {
+  "id": "guide56",
+  "position": 56,
+  "rubrique": "Modèles mariage",
+  "nom": "Retard d’un prestataire",
+  "titre": "Retard d’un prestataire",
+  "lead": "Un prestataire signale un retard (+15 à +60 min).",
+  "rows": [
+   [
+    "Prérequis",
+    "Prestation liée au jour J"
+   ],
+   [
+    "Résultat attendu",
+    "Décalage absorbé sur le cadran et brouillon de notification préparé."
+   ],
+   [
+    "Règle de contrôle",
+    "Aucune collision entre créneaux navettes et fin de dîner."
+   ],
+   [
+    "Reprise",
+    "Conservation de l’horaire initial en cas d’erreur."
+   ]
+  ],
+  "note": "Modèle de bibliothèque. Aucune opération externe n’est lancée. Le graphe conserve les identifiants de capacité du moteur.",
+  "source": "agentic/data/initialFormulas.ts   ·   f-vendor-delay",
+  "constat": "Un prestataire signale un retard (+15 à +60 min).",
+  "kind": "formula",
+  "formula": {
+   "id": "f-vendor-delay",
+   "steps": [
+    "planning.shift_timeline",
+    "logistique.check_dependencies",
+    "musique.adapt_set",
+    "communication.draft_notice"
+   ],
+   "dependencies": [
+    [],
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ]
+   ]
+  },
+  "caption": "Retard d’un prestataire   /   Modèles mariage"
+ },
+ {
+  "id": "guide57",
+  "position": 57,
+  "rubrique": "Modèles mariage",
+  "nom": "Contribution confirmée",
+  "titre": "Contribution confirmée",
+  "lead": "Nouvelle contribution confirmée.",
+  "rows": [
+   [
+    "Prérequis",
+    "Montant > 0 €"
+   ],
+   [
+    "Résultat attendu",
+    "Proposition d’affectation sans aucun virement automatique."
+   ],
+   [
+    "Règle de contrôle",
+    "Plafond respecté et encaissement réel bloqué sans Stripe."
+   ],
+   [
+    "Reprise",
+    "Ignorer les doublons par identifiant de contribution."
+   ]
+  ],
+  "note": "Modèle de bibliothèque. Aucune opération externe n’est lancée. Le graphe conserve les identifiants de capacité du moteur.",
+  "source": "agentic/data/initialFormulas.ts   ·   f-contribution",
+  "constat": "Nouvelle contribution confirmée.",
+  "kind": "formula",
+  "formula": {
+   "id": "f-contribution",
+   "steps": [
+    "cagnotte.register_contribution",
+    "budget.recalc_catering",
+    "contrats.check_deadlines",
+    "prestataires.prepare_update"
+   ],
+   "dependencies": [
+    [],
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ]
+   ]
+  },
+  "caption": "Contribution confirmée   /   Modèles mariage"
+ },
+ {
+  "id": "guide58",
+  "position": 58,
+  "rubrique": "Modèles mariage",
+  "nom": "Dépassement budgétaire",
+  "titre": "Dépassement budgétaire",
+  "lead": "Budget engagé supérieur à l’enveloppe.",
+  "rows": [
+   [
+    "Prérequis",
+    "Dépense > plafond défini"
+   ],
+   [
+    "Résultat attendu",
+    "Plan d’économie déterministe prêt pour arbitrage des mariés."
+   ],
+   [
+    "Règle de contrôle",
+    "Budget projeté ≤ plafond."
+   ],
+   [
+    "Reprise",
+    "Calcul purement local (0 € IA)."
+   ]
+  ],
+  "note": "Modèle de bibliothèque. Aucune opération externe n’est lancée. Le graphe conserve les identifiants de capacité du moteur.",
+  "source": "agentic/data/initialFormulas.ts   ·   f-budget-overrun",
+  "constat": "Budget engagé supérieur à l’enveloppe.",
+  "kind": "formula",
+  "formula": {
+   "id": "f-budget-overrun",
+   "steps": [
+    "budget.savings_plan",
+    "cagnotte.register_contribution",
+    "securite.audit_gates"
+   ],
+   "dependencies": [
+    [],
+    [
+     1
+    ],
+    [
+     2
+    ]
+   ]
+  },
+  "caption": "Dépassement budgétaire   /   Modèles mariage"
+ },
+ {
+  "id": "guide59",
+  "position": 59,
+  "rubrique": "Modèles mariage",
+  "nom": "Échéance contractuelle",
+  "titre": "Échéance contractuelle",
+  "lead": "J-15 avant une échéance contractuelle.",
+  "rows": [
+   [
+    "Prérequis",
+    "Contrat non signé ou acompte dû"
+   ],
+   [
+    "Résultat attendu",
+    "Rappel prêt ; signature humaine et connecteur eIDAS requis pour signer."
+   ],
+   [
+    "Règle de contrôle",
+    "Aucune signature automatique autorisée."
+   ],
+   [
+    "Reprise",
+    "Contrôle différé serveur en attente de Supabase."
+   ]
+  ],
+  "note": "Modèle de bibliothèque. Aucune opération externe n’est lancée. Le graphe conserve les identifiants de capacité du moteur.",
+  "source": "agentic/data/initialFormulas.ts   ·   f-contract-deadline",
+  "constat": "J-15 avant une échéance contractuelle.",
+  "kind": "formula",
+  "formula": {
+   "id": "f-contract-deadline",
+   "steps": [
+    "contrats.check_deadlines",
+    "budget.recalc_catering",
+    "securite.audit_gates",
+    "communication.draft_notice"
+   ],
+   "dependencies": [
+    [],
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ]
+   ]
+  },
+  "caption": "Échéance contractuelle   /   Modèles mariage"
+ },
+ {
+  "id": "guide60",
+  "position": 60,
+  "rubrique": "Modèles mariage",
+  "nom": "Changement de programme",
+  "titre": "Changement de programme",
+  "lead": "Décalage manuel d’une séquence.",
+  "rows": [
+   [
+    "Prérequis",
+    "Séquence sélectionnée"
+   ],
+   [
+    "Résultat attendu",
+    "Cadran 24h cohérent sans rupture de transition."
+   ],
+   [
+    "Règle de contrôle",
+    "Durées musicales ≥ temps de cocktail."
+   ],
+   [
+    "Reprise",
+    "Rejeu manuel sûr."
+   ]
+  ],
+  "note": "Modèle de bibliothèque. Aucune opération externe n’est lancée. Le graphe conserve les identifiants de capacité du moteur.",
+  "source": "agentic/data/initialFormulas.ts   ·   f-schedule-change",
+  "constat": "Décalage manuel d’une séquence.",
+  "kind": "formula",
+  "formula": {
+   "id": "f-schedule-change",
+   "steps": [
+    "planning.shift_timeline",
+    "logistique.check_dependencies",
+    "musique.adapt_set",
+    "communication.draft_notice"
+   ],
+   "dependencies": [
+    [],
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ]
+   ]
+  },
+  "caption": "Changement de programme   /   Modèles mariage"
+ },
+ {
+  "id": "guide61",
+  "position": 61,
+  "rubrique": "Modèles mariage",
+  "nom": "Problème de placement",
+  "titre": "Problème de placement",
+  "lead": "Invité confirmé sans table ou table pleine.",
+  "rows": [
+   [
+    "Prérequis",
+    "Capacité salle respectée (80 max)"
+   ],
+   [
+    "Résultat attendu",
+    "Chaque invité confirmé dispose d’une place validée."
+   ],
+   [
+    "Règle de contrôle",
+    "Aucun siège en double."
+   ],
+   [
+    "Reprise",
+    "Idempotent."
+   ]
+  ],
+  "note": "Modèle de bibliothèque. Aucune opération externe n’est lancée. Le graphe conserve les identifiants de capacité du moteur.",
+  "source": "agentic/data/initialFormulas.ts   ·   f-seating-issue",
+  "constat": "Invité confirmé sans table ou table pleine.",
+  "kind": "formula",
+  "formula": {
+   "id": "f-seating-issue",
+   "steps": [
+    "invites.update_rsvp",
+    "placement.rebalance_tables",
+    "securite.audit_gates"
+   ],
+   "dependencies": [
+    [],
+    [
+     1
+    ],
+    [
+     2
+    ]
+   ]
+  },
+  "caption": "Problème de placement   /   Modèles mariage"
+ },
+ {
+  "id": "guide62",
+  "position": 62,
+  "rubrique": "Modèles mariage",
+  "nom": "Météo défavorable (Plan B)",
+  "titre": "Météo défavorable (Plan B)",
+  "lead": "Alerte pluie / orage sur Mont Noir.",
+  "rows": [
+   [
+    "Prérequis",
+    "Zone Orangerie disponible"
+   ],
+   [
+    "Résultat attendu",
+    "Repli simulé prêt à être confirmé par les mariés."
+   ],
+   [
+    "Règle de contrôle",
+    "Validation humaine obligatoire avant toute communication."
+   ],
+   [
+    "Reprise",
+    "Repli réversible."
+   ]
+  ],
+  "note": "Modèle de bibliothèque. Aucune opération externe n’est lancée. Le graphe conserve les identifiants de capacité du moteur.",
+  "source": "agentic/data/initialFormulas.ts   ·   f-bad-weather",
+  "constat": "Alerte pluie / orage sur Mont Noir.",
+  "kind": "formula",
+  "formula": {
+   "id": "f-bad-weather",
+   "steps": [
+    "planning.activate_plan_b",
+    "logistique.check_dependencies",
+    "musique.adapt_set",
+    "prestataires.prepare_update",
+    "communication.draft_notice"
+   ],
+   "dependencies": [
+    [],
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4
+    ]
+   ]
+  },
+  "caption": "Météo défavorable (Plan B)   /   Modèles mariage"
+ },
+ {
+  "id": "guide63",
+  "position": 63,
+  "rubrique": "Modèles mariage",
+  "nom": "Coordination des prestataires",
+  "titre": "Coordination des prestataires",
+  "lead": "Point de contrôle hebdomadaire (simulé).",
+  "rows": [
+   [
+    "Prérequis",
+    "6 prestataires actifs"
+   ],
+   [
+    "Résultat attendu",
+    "Synthèse de coordination enregistrée dans la mémoire locale."
+   ],
+   [
+    "Règle de contrôle",
+    "Tous les contrats non signés remontés."
+   ],
+   [
+    "Reprise",
+    "0 € IA — exécution locale."
+   ]
+  ],
+  "note": "Modèle de bibliothèque. Aucune opération externe n’est lancée. Le graphe conserve les identifiants de capacité du moteur.",
+  "source": "agentic/data/initialFormulas.ts   ·   f-vendor-coord",
+  "constat": "Point de contrôle hebdomadaire (simulé).",
+  "kind": "formula",
+  "formula": {
+   "id": "f-vendor-coord",
+   "steps": [
+    "prestataires.prepare_update",
+    "contrats.check_deadlines",
+    "logistique.check_dependencies",
+    "souvenirs.log_event"
+   ],
+   "dependencies": [
+    [],
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ]
+   ]
+  },
+  "caption": "Coordination des prestataires   /   Modèles mariage"
+ },
+ {
+  "id": "guide64",
+  "position": 64,
+  "rubrique": "Sites spécialisés",
+  "nom": "Mariage",
+  "titre": "Site · Mariage",
+  "lead": "Organiser une réception et accompagner les invités. Proposition de site à construire pour les rôles suivants : Mariés / Invités / Prestataires.",
+  "rows": [
+   [
+    "Navigation publique",
+    "Accueil, Programme, Réponse, Accès, Souvenirs."
+   ],
+   [
+    "Espace privé",
+    "Budget, contrats, placement, suivi des réponses, Jour J."
+   ],
+   [
+    "Entrées à demander",
+    "Effectif, places, tarif, plafond, moments, réponses."
+   ],
+   [
+    "Recette",
+    "Passer de 80 à 100 repas donne 13 tables et 14 500 € à 145 €. Les confirmations restent inchangées."
+   ]
+  ],
+  "note": "Radiaux R01 R07 R08 R14 · Formule C22592. Préparer les écrans et simuler localement. Un service partagé exige des droits contrôlés côté serveur.",
+  "source": "modeles/mariage.json   ·   Composition proposée",
+  "constat": "Organiser une réception et accompagner les invités. Proposition de site à construire pour les rôles suivants : Mariés / Invités / Prestataires.",
+  "kind": "site",
+  "profile": {
+   "id": "mariage",
+   "metier": "Mariage",
+   "objectif": "Organiser une réception et accompagner les invités",
+   "roles": [
+    "Mariés",
+    "Invités",
+    "Prestataires"
+   ],
+   "public": [
+    "Accueil",
+    "Programme",
+    "Réponse",
+    "Accès",
+    "Souvenirs"
+   ],
+   "prive": "Budget, contrats, placement, suivi des réponses, Jour J",
+   "entrees": [
+    "effectif",
+    "places",
+    "tarif",
+    "plafond",
+    "moments",
+    "réponses"
+   ],
+   "radiaux": [
+    "R01",
+    "R07",
+    "R08",
+    "R14"
+   ],
+   "formule": {
+    "id": "C22592",
+    "goals": [
+     "atelier.visuel",
+     "atelier.annuaire",
+     "atelier.repas",
+     "atelier.programme"
+    ],
+    "steps": [
+     "atelier.intention",
+     "atelier.visuel",
+     "atelier.annuaire",
+     "atelier.repas",
+     "atelier.programme",
+     "atelier.dossier"
+    ],
+    "dependencies": [
+     [],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      2,
+      3,
+      4,
+      5,
+      1
+     ]
+    ]
+   },
+   "recette": "Passer de 80 à 100 repas donne 13 tables et 14 500 € à 145 €. Les confirmations restent inchangées.",
+   "statut": "Spécification de site à réaliser",
+   "contenu_exclu": "Toutes les rubriques sans rapport avec le métier. Aucune donnée privée dans le HTML public.",
+   "instruments": [
+    "planning",
+    "invites",
+    "placement",
+    "budget",
+    "cagnotte",
+    "prestataires",
+    "contrats",
+    "logistique",
+    "musique",
+    "communication",
+    "souvenirs",
+    "securite"
+   ],
+   "consigne": "Crée un site AIME® spécialisé en mariage. Sa mission est la suivante. Organiser une réception et accompagner les invités.\nPrésente une navigation limitée à Accueil, Programme, Réponse, Accès, Souvenirs. Sépare les rôles Mariés / Invités / Prestataires. Réserve à l’espace privé les fonctions suivantes. Budget, contrats, placement, suivi des réponses, Jour J.\nDemande seulement les entrées utiles parmi effectif, places, tarif, plafond, moments, réponses. Réutilise les pictogrammes et les géométries du kit. Ne montre jamais le catalogue complet du laboratoire sur le site final.\nUtilise les radiaux R01, R07, R08, R14 selon le contexte. Retire les valeurs illustratives et branche les données autorisées. Conserve une alternative en liste. Sur mobile, une colonne et un inspecteur repliable.\nDistingue cérémonie, cocktail, dîner, bal et retours. Applique les règles des planches 31–33 et 77–78. Vérifie les neuf modèles mariage pour les seuls cas pertinents.\nExamine la composition C22592. Il s’agit d’un chemin de préparation locale, pas du moteur complet du site. N’ajoute aucune intégration externe implicite.\nTeste le cas suivant. Passer de 80 à 100 repas donne 13 tables et 14 500 € à 145 €. Les confirmations restent inchangées."
+  },
+  "caption": "Mariage   /   Sites spécialisés"
+ },
+ {
+  "id": "guide65",
+  "position": 65,
+  "rubrique": "Sites spécialisés",
+  "nom": "Organisation",
+  "titre": "Site · Organisation",
+  "lead": "Coordonner une équipe sur une journée. Proposition de site à construire pour les rôles suivants : Coordinateur / Intervenant.",
+  "rows": [
+   [
+    "Navigation publique",
+    "Programme, Lieux, Équipe."
+   ],
+   [
+    "Espace privé",
+    "Dépendances, chevauchements et contacts."
+   ],
+   [
+    "Entrées à demander",
+    "Date, lieu, durée, responsables."
+   ],
+   [
+    "Recette",
+    "Un intervenant indisponible déclenche une alerte sans réaffectation automatique."
+   ]
+  ],
+  "note": "Radiaux R02 R11 R18 · Formule C18432. Préparer les écrans et simuler localement. Un service partagé exige des droits contrôlés côté serveur.",
+  "source": "modeles/organisation.json   ·   Composition proposée",
+  "constat": "Coordonner une équipe sur une journée. Proposition de site à construire pour les rôles suivants : Coordinateur / Intervenant.",
+  "kind": "site",
+  "profile": {
+   "id": "organisation",
+   "metier": "Organisation",
+   "objectif": "Coordonner une équipe sur une journée",
+   "roles": [
+    "Coordinateur",
+    "Intervenant"
+   ],
+   "public": [
+    "Programme",
+    "Lieux",
+    "Équipe"
+   ],
+   "prive": "Dépendances, chevauchements et contacts",
+   "entrees": [
+    "date",
+    "lieu",
+    "durée",
+    "responsables"
+   ],
+   "radiaux": [
+    "R02",
+    "R11",
+    "R18"
+   ],
+   "formule": {
+    "id": "C18432",
+    "goals": [
+     "atelier.annuaire",
+     "atelier.programme"
+    ],
+    "steps": [
+     "atelier.intention",
+     "atelier.annuaire",
+     "atelier.programme",
+     "atelier.dossier"
+    ],
+    "dependencies": [
+     [],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      2,
+      3,
+      1
+     ]
+    ]
+   },
+   "recette": "Un intervenant indisponible déclenche une alerte sans réaffectation automatique.",
+   "statut": "Spécification de site à réaliser",
+   "contenu_exclu": "Toutes les rubriques sans rapport avec le métier. Aucune donnée privée dans le HTML public.",
+   "instruments": [
+    "planning",
+    "prestataires",
+    "souvenirs",
+    "musique"
+   ],
+   "consigne": "Crée un site AIME® spécialisé en organisation. Sa mission est la suivante. Coordonner une équipe sur une journée.\nPrésente une navigation limitée à Programme, Lieux, Équipe. Sépare les rôles Coordinateur / Intervenant. Réserve à l’espace privé les fonctions suivantes. Dépendances, chevauchements et contacts.\nDemande seulement les entrées utiles parmi date, lieu, durée, responsables. Réutilise les pictogrammes et les géométries du kit. Ne montre jamais le catalogue complet du laboratoire sur le site final.\nUtilise les radiaux R02, R11, R18 selon le contexte. Retire les valeurs illustratives et branche les données autorisées. Conserve une alternative en liste. Sur mobile, une colonne et un inspecteur repliable.\nExclus le vocabulaire du mariage et tout scénario réservé au mariage. Ne suppose pas qu’un composant spécialisé est disponible pour ce métier.\nExamine la composition C18432. Il s’agit d’un chemin de préparation locale, pas du moteur complet du site. N’ajoute aucune intégration externe implicite.\nTeste le cas suivant. Un intervenant indisponible déclenche une alerte sans réaffectation automatique."
+  },
+  "caption": "Organisation   /   Sites spécialisés"
+ },
+ {
+  "id": "guide66",
+  "position": 66,
+  "rubrique": "Sites spécialisés",
+  "nom": "Finances",
+  "titre": "Site · Finances",
+  "lead": "Relire le coût d’un projet. Proposition de site à construire pour les rôles suivants : Gestionnaire / Lecteur autorisé.",
+  "rows": [
+   [
+    "Navigation publique",
+    "Présentation, Méthode, Contact."
+   ],
+   [
+    "Espace privé",
+    "Budget, dépenses, justificatifs."
+   ],
+   [
+    "Entrées à demander",
+    "Plafond, engagements, montants payés."
+   ],
+   [
+    "Recette",
+    "Un acompte inclus dans un engagement ne doit jamais augmenter le total engagé."
+   ]
+  ],
+  "note": "Radiaux R08 R23 · Formule C08448. Préparer les écrans et simuler localement. Un service partagé exige des droits contrôlés côté serveur.",
+  "source": "modeles/finances.json   ·   Composition proposée",
+  "constat": "Relire le coût d’un projet. Proposition de site à construire pour les rôles suivants : Gestionnaire / Lecteur autorisé.",
+  "kind": "site",
+  "profile": {
+   "id": "finances",
+   "metier": "Finances",
+   "objectif": "Relire le coût d’un projet",
+   "roles": [
+    "Gestionnaire",
+    "Lecteur autorisé"
+   ],
+   "public": [
+    "Présentation",
+    "Méthode",
+    "Contact"
+   ],
+   "prive": "Budget, dépenses, justificatifs",
+   "entrees": [
+    "plafond",
+    "engagements",
+    "montants payés"
+   ],
+   "radiaux": [
+    "R08",
+    "R23"
+   ],
+   "formule": {
+    "id": "C08448",
+    "goals": [
+     "atelier.cout",
+     "atelier.bilan"
+    ],
+    "steps": [
+     "atelier.intention",
+     "atelier.matieres",
+     "atelier.cout",
+     "atelier.bilan",
+     "atelier.dossier"
+    ],
+    "dependencies": [
+     [],
+     [
+      1
+     ],
+     [
+      2
+     ],
+     [
+      1
+     ],
+     [
+      3,
+      4,
+      1
+     ]
+    ]
+   },
+   "recette": "Un acompte inclus dans un engagement ne doit jamais augmenter le total engagé.",
+   "statut": "Spécification de site à réaliser",
+   "contenu_exclu": "Toutes les rubriques sans rapport avec le métier. Aucune donnée privée dans le HTML public.",
+   "instruments": [
+    "planning",
+    "logistique",
+    "budget",
+    "souvenirs"
+   ],
+   "consigne": "Crée un site AIME® spécialisé en finances. Sa mission est la suivante. Relire le coût d’un projet.\nPrésente une navigation limitée à Présentation, Méthode, Contact. Sépare les rôles Gestionnaire / Lecteur autorisé. Réserve à l’espace privé les fonctions suivantes. Budget, dépenses, justificatifs.\nDemande seulement les entrées utiles parmi plafond, engagements, montants payés. Réutilise les pictogrammes et les géométries du kit. Ne montre jamais le catalogue complet du laboratoire sur le site final.\nUtilise les radiaux R08, R23 selon le contexte. Retire les valeurs illustratives et branche les données autorisées. Conserve une alternative en liste. Sur mobile, une colonne et un inspecteur repliable.\nExclus le vocabulaire du mariage et tout scénario réservé au mariage. Ne suppose pas qu’un composant spécialisé est disponible pour ce métier.\nExamine la composition C08448. Il s’agit d’un chemin de préparation locale, pas du moteur complet du site. N’ajoute aucune intégration externe implicite.\nTeste le cas suivant. Un acompte inclus dans un engagement ne doit jamais augmenter le total engagé."
+  },
+  "caption": "Finances   /   Sites spécialisés"
+ },
+ {
+  "id": "guide67",
+  "position": 67,
+  "rubrique": "Sites spécialisés",
+  "nom": "Invités",
+  "titre": "Site · Invités",
+  "lead": "Préparer les invitations. Proposition de site à construire pour les rôles suivants : Hôte / Destinataire.",
+  "rows": [
+   [
+    "Navigation publique",
+    "Invitation, Informations pratiques, Réponse."
+   ],
+   [
+    "Espace privé",
+    "Liste des invités et suivi des réponses."
+   ],
+   [
+    "Entrées à demander",
+    "Invitation, capacité, statut, consentement."
+   ],
+   [
+    "Recette",
+    "Un destinataire ne peut jamais consulter les autres réponses."
+   ]
+  ],
+  "note": "Radiaux R10 R14 · Formule C04160. Préparer les écrans et simuler localement. Un service partagé exige des droits contrôlés côté serveur.",
+  "source": "modeles/invites.json   ·   Composition proposée",
+  "constat": "Préparer les invitations. Proposition de site à construire pour les rôles suivants : Hôte / Destinataire.",
+  "kind": "site",
+  "profile": {
+   "id": "invites",
+   "metier": "Invités",
+   "objectif": "Préparer les invitations",
+   "roles": [
+    "Hôte",
+    "Destinataire"
+   ],
+   "public": [
+    "Invitation",
+    "Informations pratiques",
+    "Réponse"
+   ],
+   "prive": "Liste des invités et suivi des réponses",
+   "entrees": [
+    "invitation",
+    "capacité",
+    "statut",
+    "consentement"
+   ],
+   "radiaux": [
+    "R10",
+    "R14"
+   ],
+   "formule": {
+    "id": "C04160",
+    "goals": [
+     "atelier.visuel",
+     "atelier.repas"
+    ],
+    "steps": [
+     "atelier.intention",
+     "atelier.visuel",
+     "atelier.repas",
+     "atelier.dossier"
+    ],
+    "dependencies": [
+     [],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      2,
+      3,
+      1
+     ]
+    ]
+   },
+   "recette": "Un destinataire ne peut jamais consulter les autres réponses.",
+   "statut": "Spécification de site à réaliser",
+   "contenu_exclu": "Toutes les rubriques sans rapport avec le métier. Aucune donnée privée dans le HTML public.",
+   "instruments": [
+    "planning",
+    "communication",
+    "invites",
+    "souvenirs",
+    "budget",
+    "placement",
+    "prestataires"
+   ],
+   "consigne": "Crée un site AIME® spécialisé en invités. Sa mission est la suivante. Préparer les invitations.\nPrésente une navigation limitée à Invitation, Informations pratiques, Réponse. Sépare les rôles Hôte / Destinataire. Réserve à l’espace privé les fonctions suivantes. Liste des invités et suivi des réponses.\nDemande seulement les entrées utiles parmi invitation, capacité, statut, consentement. Réutilise les pictogrammes et les géométries du kit. Ne montre jamais le catalogue complet du laboratoire sur le site final.\nUtilise les radiaux R10, R14 selon le contexte. Retire les valeurs illustratives et branche les données autorisées. Conserve une alternative en liste. Sur mobile, une colonne et un inspecteur repliable.\nExclus le vocabulaire du mariage et tout scénario réservé au mariage. Ne suppose pas qu’un composant spécialisé est disponible pour ce métier.\nExamine la composition C04160. Il s’agit d’un chemin de préparation locale, pas du moteur complet du site. N’ajoute aucune intégration externe implicite.\nTeste le cas suivant. Un destinataire ne peut jamais consulter les autres réponses."
+  },
+  "caption": "Invités   /   Sites spécialisés"
+ },
+ {
+  "id": "guide68",
+  "position": 68,
+  "rubrique": "Sites spécialisés",
+  "nom": "Réception",
+  "titre": "Site · Réception",
+  "lead": "Évaluer une capacité de salle. Proposition de site à construire pour les rôles suivants : Responsable de salle / Client.",
+  "rows": [
+   [
+    "Navigation publique",
+    "Espaces, Menus, Accès."
+   ],
+   [
+    "Espace privé",
+    "Capacité, tables et horaires."
+   ],
+   [
+    "Entrées à demander",
+    "Places par table, effectif, prix unitaire."
+   ],
+   [
+    "Recette",
+    "81 convives à 8 places nécessitent 11 tables."
+   ]
+  ],
+  "note": "Radiaux R01 R14 · Formule C20480. Préparer les écrans et simuler localement. Un service partagé exige des droits contrôlés côté serveur.",
+  "source": "modeles/reception.json   ·   Composition proposée",
+  "constat": "Évaluer une capacité de salle. Proposition de site à construire pour les rôles suivants : Responsable de salle / Client.",
+  "kind": "site",
+  "profile": {
+   "id": "reception",
+   "metier": "Réception",
+   "objectif": "Évaluer une capacité de salle",
+   "roles": [
+    "Responsable de salle",
+    "Client"
+   ],
+   "public": [
+    "Espaces",
+    "Menus",
+    "Accès"
+   ],
+   "prive": "Capacité, tables et horaires",
+   "entrees": [
+    "places par table",
+    "effectif",
+    "prix unitaire"
+   ],
+   "radiaux": [
+    "R01",
+    "R14"
+   ],
+   "formule": {
+    "id": "C20480",
+    "goals": [
+     "atelier.repas",
+     "atelier.programme"
+    ],
+    "steps": [
+     "atelier.intention",
+     "atelier.repas",
+     "atelier.programme",
+     "atelier.dossier"
+    ],
+    "dependencies": [
+     [],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      2,
+      3,
+      1
+     ]
+    ]
+   },
+   "recette": "81 convives à 8 places nécessitent 11 tables.",
+   "statut": "Spécification de site à réaliser",
+   "contenu_exclu": "Toutes les rubriques sans rapport avec le métier. Aucune donnée privée dans le HTML public.",
+   "instruments": [
+    "planning",
+    "invites",
+    "souvenirs",
+    "budget",
+    "placement",
+    "prestataires",
+    "musique"
+   ],
+   "consigne": "Crée un site AIME® spécialisé en réception. Sa mission est la suivante. Évaluer une capacité de salle.\nPrésente une navigation limitée à Espaces, Menus, Accès. Sépare les rôles Responsable de salle / Client. Réserve à l’espace privé les fonctions suivantes. Capacité, tables et horaires.\nDemande seulement les entrées utiles parmi places par table, effectif, prix unitaire. Réutilise les pictogrammes et les géométries du kit. Ne montre jamais le catalogue complet du laboratoire sur le site final.\nUtilise les radiaux R01, R14 selon le contexte. Retire les valeurs illustratives et branche les données autorisées. Conserve une alternative en liste. Sur mobile, une colonne et un inspecteur repliable.\nExclus le vocabulaire du mariage et tout scénario réservé au mariage. Ne suppose pas qu’un composant spécialisé est disponible pour ce métier.\nExamine la composition C20480. Il s’agit d’un chemin de préparation locale, pas du moteur complet du site. N’ajoute aucune intégration externe implicite.\nTeste le cas suivant. 81 convives à 8 places nécessitent 11 tables."
+  },
+  "caption": "Réception   /   Sites spécialisés"
+ },
+ {
+  "id": "guide69",
+  "position": 69,
+  "rubrique": "Sites spécialisés",
+  "nom": "Gastronomie",
+  "titre": "Site · Gastronomie",
+  "lead": "Préparer un menu et ses achats. Proposition de site à construire pour les rôles suivants : Chef / Client.",
+  "rows": [
+   [
+    "Navigation publique",
+    "Carte, Offre, Demande."
+   ],
+   [
+    "Espace privé",
+    "Fournitures, quantités et calcul de coût."
+   ],
+   [
+    "Entrées à demander",
+    "Portions, ingrédients, unités, prix."
+   ],
+   [
+    "Recette",
+    "Ne pas additionner des grammes et des litres sous une même unité."
+   ]
+  ],
+  "note": "Radiaux R08 R10 · Formule C01408. Préparer les écrans et simuler localement. Un service partagé exige des droits contrôlés côté serveur.",
+  "source": "modeles/gastronomie.json   ·   Composition proposée",
+  "constat": "Préparer un menu et ses achats. Proposition de site à construire pour les rôles suivants : Chef / Client.",
+  "kind": "site",
+  "profile": {
+   "id": "gastronomie",
+   "metier": "Gastronomie",
+   "objectif": "Préparer un menu et ses achats",
+   "roles": [
+    "Chef",
+    "Client"
+   ],
+   "public": [
+    "Carte",
+    "Offre",
+    "Demande"
+   ],
+   "prive": "Fournitures, quantités et calcul de coût",
+   "entrees": [
+    "portions",
+    "ingrédients",
+    "unités",
+    "prix"
+   ],
+   "radiaux": [
+    "R08",
+    "R10"
+   ],
+   "formule": {
+    "id": "C01408",
+    "goals": [
+     "atelier.matieres",
+     "atelier.cout",
+     "atelier.fiche"
+    ],
+    "steps": [
+     "atelier.intention",
+     "atelier.matieres",
+     "atelier.cout",
+     "atelier.fiche",
+     "atelier.dossier"
+    ],
+    "dependencies": [
+     [],
+     [
+      1
+     ],
+     [
+      2
+     ],
+     [
+      1
+     ],
+     [
+      2,
+      3,
+      4,
+      1
+     ]
+    ]
+   },
+   "recette": "Ne pas additionner des grammes et des litres sous une même unité.",
+   "statut": "Spécification de site à réaliser",
+   "contenu_exclu": "Toutes les rubriques sans rapport avec le métier. Aucune donnée privée dans le HTML public.",
+   "instruments": [
+    "planning",
+    "logistique",
+    "budget",
+    "souvenirs"
+   ],
+   "consigne": "Crée un site AIME® spécialisé en gastronomie. Sa mission est la suivante. Préparer un menu et ses achats.\nPrésente une navigation limitée à Carte, Offre, Demande. Sépare les rôles Chef / Client. Réserve à l’espace privé les fonctions suivantes. Fournitures, quantités et calcul de coût.\nDemande seulement les entrées utiles parmi portions, ingrédients, unités, prix. Réutilise les pictogrammes et les géométries du kit. Ne montre jamais le catalogue complet du laboratoire sur le site final.\nUtilise les radiaux R08, R10 selon le contexte. Retire les valeurs illustratives et branche les données autorisées. Conserve une alternative en liste. Sur mobile, une colonne et un inspecteur repliable.\nExclus le vocabulaire du mariage et tout scénario réservé au mariage. Ne suppose pas qu’un composant spécialisé est disponible pour ce métier.\nExamine la composition C01408. Il s’agit d’un chemin de préparation locale, pas du moteur complet du site. N’ajoute aucune intégration externe implicite.\nTeste le cas suivant. Ne pas additionner des grammes et des litres sous une même unité."
+  },
+  "caption": "Gastronomie   /   Sites spécialisés"
+ },
+ {
+  "id": "guide70",
+  "position": 70,
+  "rubrique": "Sites spécialisés",
+  "nom": "Musique",
+  "titre": "Site · Musique",
+  "lead": "Préparer une intervention de saxophone. Proposition de site à construire pour les rôles suivants : Artiste / Organisateur.",
+  "rows": [
+   [
+    "Navigation publique",
+    "Portrait, Répertoire, Formules, Demande."
+   ],
+   [
+    "Espace privé",
+    "Agenda, conditions et fiche technique."
+   ],
+   [
+    "Entrées à demander",
+    "Créneau, durée, équipement, tarif."
+   ],
+   [
+    "Recette",
+    "Deux créneaux incompatibles doivent être signalés avant toute proposition."
+   ]
+  ],
+  "note": "Radiaux R06 R24 · Formule C19456. Préparer les écrans et simuler localement. Un service partagé exige des droits contrôlés côté serveur.",
+  "source": "modeles/musique.json   ·   Composition proposée",
+  "constat": "Préparer une intervention de saxophone. Proposition de site à construire pour les rôles suivants : Artiste / Organisateur.",
+  "kind": "site",
+  "profile": {
+   "id": "musique",
+   "metier": "Musique",
+   "objectif": "Préparer une intervention de saxophone",
+   "roles": [
+    "Artiste",
+    "Organisateur"
+   ],
+   "public": [
+    "Portrait",
+    "Répertoire",
+    "Formules",
+    "Demande"
+   ],
+   "prive": "Agenda, conditions et fiche technique",
+   "entrees": [
+    "créneau",
+    "durée",
+    "équipement",
+    "tarif"
+   ],
+   "radiaux": [
+    "R06",
+    "R24"
+   ],
+   "formule": {
+    "id": "C19456",
+    "goals": [
+     "atelier.fiche",
+     "atelier.annuaire",
+     "atelier.programme"
+    ],
+    "steps": [
+     "atelier.intention",
+     "atelier.fiche",
+     "atelier.annuaire",
+     "atelier.programme",
+     "atelier.dossier"
+    ],
+    "dependencies": [
+     [],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      2,
+      3,
+      4,
+      1
+     ]
+    ]
+   },
+   "recette": "Deux créneaux incompatibles doivent être signalés avant toute proposition.",
+   "statut": "Spécification de site à réaliser",
+   "contenu_exclu": "Toutes les rubriques sans rapport avec le métier. Aucune donnée privée dans le HTML public.",
+   "instruments": [
+    "planning",
+    "logistique",
+    "prestataires",
+    "souvenirs",
+    "musique"
+   ],
+   "consigne": "Crée un site AIME® spécialisé en musique. Sa mission est la suivante. Préparer une intervention de saxophone.\nPrésente une navigation limitée à Portrait, Répertoire, Formules, Demande. Sépare les rôles Artiste / Organisateur. Réserve à l’espace privé les fonctions suivantes. Agenda, conditions et fiche technique.\nDemande seulement les entrées utiles parmi créneau, durée, équipement, tarif. Réutilise les pictogrammes et les géométries du kit. Ne montre jamais le catalogue complet du laboratoire sur le site final.\nUtilise les radiaux R06, R24 selon le contexte. Retire les valeurs illustratives et branche les données autorisées. Conserve une alternative en liste. Sur mobile, une colonne et un inspecteur repliable.\nExclus le vocabulaire du mariage et tout scénario réservé au mariage. Ne suppose pas qu’un composant spécialisé est disponible pour ce métier.\nExamine la composition C19456. Il s’agit d’un chemin de préparation locale, pas du moteur complet du site. N’ajoute aucune intégration externe implicite.\nTeste le cas suivant. Deux créneaux incompatibles doivent être signalés avant toute proposition."
+  },
+  "caption": "Musique   /   Sites spécialisés"
+ },
+ {
+  "id": "guide71",
+  "position": 71,
+  "rubrique": "Sites spécialisés",
+  "nom": "Image",
+  "titre": "Site · Image",
+  "lead": "Préparer une séance photo. Proposition de site à construire pour les rôles suivants : Photographe / Client.",
+  "rows": [
+   [
+    "Navigation publique",
+    "Portfolio autorisé, Prestations, Contact."
+   ],
+   [
+    "Espace privé",
+    "Planning, droits et livrables."
+   ],
+   [
+    "Entrées à demander",
+    "Durée, format, accord de diffusion."
+   ],
+   [
+    "Recette",
+    "Un accord sur l’horaire ne rend aucune photo publique."
+   ]
+  ],
+  "note": "Radiaux R02 R16 · Formule C01600. Préparer les écrans et simuler localement. Un service partagé exige des droits contrôlés côté serveur.",
+  "source": "modeles/image.json   ·   Composition proposée",
+  "constat": "Préparer une séance photo. Proposition de site à construire pour les rôles suivants : Photographe / Client.",
+  "kind": "site",
+  "profile": {
+   "id": "image",
+   "metier": "Image",
+   "objectif": "Préparer une séance photo",
+   "roles": [
+    "Photographe",
+    "Client"
+   ],
+   "public": [
+    "Portfolio autorisé",
+    "Prestations",
+    "Contact"
+   ],
+   "prive": "Planning, droits et livrables",
+   "entrees": [
+    "durée",
+    "format",
+    "accord de diffusion"
+   ],
+   "radiaux": [
+    "R02",
+    "R16"
+   ],
+   "formule": {
+    "id": "C01600",
+    "goals": [
+     "atelier.visuel",
+     "atelier.sequence",
+     "atelier.fiche"
+    ],
+    "steps": [
+     "atelier.intention",
+     "atelier.visuel",
+     "atelier.sequence",
+     "atelier.fiche",
+     "atelier.dossier"
+    ],
+    "dependencies": [
+     [],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      2,
+      3,
+      4,
+      1
+     ]
+    ]
+   },
+   "recette": "Un accord sur l’horaire ne rend aucune photo publique.",
+   "statut": "Spécification de site à réaliser",
+   "contenu_exclu": "Toutes les rubriques sans rapport avec le métier. Aucune donnée privée dans le HTML public.",
+   "instruments": [
+    "planning",
+    "communication",
+    "logistique",
+    "souvenirs"
+   ],
+   "consigne": "Crée un site AIME® spécialisé en image. Sa mission est la suivante. Préparer une séance photo.\nPrésente une navigation limitée à Portfolio autorisé, Prestations, Contact. Sépare les rôles Photographe / Client. Réserve à l’espace privé les fonctions suivantes. Planning, droits et livrables.\nDemande seulement les entrées utiles parmi durée, format, accord de diffusion. Réutilise les pictogrammes et les géométries du kit. Ne montre jamais le catalogue complet du laboratoire sur le site final.\nUtilise les radiaux R02, R16 selon le contexte. Retire les valeurs illustratives et branche les données autorisées. Conserve une alternative en liste. Sur mobile, une colonne et un inspecteur repliable.\nExclus le vocabulaire du mariage et tout scénario réservé au mariage. Ne suppose pas qu’un composant spécialisé est disponible pour ce métier.\nExamine la composition C01600. Il s’agit d’un chemin de préparation locale, pas du moteur complet du site. N’ajoute aucune intégration externe implicite.\nTeste le cas suivant. Un accord sur l’horaire ne rend aucune photo publique."
+  },
+  "caption": "Image   /   Sites spécialisés"
+ },
+ {
+  "id": "guide72",
+  "position": 72,
+  "rubrique": "Sites spécialisés",
+  "nom": "Décoration",
+  "titre": "Site · Décoration",
+  "lead": "Décliner un décor de table. Proposition de site à construire pour les rôles suivants : Scénographe / Client.",
+  "rows": [
+   [
+    "Navigation publique",
+    "Collections, Inspirations, Demande."
+   ],
+   [
+    "Espace privé",
+    "Matériaux, quantités, montage."
+   ],
+   [
+    "Entrées à demander",
+    "Dimensions, quantité, matières, délai."
+   ],
+   [
+    "Recette",
+    "Recalculer les fournitures quand le nombre de tables change."
+   ]
+  ],
+  "note": "Radiaux R07 R11 · Formule C00960. Préparer les écrans et simuler localement. Un service partagé exige des droits contrôlés côté serveur.",
+  "source": "modeles/decoration.json   ·   Composition proposée",
+  "constat": "Décliner un décor de table. Proposition de site à construire pour les rôles suivants : Scénographe / Client.",
+  "kind": "site",
+  "profile": {
+   "id": "decoration",
+   "metier": "Décoration",
+   "objectif": "Décliner un décor de table",
+   "roles": [
+    "Scénographe",
+    "Client"
+   ],
+   "public": [
+    "Collections",
+    "Inspirations",
+    "Demande"
+   ],
+   "prive": "Matériaux, quantités, montage",
+   "entrees": [
+    "dimensions",
+    "quantité",
+    "matières",
+    "délai"
+   ],
+   "radiaux": [
+    "R07",
+    "R11"
+   ],
+   "formule": {
+    "id": "C00960",
+    "goals": [
+     "atelier.visuel",
+     "atelier.matieres",
+     "atelier.cout",
+     "atelier.sequence"
+    ],
+    "steps": [
+     "atelier.intention",
+     "atelier.visuel",
+     "atelier.matieres",
+     "atelier.cout",
+     "atelier.sequence",
+     "atelier.dossier"
+    ],
+    "dependencies": [
+     [],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      3
+     ],
+     [
+      1
+     ],
+     [
+      2,
+      3,
+      4,
+      5,
+      1
+     ]
+    ]
+   },
+   "recette": "Recalculer les fournitures quand le nombre de tables change.",
+   "statut": "Spécification de site à réaliser",
+   "contenu_exclu": "Toutes les rubriques sans rapport avec le métier. Aucune donnée privée dans le HTML public.",
+   "instruments": [
+    "planning",
+    "communication",
+    "logistique",
+    "budget",
+    "souvenirs"
+   ],
+   "consigne": "Crée un site AIME® spécialisé en décoration. Sa mission est la suivante. Décliner un décor de table.\nPrésente une navigation limitée à Collections, Inspirations, Demande. Sépare les rôles Scénographe / Client. Réserve à l’espace privé les fonctions suivantes. Matériaux, quantités, montage.\nDemande seulement les entrées utiles parmi dimensions, quantité, matières, délai. Réutilise les pictogrammes et les géométries du kit. Ne montre jamais le catalogue complet du laboratoire sur le site final.\nUtilise les radiaux R07, R11 selon le contexte. Retire les valeurs illustratives et branche les données autorisées. Conserve une alternative en liste. Sur mobile, une colonne et un inspecteur repliable.\nExclus le vocabulaire du mariage et tout scénario réservé au mariage. Ne suppose pas qu’un composant spécialisé est disponible pour ce métier.\nExamine la composition C00960. Il s’agit d’un chemin de préparation locale, pas du moteur complet du site. N’ajoute aucune intégration externe implicite.\nTeste le cas suivant. Recalculer les fournitures quand le nombre de tables change."
+  },
+  "caption": "Décoration   /   Sites spécialisés"
+ },
+ {
+  "id": "guide73",
+  "position": 73,
+  "rubrique": "Sites spécialisés",
+  "nom": "Mode et beauté",
+  "titre": "Site · Mode et beauté",
+  "lead": "Organiser essayages et créations. Proposition de site à construire pour les rôles suivants : Créateur / Client.",
+  "rows": [
+   [
+    "Navigation publique",
+    "Créations, Services, Demande."
+   ],
+   [
+    "Espace privé",
+    "Mesures privées, étapes et fournitures."
+   ],
+   [
+    "Entrées à demander",
+    "Quantité, mesures, rendez-vous."
+   ],
+   [
+    "Recette",
+    "Les mesures restent absentes du portfolio public."
+   ]
+  ],
+  "note": "Radiaux R03 R24 · Formule C01664. Préparer les écrans et simuler localement. Un service partagé exige des droits contrôlés côté serveur.",
+  "source": "modeles/mode.json   ·   Composition proposée",
+  "constat": "Organiser essayages et créations. Proposition de site à construire pour les rôles suivants : Créateur / Client.",
+  "kind": "site",
+  "profile": {
+   "id": "mode",
+   "metier": "Mode et beauté",
+   "objectif": "Organiser essayages et créations",
+   "roles": [
+    "Créateur",
+    "Client"
+   ],
+   "public": [
+    "Créations",
+    "Services",
+    "Demande"
+   ],
+   "prive": "Mesures privées, étapes et fournitures",
+   "entrees": [
+    "quantité",
+    "mesures",
+    "rendez-vous"
+   ],
+   "radiaux": [
+    "R03",
+    "R24"
+   ],
+   "formule": {
+    "id": "C01664",
+    "goals": [
+     "atelier.matieres",
+     "atelier.sequence",
+     "atelier.fiche"
+    ],
+    "steps": [
+     "atelier.intention",
+     "atelier.matieres",
+     "atelier.sequence",
+     "atelier.fiche",
+     "atelier.dossier"
+    ],
+    "dependencies": [
+     [],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      2,
+      3,
+      4,
+      1
+     ]
+    ]
+   },
+   "recette": "Les mesures restent absentes du portfolio public.",
+   "statut": "Spécification de site à réaliser",
+   "contenu_exclu": "Toutes les rubriques sans rapport avec le métier. Aucune donnée privée dans le HTML public.",
+   "instruments": [
+    "planning",
+    "logistique",
+    "souvenirs"
+   ],
+   "consigne": "Crée un site AIME® spécialisé en mode et beauté. Sa mission est la suivante. Organiser essayages et créations.\nPrésente une navigation limitée à Créations, Services, Demande. Sépare les rôles Créateur / Client. Réserve à l’espace privé les fonctions suivantes. Mesures privées, étapes et fournitures.\nDemande seulement les entrées utiles parmi quantité, mesures, rendez-vous. Réutilise les pictogrammes et les géométries du kit. Ne montre jamais le catalogue complet du laboratoire sur le site final.\nUtilise les radiaux R03, R24 selon le contexte. Retire les valeurs illustratives et branche les données autorisées. Conserve une alternative en liste. Sur mobile, une colonne et un inspecteur repliable.\nExclus le vocabulaire du mariage et tout scénario réservé au mariage. Ne suppose pas qu’un composant spécialisé est disponible pour ce métier.\nExamine la composition C01664. Il s’agit d’un chemin de préparation locale, pas du moteur complet du site. N’ajoute aucune intégration externe implicite.\nTeste le cas suivant. Les mesures restent absentes du portfolio public."
+  },
+  "caption": "Mode et beauté   /   Sites spécialisés"
+ },
+ {
+  "id": "guide74",
+  "position": 74,
+  "rubrique": "Sites spécialisés",
+  "nom": "Artisanat",
+  "titre": "Site · Artisanat",
+  "lead": "Chiffrer une série de bougies. Proposition de site à construire pour les rôles suivants : Artisan / Client.",
+  "rows": [
+   [
+    "Navigation publique",
+    "Collection, Personnalisation, Demande."
+   ],
+   [
+    "Espace privé",
+    "Fournitures, coût, cadence et fiche."
+   ],
+   [
+    "Entrées à demander",
+    "Quantité, matières, tarifs, cadence."
+   ],
+   [
+    "Recette",
+    "20 pièces à 5 par jour exigent 4 jours. Un délai de 2 jours bloque la proposition."
+   ]
+  ],
+  "note": "Radiaux R10 R18 · Formule C01792. Préparer les écrans et simuler localement. Un service partagé exige des droits contrôlés côté serveur.",
+  "source": "modeles/artisanat.json   ·   Composition proposée",
+  "constat": "Chiffrer une série de bougies. Proposition de site à construire pour les rôles suivants : Artisan / Client.",
+  "kind": "site",
+  "profile": {
+   "id": "artisanat",
+   "metier": "Artisanat",
+   "objectif": "Chiffrer une série de bougies",
+   "roles": [
+    "Artisan",
+    "Client"
+   ],
+   "public": [
+    "Collection",
+    "Personnalisation",
+    "Demande"
+   ],
+   "prive": "Fournitures, coût, cadence et fiche",
+   "entrees": [
+    "quantité",
+    "matières",
+    "tarifs",
+    "cadence"
+   ],
+   "radiaux": [
+    "R10",
+    "R18"
+   ],
+   "formule": {
+    "id": "C01792",
+    "goals": [
+     "atelier.cout",
+     "atelier.sequence",
+     "atelier.fiche"
+    ],
+    "steps": [
+     "atelier.intention",
+     "atelier.matieres",
+     "atelier.cout",
+     "atelier.sequence",
+     "atelier.fiche",
+     "atelier.dossier"
+    ],
+    "dependencies": [
+     [],
+     [
+      1
+     ],
+     [
+      2
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      3,
+      4,
+      5,
+      1
+     ]
+    ]
+   },
+   "recette": "20 pièces à 5 par jour exigent 4 jours. Un délai de 2 jours bloque la proposition.",
+   "statut": "Spécification de site à réaliser",
+   "contenu_exclu": "Toutes les rubriques sans rapport avec le métier. Aucune donnée privée dans le HTML public.",
+   "instruments": [
+    "planning",
+    "logistique",
+    "budget",
+    "souvenirs"
+   ],
+   "consigne": "Crée un site AIME® spécialisé en artisanat. Sa mission est la suivante. Chiffrer une série de bougies.\nPrésente une navigation limitée à Collection, Personnalisation, Demande. Sépare les rôles Artisan / Client. Réserve à l’espace privé les fonctions suivantes. Fournitures, coût, cadence et fiche.\nDemande seulement les entrées utiles parmi quantité, matières, tarifs, cadence. Réutilise les pictogrammes et les géométries du kit. Ne montre jamais le catalogue complet du laboratoire sur le site final.\nUtilise les radiaux R10, R18 selon le contexte. Retire les valeurs illustratives et branche les données autorisées. Conserve une alternative en liste. Sur mobile, une colonne et un inspecteur repliable.\nExclus le vocabulaire du mariage et tout scénario réservé au mariage. Ne suppose pas qu’un composant spécialisé est disponible pour ce métier.\nExamine la composition C01792. Il s’agit d’un chemin de préparation locale, pas du moteur complet du site. N’ajoute aucune intégration externe implicite.\nTeste le cas suivant. 20 pièces à 5 par jour exigent 4 jours. Un délai de 2 jours bloque la proposition."
+  },
+  "caption": "Artisanat   /   Sites spécialisés"
+ },
+ {
+  "id": "guide75",
+  "position": 75,
+  "rubrique": "Sites spécialisés",
+  "nom": "Création digitale",
+  "titre": "Site · Création digitale",
+  "lead": "Produire un support éditorial. Proposition de site à construire pour les rôles suivants : Designer / Commanditaire.",
+  "rows": [
+   [
+    "Navigation publique",
+    "Portfolio, Formats, Demande."
+   ],
+   [
+    "Espace privé",
+    "Maquette, grille, validation."
+   ],
+   [
+    "Entrées à demander",
+    "Titre, dimensions, couleur, quantité."
+   ],
+   [
+    "Recette",
+    "Le texte utilisateur doit rester du texte dans le SVG. Contrôler le contraste."
+   ]
+  ],
+  "note": "Radiaux R11 R20 · Formule C01088. Préparer les écrans et simuler localement. Un service partagé exige des droits contrôlés côté serveur.",
+  "source": "modeles/digital.json   ·   Composition proposée",
+  "constat": "Produire un support éditorial. Proposition de site à construire pour les rôles suivants : Designer / Commanditaire.",
+  "kind": "site",
+  "profile": {
+   "id": "digital",
+   "metier": "Création digitale",
+   "objectif": "Produire un support éditorial",
+   "roles": [
+    "Designer",
+    "Commanditaire"
+   ],
+   "public": [
+    "Portfolio",
+    "Formats",
+    "Demande"
+   ],
+   "prive": "Maquette, grille, validation",
+   "entrees": [
+    "titre",
+    "dimensions",
+    "couleur",
+    "quantité"
+   ],
+   "radiaux": [
+    "R11",
+    "R20"
+   ],
+   "formule": {
+    "id": "C01088",
+    "goals": [
+     "atelier.visuel",
+     "atelier.fiche"
+    ],
+    "steps": [
+     "atelier.intention",
+     "atelier.visuel",
+     "atelier.fiche",
+     "atelier.dossier"
+    ],
+    "dependencies": [
+     [],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      2,
+      3,
+      1
+     ]
+    ]
+   },
+   "recette": "Le texte utilisateur doit rester du texte dans le SVG. Contrôler le contraste.",
+   "statut": "Spécification de site à réaliser",
+   "contenu_exclu": "Toutes les rubriques sans rapport avec le métier. Aucune donnée privée dans le HTML public.",
+   "instruments": [
+    "planning",
+    "communication",
+    "logistique",
+    "souvenirs"
+   ],
+   "consigne": "Crée un site AIME® spécialisé en création digitale. Sa mission est la suivante. Produire un support éditorial.\nPrésente une navigation limitée à Portfolio, Formats, Demande. Sépare les rôles Designer / Commanditaire. Réserve à l’espace privé les fonctions suivantes. Maquette, grille, validation.\nDemande seulement les entrées utiles parmi titre, dimensions, couleur, quantité. Réutilise les pictogrammes et les géométries du kit. Ne montre jamais le catalogue complet du laboratoire sur le site final.\nUtilise les radiaux R11, R20 selon le contexte. Retire les valeurs illustratives et branche les données autorisées. Conserve une alternative en liste. Sur mobile, une colonne et un inspecteur repliable.\nExclus le vocabulaire du mariage et tout scénario réservé au mariage. Ne suppose pas qu’un composant spécialisé est disponible pour ce métier.\nExamine la composition C01088. Il s’agit d’un chemin de préparation locale, pas du moteur complet du site. N’ajoute aucune intégration externe implicite.\nTeste le cas suivant. Le texte utilisateur doit rester du texte dans le SVG. Contrôler le contraste."
+  },
+  "caption": "Création digitale   /   Sites spécialisés"
+ },
+ {
+  "id": "guide76",
+  "position": 76,
+  "rubrique": "Sites spécialisés",
+  "nom": "Mémoire et administration",
+  "titre": "Site · Mémoire et administration",
+  "lead": "Constituer un dossier de parcours. Proposition de site à construire pour les rôles suivants : Auteur / Lecteur invité.",
+  "rows": [
+   [
+    "Navigation publique",
+    "Récit autorisé, Chapitres choisis."
+   ],
+   [
+    "Espace privé",
+    "Brouillons, pièces et permissions."
+   ],
+   [
+    "Entrées à demander",
+    "Titre, chapitre, choix de diffusion."
+   ],
+   [
+    "Recette",
+    "Retirer un chapitre de la copie de lecture conserve l’original privé."
+   ]
+  ],
+  "note": "Radiaux R16 R17 · Formule C03072. Préparer les écrans et simuler localement. Un service partagé exige des droits contrôlés côté serveur.",
+  "source": "modeles/memoire.json   ·   Composition proposée",
+  "constat": "Constituer un dossier de parcours. Proposition de site à construire pour les rôles suivants : Auteur / Lecteur invité.",
+  "kind": "site",
+  "profile": {
+   "id": "memoire",
+   "metier": "Mémoire et administration",
+   "objectif": "Constituer un dossier de parcours",
+   "roles": [
+    "Auteur",
+    "Lecteur invité"
+   ],
+   "public": [
+    "Récit autorisé",
+    "Chapitres choisis"
+   ],
+   "prive": "Brouillons, pièces et permissions",
+   "entrees": [
+    "titre",
+    "chapitre",
+    "choix de diffusion"
+   ],
+   "radiaux": [
+    "R16",
+    "R17"
+   ],
+   "formule": {
+    "id": "C03072",
+    "goals": [
+     "atelier.fiche",
+     "atelier.annuaire"
+    ],
+    "steps": [
+     "atelier.intention",
+     "atelier.fiche",
+     "atelier.annuaire",
+     "atelier.dossier"
+    ],
+    "dependencies": [
+     [],
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      2,
+      3,
+      1
+     ]
+    ]
+   },
+   "recette": "Retirer un chapitre de la copie de lecture conserve l’original privé.",
+   "statut": "Spécification de site à réaliser",
+   "contenu_exclu": "Toutes les rubriques sans rapport avec le métier. Aucune donnée privée dans le HTML public.",
+   "instruments": [
+    "planning",
+    "logistique",
+    "prestataires",
+    "souvenirs"
+   ],
+   "consigne": "Crée un site AIME® spécialisé en mémoire et administration. Sa mission est la suivante. Constituer un dossier de parcours.\nPrésente une navigation limitée à Récit autorisé, Chapitres choisis. Sépare les rôles Auteur / Lecteur invité. Réserve à l’espace privé les fonctions suivantes. Brouillons, pièces et permissions.\nDemande seulement les entrées utiles parmi titre, chapitre, choix de diffusion. Réutilise les pictogrammes et les géométries du kit. Ne montre jamais le catalogue complet du laboratoire sur le site final.\nUtilise les radiaux R16, R17 selon le contexte. Retire les valeurs illustratives et branche les données autorisées. Conserve une alternative en liste. Sur mobile, une colonne et un inspecteur repliable.\nExclus le vocabulaire du mariage et tout scénario réservé au mariage. Ne suppose pas qu’un composant spécialisé est disponible pour ce métier.\nExamine la composition C03072. Il s’agit d’un chemin de préparation locale, pas du moteur complet du site. N’ajoute aucune intégration externe implicite.\nTeste le cas suivant. Retirer un chapitre de la copie de lecture conserve l’original privé."
+  },
+  "caption": "Mémoire et administration   /   Sites spécialisés"
+ },
+ {
+  "id": "guide77",
+  "position": 77,
+  "rubrique": "Construction du site",
+  "nom": "Rôles du mariage",
+  "titre": "Mariage · accès par rôle",
+  "lead": "Le lien public décrit la journée. Les données de gestion et les modifications restent dans des vues réservées.",
+  "rows": [
+   [
+    "Mariés",
+    "Valider le programme, modifier les postes du budget et choisir les moments à diffuser. Avant une écriture, contrôler la révision du projet."
+   ],
+   [
+    "Invités",
+    "Ouvrir son invitation, indiquer sa réponse et consulter les horaires permis. Écarter les contrats, paiements et listes nominatives des autres invités."
+   ],
+   [
+    "Prestataires",
+    "Afficher les seules missions attribuées, les contraintes utiles et les heures acceptées. Un changement de créneau appelle une nouvelle validation."
+   ],
+   [
+    "Projection",
+    "N’inclure que les moments explicitement autorisés. Quitter le partage d’écran avant de revenir aux notes du couple."
+   ]
+  ],
+  "note": "Exigences pour un futur site partagé. Sans authentification vérifiée, démontrer les trois parcours sur des données fictives séparées.",
+  "source": "atelier/formules.ts   ·   agentic/engine/formulaEngine.ts",
+  "constat": "Le lien public décrit la journée. Les données de gestion et les modifications restent dans des vues réservées.",
+  "kind": "formula",
+  "formula": {
+   "id": "C20480",
+   "goals": [
+    "atelier.repas",
+    "atelier.programme"
+   ],
+   "steps": [
+    "atelier.intention",
+    "atelier.repas",
+    "atelier.programme",
+    "atelier.dossier"
+   ],
+   "dependencies": [
+    [],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     2,
+     3,
+     1
+    ]
+   ]
+  },
+  "caption": "Rôles du mariage   /   Construction du site"
+ },
+ {
+  "id": "guide78",
+  "position": 78,
+  "rubrique": "Construction du site",
+  "nom": "Supports du mariage",
+  "titre": "Neuf supports coordonnés",
+  "lead": "Une seule identité éditoriale alimente le site et les imprimés. Le registre formats.json conserve les dimensions et les unités.",
+  "rows": [
+   [
+    "Site et accueil",
+    "Site adaptatif 1 280 × 800 px comme référence. Faire-part 148 × 210 mm. Signalétique 420 × 594 mm."
+   ],
+   [
+    "Jour J",
+    "Menu 99 × 210 mm. Marque-place 90 × 50 mm. Programme 105 × 210 mm. Plan de table 297 × 210 mm."
+   ],
+   [
+    "Après le mariage",
+    "Carte de remerciement 148 × 105 mm. Album carré 210 × 210 mm."
+   ],
+   [
+    "Quantités",
+    "Un site, un album, une signalétique et un plan. Les menus, programmes, marque-places et remerciements suivent les confirmations. Les invitations suivent les invités."
+   ]
+  ],
+  "note": "Les dimensions éditoriales ne définissent pas les dimensions physiques de la capsule. Vérifier les fichiers avant impression.",
+  "source": "atelier/formules.ts   ·   agentic/engine/formulaEngine.ts",
+  "constat": "Une seule identité éditoriale alimente le site et les imprimés. Le registre formats.json conserve les dimensions et les unités.",
+  "kind": "formula",
+  "formula": {
+   "id": "C01088",
+   "goals": [
+    "atelier.visuel",
+    "atelier.fiche"
+   ],
+   "steps": [
+    "atelier.intention",
+    "atelier.visuel",
+    "atelier.fiche",
+    "atelier.dossier"
+   ],
+   "dependencies": [
+    [],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     2,
+     3,
+     1
+    ]
+   ]
+  },
+  "caption": "Supports du mariage   /   Construction du site"
+ },
+ {
+  "id": "guide79",
+  "position": 79,
+  "rubrique": "Construction du site",
+  "nom": "Métier inédit",
+  "titre": "Ajouter un métier",
+  "lead": "Exemple de demande hors catalogue : créer un site de réparation de vélos. Partir des tâches réelles du réparateur.",
+  "rows": [
+   [
+    "Vocabulaire",
+    "Demander type de vélo, symptôme, délai et pièces disponibles. Les pages publiques présentent les services et la demande de rendez-vous."
+   ],
+   [
+    "Réemploi",
+    "Classer sous Artisanat et Organisation. Réutiliser matériel, coût, séquence et fiche. Employer le radial Disponibilité pour montrer les créneaux déclarés."
+   ],
+   [
+    "Extension",
+    "Un diagnostic mécanique ou un stock en temps réel exige un module propre. Écrire son contrat et l’afficher comme indisponible avant intégration."
+   ],
+   [
+    "Recette",
+    "Une pièce manquante bloque la promesse de date. Vérifier que le site ne contient ni RSVP, ni plan de table, ni tarif inventé."
+   ]
+  ],
+  "note": "Ne pas rebaptiser une capacité sans vérifier ses entrées, sa sortie et ses effets.",
+  "source": "atelier/formules.ts   ·   agentic/engine/formulaEngine.ts",
+  "constat": "Exemple de demande hors catalogue : créer un site de réparation de vélos. Partir des tâches réelles du réparateur.",
+  "kind": "formula",
+  "formula": {
+   "id": "C01920",
+   "goals": [
+    "atelier.matieres",
+    "atelier.cout",
+    "atelier.sequence",
+    "atelier.fiche"
+   ],
+   "steps": [
+    "atelier.intention",
+    "atelier.matieres",
+    "atelier.cout",
+    "atelier.sequence",
+    "atelier.fiche",
+    "atelier.dossier"
+   ],
+   "dependencies": [
+    [],
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     2,
+     3,
+     4,
+     5,
+     1
+    ]
+   ]
+  },
+  "caption": "Métier inédit   /   Construction du site"
+ },
+ {
+  "id": "guide80",
+  "position": 80,
+  "rubrique": "Construction du site",
+  "nom": "Instruction IA",
+  "titre": "Construire à partir du dossier",
+  "lead": "Tu conçois un seul site spécialisé. Pars du profil choisi dans modeles/. Pour un métier inédit, rédige ce profil avant de produire les écrans.",
+  "rows": [
+   [
+    "01   Sélectionner",
+    "Fais la liste des rôles, pages et actions. Exclus les menus des autres métiers. Préserve une entrée principale par tâche. Choisis uniquement les icônes et les radiaux utiles."
+   ],
+   [
+    "02   Dessiner",
+    "Réutilise les SVG fournis. Fond blanc, encre fine, titre sérif, interface Outfit, repères mono. Sur mobile, une colonne. Rends chaque commande accessible au clavier et par son libellé."
+   ],
+   [
+    "03   Relier",
+    "Résous la combinaison par identifiant. Demande les données manquantes. Présente la simulation et les conséquences, puis l’accord. Signale les intégrations absentes."
+   ],
+   [
+    "04   Livrer",
+    "Produis les écrans, le code et les tests. Vérifie les états vide, partiel, conflit, révocation, erreur et succès. Liste ce qui a réellement été testé."
+   ]
+  ],
+  "note": "Le fichier DEMARRER.md donne la consigne à copier avec le dossier. Aucun transfert de projet personnel n’est requis.",
+  "source": "atelier/formules.ts   ·   agentic/engine/formulaEngine.ts",
+  "constat": "Tu conçois un seul site spécialisé. Pars du profil choisi dans modeles/. Pour un métier inédit, rédige ce profil avant de produire les écrans.",
+  "kind": "formula",
+  "formula": {
+   "id": "C01088",
+   "goals": [
+    "atelier.visuel",
+    "atelier.fiche"
+   ],
+   "steps": [
+    "atelier.intention",
+    "atelier.visuel",
+    "atelier.fiche",
+    "atelier.dossier"
+   ],
+   "dependencies": [
+    [],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     2,
+     3,
+     1
+    ]
+   ]
+  },
+  "caption": "Instruction IA   /   Construction du site"
+ }
+]

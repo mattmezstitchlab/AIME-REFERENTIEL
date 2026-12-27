@@ -1,0 +1,122 @@
+[
+  {
+    "id": "metric-planning",
+    "agentId": "planning",
+    "category": "avancement",
+    "label": "Séquences confirmées",
+    "valueLabel": "8/9",
+    "ratio": 89,
+    "formula": "séquences confirmées ÷ total séquences",
+    "source": "Mémoire collective · Planning"
+  },
+  {
+    "id": "metric-invites",
+    "agentId": "invites",
+    "category": "reponse",
+    "label": "Taux de réponse RSVP",
+    "valueLabel": "94% (75/80)",
+    "ratio": 94,
+    "formula": "(confirmés + déclinés) ÷ total invités",
+    "source": "Mémoire collective · Invités"
+  },
+  {
+    "id": "metric-placement",
+    "agentId": "placement",
+    "category": "avancement",
+    "label": "Invités confirmés placés",
+    "valueLabel": "72/72 (80 places)",
+    "ratio": 100,
+    "formula": "invités placés ÷ invités confirmés",
+    "source": "Mémoire collective · Tables & Invités"
+  },
+  {
+    "id": "metric-budget",
+    "agentId": "budget",
+    "category": "consommation",
+    "label": "Consommation budgétaire",
+    "valueLabel": "96% (23 980 €)",
+    "ratio": 96,
+    "formula": "montants engagés ÷ plafond validé",
+    "source": "Mémoire collective · Lignes budgétaires"
+  },
+  {
+    "id": "metric-cagnotte",
+    "agentId": "cagnotte",
+    "category": "couverture",
+    "label": "Couverture de l’objectif",
+    "valueLabel": "64% (5 100 €)",
+    "ratio": 64,
+    "formula": "contributions confirmées ÷ objectif cagnotte",
+    "source": "Mémoire collective · Contributions (simulées)"
+  },
+  {
+    "id": "metric-prestataires",
+    "agentId": "prestataires",
+    "category": "avancement",
+    "label": "Prestataires confirmés",
+    "valueLabel": "4/6",
+    "ratio": 67,
+    "formula": "prestataires confirmés ÷ total prestataires",
+    "source": "Mémoire collective · Prestataires"
+  },
+  {
+    "id": "metric-contrats",
+    "agentId": "contrats",
+    "category": "avancement",
+    "label": "Contrats signés",
+    "valueLabel": "2/5",
+    "ratio": 40,
+    "formula": "contrats signés ÷ total contrats",
+    "source": "Mémoire collective · Contrats"
+  },
+  {
+    "id": "metric-logistique",
+    "agentId": "logistique",
+    "category": "avancement",
+    "label": "Flux logistiques prêts",
+    "valueLabel": "3/4",
+    "ratio": 75,
+    "formula": "trajets prêts ÷ total trajets",
+    "source": "Mémoire collective · Logistique"
+  },
+  {
+    "id": "metric-musique",
+    "agentId": "musique",
+    "category": "couverture",
+    "label": "Couverture musicale",
+    "valueLabel": "4 séq. (8 h)",
+    "ratio": 100,
+    "formula": "durée programmée ÷ 8 h de réception",
+    "source": "Mémoire collective · Musique"
+  },
+  {
+    "id": "metric-communication",
+    "agentId": "communication",
+    "category": "avancement",
+    "label": "Messages envoyés",
+    "valueLabel": "1/2",
+    "ratio": 50,
+    "formula": "messages envoyés ÷ total brouillons",
+    "source": "Mémoire collective · Communication"
+  },
+  {
+    "id": "metric-souvenirs",
+    "agentId": "souvenirs",
+    "category": "couverture",
+    "label": "Souvenirs archivés",
+    "valueLabel": "5 média(s)",
+    "ratio": 42,
+    "formula": "médias collectés ÷ cible initiale (12)",
+    "source": "Mémoire collective · Souvenirs"
+  },
+  {
+    "id": "metric-securite",
+    "agentId": "securite",
+    "category": "conformite",
+    "label": "Conformité des contrôles",
+    "valueLabel": "4/5",
+    "ratio": 80,
+    "formula": "contrôles conformes ÷ total contrôles",
+    "source": "Mémoire collective · Sécurité"
+  }
+]

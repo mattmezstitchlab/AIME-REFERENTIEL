@@ -1,0 +1,67 @@
+{
+ "id": "image",
+ "metier": "Image",
+ "objectif": "Préparer une séance photo",
+ "roles": [
+  "Photographe",
+  "Client"
+ ],
+ "public": [
+  "Portfolio autorisé",
+  "Prestations",
+  "Contact"
+ ],
+ "prive": "Planning, droits et livrables",
+ "entrees": [
+  "durée",
+  "format",
+  "accord de diffusion"
+ ],
+ "radiaux": [
+  "R02",
+  "R16"
+ ],
+ "formule": {
+  "id": "C01600",
+  "goals": [
+   "atelier.visuel",
+   "atelier.sequence",
+   "atelier.fiche"
+  ],
+  "steps": [
+   "atelier.intention",
+   "atelier.visuel",
+   "atelier.sequence",
+   "atelier.fiche",
+   "atelier.dossier"
+  ],
+  "dependencies": [
+   [],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    2,
+    3,
+    4,
+    1
+   ]
+  ]
+ },
+ "recette": "Un accord sur l’horaire ne rend aucune photo publique.",
+ "statut": "Spécification de site à réaliser",
+ "contenu_exclu": "Toutes les rubriques sans rapport avec le métier. Aucune donnée privée dans le HTML public.",
+ "instruments": [
+  "planning",
+  "communication",
+  "logistique",
+  "souvenirs"
+ ],
+ "consigne": "Crée un site AIME® spécialisé en image. Sa mission est la suivante. Préparer une séance photo.\nPrésente une navigation limitée à Portfolio autorisé, Prestations, Contact. Sépare les rôles Photographe / Client. Réserve à l’espace privé les fonctions suivantes. Planning, droits et livrables.\nDemande seulement les entrées utiles parmi durée, format, accord de diffusion. Réutilise les pictogrammes et les géométries du kit. Ne montre jamais le catalogue complet du laboratoire sur le site final.\nUtilise les radiaux R02, R16 selon le contexte. Retire les valeurs illustratives et branche les données autorisées. Conserve une alternative en liste. Sur mobile, une colonne et un inspecteur repliable.\nExclus le vocabulaire du mariage et tout scénario réservé au mariage. Ne suppose pas qu’un composant spécialisé est disponible pour ce métier.\nExamine la composition C01600. Il s’agit d’un chemin de préparation locale, pas du moteur complet du site. N’ajoute aucune intégration externe implicite.\nTeste le cas suivant. Un accord sur l’horaire ne rend aucune photo publique."
+}

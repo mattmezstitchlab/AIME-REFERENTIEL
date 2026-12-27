@@ -1,0 +1,65 @@
+{
+  "invitation": {
+    "title": "Faire-part",
+    "w": 148,
+    "h": 210,
+    "unit": "mm",
+    "short": "A5 · Portrait"
+  },
+  "site": {
+    "title": "Site de mariage",
+    "w": 1280,
+    "h": 800,
+    "unit": "px",
+    "short": "Web · Adaptatif"
+  },
+  "menu": {
+    "title": "Menu",
+    "w": 99,
+    "h": 210,
+    "unit": "mm",
+    "short": "Menu long · Portrait"
+  },
+  "place": {
+    "title": "Marque-place",
+    "w": 90,
+    "h": 50,
+    "unit": "mm",
+    "short": "Carte de table"
+  },
+  "signaletique": {
+    "title": "Signalétique",
+    "w": 420,
+    "h": 594,
+    "unit": "mm",
+    "short": "A2 · Affiche"
+  },
+  "programme": {
+    "title": "Programme",
+    "w": 105,
+    "h": 210,
+    "unit": "mm",
+    "short": "Programme · Portrait"
+  },
+  "tables": {
+    "title": "Plan de table",
+    "w": 297,
+    "h": 210,
+    "unit": "mm",
+    "short": "A4 · Paysage"
+  },
+  "merci": {
+    "title": "Remerciements",
+    "w": 148,
+    "h": 105,
+    "unit": "mm",
+    "short": "A6 · Paysage"
+  },
+  "album": {
+    "title": "Album",
+    "w": 210,
+    "h": 210,
+    "unit": "mm",
+    "short": "Album · Carré"
+  }
+}

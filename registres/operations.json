@@ -1,0 +1,972 @@
+[
+  {
+    "id": "planning.shift_timeline",
+    "agentId": "planning",
+    "name": "Recalculer les créneaux horaires",
+    "description": "Décale de façon déterministe les séquences concernées sur les 144 graduations 24h.",
+    "inputs": [
+      "eventId",
+      "deltaMinutes"
+    ],
+    "outputs": [
+      "timelineMiseAJour",
+      "evenementsDecales"
+    ],
+    "conditions": [
+      "Séquence existante sur le cadran"
+    ],
+    "permissionMode": "auto",
+    "dependencies": [
+      "logistique",
+      "musique"
+    ],
+    "requiresHumanValidation": false,
+    "status": "operationnel",
+    "estimatedAiCostEur": 0,
+    "faculties": [
+      "organiser",
+      "anticiper",
+      "simuler"
+    ],
+    "trades": [
+      "organisation",
+      "musique",
+      "reception"
+    ],
+    "automatic": true,
+    "study": true,
+    "match": "retard|decaler|decalage|repousser|changement d horaire"
+  },
+  {
+    "id": "planning.activate_plan_b",
+    "agentId": "planning",
+    "name": "Basculer vers le Plan B Orangerie",
+    "description": "Réoriente les séquences extérieures (cérémonie, cocktail) vers la zone couverte.",
+    "inputs": [
+      "meteoAlerte"
+    ],
+    "outputs": [
+      "nouvellesZones"
+    ],
+    "conditions": [
+      "Risque pluie ou orage détecté"
+    ],
+    "permissionMode": "validation",
+    "dependencies": [
+      "logistique",
+      "prestataires"
+    ],
+    "requiresHumanValidation": true,
+    "status": "simule",
+    "estimatedAiCostEur": 0,
+    "faculties": [
+      "anticiper",
+      "simuler"
+    ],
+    "trades": [
+      "organisation",
+      "reception",
+      "decoration"
+    ],
+    "marriage": true
+  },
+  {
+    "id": "invites.update_rsvp",
+    "agentId": "invites",
+    "name": "Actualiser les présences RSVP",
+    "description": "Recalcule immédiatement les confirmés, en attente, déclinés et le taux de réponse.",
+    "inputs": [
+      "guestId",
+      "nouveauStatut"
+    ],
+    "outputs": [
+      "effectifConfirme",
+      "invitesNonPlaces"
+    ],
+    "conditions": [
+      "Fiche invité valide"
+    ],
+    "permissionMode": "auto",
+    "dependencies": [
+      "placement",
+      "budget"
+    ],
+    "requiresHumanValidation": false,
+    "status": "operationnel",
+    "estimatedAiCostEur": 0,
+    "faculties": [
+      "observer",
+      "comprendre"
+    ],
+    "trades": [
+      "invites",
+      "reception"
+    ],
+    "marriage": true
+  },
+  {
+    "id": "placement.rebalance_tables",
+    "agentId": "placement",
+    "name": "Rééquilibrer les tables circulaires",
+    "description": "Place les invités confirmés sans siège ou libère les places suite à un désistement.",
+    "inputs": [
+      "invitesConfirmes",
+      "tables"
+    ],
+    "outputs": [
+      "tablesEquilibrees",
+      "placesLibres"
+    ],
+    "conditions": [
+      "Places libres disponibles"
+    ],
+    "permissionMode": "auto",
+    "dependencies": [
+      "invites"
+    ],
+    "requiresHumanValidation": false,
+    "status": "operationnel",
+    "estimatedAiCostEur": 0,
+    "faculties": [
+      "organiser",
+      "verifier"
+    ],
+    "trades": [
+      "invites",
+      "reception"
+    ],
+    "marriage": true
+  },
+  {
+    "id": "budget.recalc_catering",
+    "agentId": "budget",
+    "name": "Recalculer le poste traiteur exact",
+    "description": "Multiplie le nombre d’invités confirmés par le tarif unitaire traiteur (calcul pur).",
+    "inputs": [
+      "effectifConfirme",
+      "tarifUnitaire"
+    ],
+    "outputs": [
+      "totalTraiteur",
+      "margeRestante"
+    ],
+    "conditions": [
+      "Tarif unitaire renseigné"
+    ],
+    "permissionMode": "auto",
+    "dependencies": [
+      "invites",
+      "prestataires"
+    ],
+    "requiresHumanValidation": false,
+    "status": "operationnel",
+    "estimatedAiCostEur": 0,
+    "faculties": [
+      "calculer",
+      "verifier"
+    ],
+    "trades": [
+      "gastronomie",
+      "reception",
+      "finances"
+    ],
+    "marriage": true
+  },
+  {
+    "id": "budget.savings_plan",
+    "agentId": "budget",
+    "name": "Élaborer un plan d’économie",
+    "description": "Propose des pistes déterministes de réduction budgétaire sans dépasser le plafond.",
+    "inputs": [
+      "objectifEconomieEur"
+    ],
+    "outputs": [
+      "pistesEconomie",
+      "budgetProjete"
+    ],
+    "conditions": [
+      "Dépassement ou écart détecté"
+    ],
+    "permissionMode": "auto",
+    "dependencies": [
+      "prestataires",
+      "cagnotte"
+    ],
+    "requiresHumanValidation": false,
+    "status": "operationnel",
+    "estimatedAiCostEur": 0,
+    "faculties": [
+      "calculer",
+      "anticiper",
+      "simuler"
+    ],
+    "trades": [
+      "finances"
+    ],
+    "automatic": true,
+    "study": true,
+    "match": "economis|economie|reduire (?:le |mon |les |mes )?(?:budget|depense)"
+  },
+  {
+    "id": "cagnotte.register_contribution",
+    "agentId": "cagnotte",
+    "name": "Consolider une contribution",
+    "description": "Enregistre une contribution confirmée (mode démo) et met à jour le taux de couverture.",
+    "inputs": [
+      "montantEur",
+      "contributeur"
+    ],
+    "outputs": [
+      "fondsConfirmes",
+      "tauxObjectif"
+    ],
+    "conditions": [
+      "Montant positif"
+    ],
+    "permissionMode": "auto",
+    "dependencies": [
+      "budget",
+      "contrats"
+    ],
+    "requiresHumanValidation": false,
+    "status": "simule",
+    "estimatedAiCostEur": 0,
+    "faculties": [
+      "observer",
+      "calculer",
+      "simuler"
+    ],
+    "trades": [
+      "finances",
+      "invites"
+    ],
+    "marriage": true
+  },
+  {
+    "id": "cagnotte.collect_payment",
+    "agentId": "cagnotte",
+    "name": "Encaisser un paiement réel (Stripe)",
+    "description": "Passerelle de paiement externe non connectée et strictement bloquée.",
+    "inputs": [
+      "montantEur",
+      "moyenPaiement"
+    ],
+    "outputs": [
+      "recuPaiement"
+    ],
+    "conditions": [
+      "Connecteur Stripe activé",
+      "Accord humain explicite"
+    ],
+    "permissionMode": "bloque",
+    "dependencies": [
+      "securite"
+    ],
+    "requiresHumanValidation": true,
+    "status": "a_connecter",
+    "estimatedAiCostEur": 0,
+    "faculties": [
+      "executer"
+    ],
+    "trades": [
+      "finances"
+    ],
+    "match": "\\b(?:encaisse|paie|paye|vire|preleve|regle)r?\\b|paiement|virement"
+  },
+  {
+    "id": "prestataires.prepare_update",
+    "agentId": "prestataires",
+    "name": "Préparer une mise à jour prestataire",
+    "description": "Structure un avenant (couverts, horaire ou affectation) sans l’envoyer.",
+    "inputs": [
+      "prestataireId",
+      "motif"
+    ],
+    "outputs": [
+      "propositionAvenant"
+    ],
+    "conditions": [
+      "Prestataire référencé"
+    ],
+    "permissionMode": "auto",
+    "dependencies": [
+      "contrats",
+      "communication"
+    ],
+    "requiresHumanValidation": false,
+    "status": "operationnel",
+    "estimatedAiCostEur": 0,
+    "faculties": [
+      "comprendre",
+      "connecter",
+      "organiser"
+    ],
+    "trades": [
+      "organisation",
+      "memoire"
+    ],
+    "marriage": true
+  },
+  {
+    "id": "contrats.check_deadlines",
+    "agentId": "contrats",
+    "name": "Vérifier les échéances documentaires",
+    "description": "Identifie les signatures attendues, acomptes à venir et la couverture disponible.",
+    "inputs": [
+      "contrats",
+      "fondsDisponibles"
+    ],
+    "outputs": [
+      "echeancesPrioritaires"
+    ],
+    "conditions": [
+      "Au moins un contrat non signé"
+    ],
+    "permissionMode": "auto",
+    "dependencies": [
+      "budget",
+      "securite"
+    ],
+    "requiresHumanValidation": false,
+    "status": "operationnel",
+    "estimatedAiCostEur": 0,
+    "faculties": [
+      "observer",
+      "anticiper",
+      "verifier"
+    ],
+    "trades": [
+      "memoire",
+      "finances"
+    ],
+    "automatic": true,
+    "marriage": true,
+    "match": "echeance|contrats?\\b|acompte"
+  },
+  {
+    "id": "contrats.esign",
+    "agentId": "contrats",
+    "name": "Signature électronique contractuelle",
+    "description": "Connecteur eIDAS non connecté — signature humaine obligatoire.",
+    "inputs": [
+      "contratId"
+    ],
+    "outputs": [
+      "preuveSignature"
+    ],
+    "conditions": [
+      "Connecteur eIDAS activé",
+      "Validation humaine"
+    ],
+    "permissionMode": "bloque",
+    "dependencies": [
+      "securite"
+    ],
+    "requiresHumanValidation": true,
+    "status": "a_connecter",
+    "estimatedAiCostEur": 0,
+    "faculties": [
+      "executer"
+    ],
+    "trades": [
+      "memoire"
+    ],
+    "match": "\\bsigner?\\b|signature electronique"
+  },
+  {
+    "id": "logistique.check_dependencies",
+    "agentId": "logistique",
+    "name": "Analyser l’impact navettes & flux",
+    "description": "Vérifie les contraintes matérielles, rotations retour et repli météo.",
+    "inputs": [
+      "deltaMinutes",
+      "zone"
+    ],
+    "outputs": [
+      "alertesLogistiques"
+    ],
+    "conditions": [
+      "Trajets actifs définis"
+    ],
+    "permissionMode": "auto",
+    "dependencies": [
+      "planning",
+      "securite"
+    ],
+    "requiresHumanValidation": false,
+    "status": "operationnel",
+    "estimatedAiCostEur": 0,
+    "faculties": [
+      "organiser",
+      "verifier",
+      "anticiper"
+    ],
+    "trades": [
+      "organisation",
+      "reception",
+      "decoration"
+    ],
+    "marriage": true
+  },
+  {
+    "id": "musique.adapt_set",
+    "agentId": "musique",
+    "name": "Adapter la séquence musicale",
+    "description": "Propose la prolongation du cocktail ou le décalage des sets selon le planning.",
+    "inputs": [
+      "deltaMinutes"
+    ],
+    "outputs": [
+      "programmeMusicalAdapte"
+    ],
+    "conditions": [
+      "Créneau cocktail ou soirée existant"
+    ],
+    "permissionMode": "auto",
+    "dependencies": [
+      "planning"
+    ],
+    "requiresHumanValidation": false,
+    "status": "operationnel",
+    "estimatedAiCostEur": 0,
+    "faculties": [
+      "organiser",
+      "simuler"
+    ],
+    "trades": [
+      "musique",
+      "organisation"
+    ],
+    "marriage": true
+  },
+  {
+    "id": "communication.draft_notice",
+    "agentId": "communication",
+    "name": "Soumettre un message à validation",
+    "description": "Rédige un brouillon contextualisé soumis obligatoirement à validation humaine.",
+    "inputs": [
+      "destinataire",
+      "sujet",
+      "corps"
+    ],
+    "outputs": [
+      "brouillonEnAttente"
+    ],
+    "conditions": [
+      "Destinataire identifié"
+    ],
+    "permissionMode": "validation",
+    "dependencies": [
+      "securite"
+    ],
+    "requiresHumanValidation": true,
+    "status": "operationnel",
+    "estimatedAiCostEur": 0,
+    "faculties": [
+      "comprendre",
+      "creer"
+    ],
+    "trades": [
+      "invites",
+      "memoire"
+    ],
+    "marriage": true
+  },
+  {
+    "id": "communication.send_external",
+    "agentId": "communication",
+    "name": "Envoi réel Email / SMS (Resend)",
+    "description": "Diffusion externe non connectée — aucune expédition réelle effectuée.",
+    "inputs": [
+      "brouillonValide"
+    ],
+    "outputs": [
+      "accuseEnvoi"
+    ],
+    "conditions": [
+      "Connecteur Email/SMS activé",
+      "Validation humaine"
+    ],
+    "permissionMode": "bloque",
+    "dependencies": [
+      "securite"
+    ],
+    "requiresHumanValidation": true,
+    "status": "a_connecter",
+    "estimatedAiCostEur": 0,
+    "faculties": [
+      "executer"
+    ],
+    "trades": [
+      "invites",
+      "memoire",
+      "digital"
+    ],
+    "match": "\\benvoi(?:e)?\\b|envoyer|\\b(?:expedie|publie|diffuse)r?\\b|mettre en ligne"
+  },
+  {
+    "id": "souvenirs.log_event",
+    "agentId": "souvenirs",
+    "name": "Archiver la décision dans la mémoire",
+    "description": "Conserve une note structurée dans la constellation locale des souvenirs.",
+    "inputs": [
+      "titre",
+      "auteur"
+    ],
+    "outputs": [
+      "noteArchivee"
+    ],
+    "conditions": [
+      "Titre non vide"
+    ],
+    "permissionMode": "auto",
+    "dependencies": [],
+    "requiresHumanValidation": false,
+    "status": "operationnel",
+    "estimatedAiCostEur": 0,
+    "faculties": [
+      "memoriser"
+    ],
+    "trades": "tous"
+  },
+  {
+    "id": "securite.audit_gates",
+    "agentId": "securite",
+    "name": "Vérifier les garde-fous et doublons",
+    "description": "Contrôle les permissions, les clés d’idempotence et les limites d’exécution.",
+    "inputs": [
+      "formule"
+    ],
+    "outputs": [
+      "rapportConformite"
+    ],
+    "conditions": [
+      "Formule structurée"
+    ],
+    "permissionMode": "auto",
+    "dependencies": [],
+    "requiresHumanValidation": false,
+    "status": "operationnel",
+    "estimatedAiCostEur": 0,
+    "faculties": [
+      "verifier"
+    ],
+    "trades": "tous"
+  },
+  {
+    "id": "atelier.intention",
+    "name": "Lire l’intention",
+    "agentId": "planning",
+    "inputs": [
+      "intention",
+      "métier"
+    ],
+    "outputs": [
+      "conception"
+    ],
+    "faculties": [
+      "observer",
+      "comprendre",
+      "rechercher"
+    ],
+    "trades": "tous",
+    "automatic": true,
+    "description": "Identifier les objectifs et retrouver les recettes compatibles dans cet espace.",
+    "conditions": [],
+    "dependencies": [],
+    "studioOnly": true,
+    "permissionMode": "auto",
+    "requiresHumanValidation": false,
+    "status": "operationnel",
+    "estimatedAiCostEur": 0
+  },
+  {
+    "id": "atelier.visuel",
+    "name": "Composition graphique",
+    "agentId": "communication",
+    "inputs": [
+      "conception",
+      "titre",
+      "dimensions",
+      "style",
+      "quantité"
+    ],
+    "outputs": [
+      "maquette"
+    ],
+    "faculties": [
+      "creer",
+      "organiser"
+    ],
+    "trades": [
+      "digital",
+      "image",
+      "invites",
+      "decoration",
+      "mode",
+      "gastronomie"
+    ],
+    "automatic": true,
+    "match": "faire[ -]?part|invitation|affiche|visuel|logo|\\bcartes?\\b|flyer|graphique|etiquette|\\bsvg\\b|banniere|gabarit|brochure|dessin|poster|marque[ -]?places?|maquette|signaletique|adn artistique",
+    "description": "Composer un gabarit vectoriel éditable avec les textes et l’ADN artistique choisis.",
+    "conditions": [
+      "Proportions lisibles",
+      "Couleurs contrastées"
+    ],
+    "dependencies": [],
+    "studioOnly": true,
+    "permissionMode": "auto",
+    "requiresHumanValidation": false,
+    "status": "operationnel",
+    "estimatedAiCostEur": 0
+  },
+  {
+    "id": "atelier.matieres",
+    "name": "Nomenclature et fournitures",
+    "agentId": "logistique",
+    "inputs": [
+      "conception",
+      "quantité",
+      "matières"
+    ],
+    "outputs": [
+      "nomenclature"
+    ],
+    "faculties": [
+      "organiser",
+      "calculer"
+    ],
+    "trades": [
+      "artisanat",
+      "decoration",
+      "mode",
+      "gastronomie",
+      "reception"
+    ],
+    "automatic": true,
+    "match": "nomenclature|fourniture|composant|materia|matiere|ingredient|stock|besoins? materiels",
+    "description": "Multiplier les quantités et regrouper les fournitures par désignation et unité.",
+    "conditions": [],
+    "dependencies": [],
+    "studioOnly": true,
+    "permissionMode": "auto",
+    "requiresHumanValidation": false,
+    "status": "operationnel",
+    "estimatedAiCostEur": 0
+  },
+  {
+    "id": "atelier.cout",
+    "name": "Chiffrage de la série",
+    "agentId": "budget",
+    "inputs": [
+      "nomenclature",
+      "tarif",
+      "quantité"
+    ],
+    "outputs": [
+      "chiffrage"
+    ],
+    "faculties": [
+      "calculer",
+      "simuler"
+    ],
+    "trades": [
+      "finances",
+      "gastronomie",
+      "artisanat",
+      "mode",
+      "decoration"
+    ],
+    "automatic": true,
+    "study": true,
+    "match": "chiffr|tarif|\\bcout(?:s|e|er|era|ent)?\\b|devis|prix de revient|estim(?:er|ation)",
+    "description": "Estimer les matières et la prestation, sans modifier le budget.",
+    "conditions": [],
+    "dependencies": [],
+    "studioOnly": true,
+    "permissionMode": "auto",
+    "requiresHumanValidation": false,
+    "status": "simule",
+    "estimatedAiCostEur": 0
+  },
+  {
+    "id": "atelier.sequence",
+    "name": "Séquence de production",
+    "agentId": "planning",
+    "inputs": [
+      "conception",
+      "quantité",
+      "cadence",
+      "étapes"
+    ],
+    "outputs": [
+      "séquence"
+    ],
+    "faculties": [
+      "organiser",
+      "anticiper",
+      "simuler"
+    ],
+    "trades": "tous",
+    "automatic": true,
+    "study": true,
+    "match": "etapes|delai|planifier|production|fabri|assembl|sequence|cadence|par jour",
+    "description": "Ordonner les étapes déclarées et comparer la capacité quotidienne au délai disponible.",
+    "conditions": [],
+    "dependencies": [],
+    "studioOnly": true,
+    "permissionMode": "auto",
+    "requiresHumanValidation": false,
+    "status": "simule",
+    "estimatedAiCostEur": 0
+  },
+  {
+    "id": "atelier.fiche",
+    "name": "Fiche technique",
+    "agentId": "logistique",
+    "inputs": [
+      "conception",
+      "quantité",
+      "dimensions"
+    ],
+    "outputs": [
+      "fiche"
+    ],
+    "faculties": [
+      "comprendre",
+      "creer",
+      "organiser"
+    ],
+    "trades": "tous",
+    "automatic": true,
+    "match": "\\bfiche|prepar|document|memoire|dossier|cahier des charges|specification|fabrication",
+    "description": "Rassembler les paramètres et les points de contrôle dans une fiche de travail.",
+    "conditions": [],
+    "dependencies": [],
+    "studioOnly": true,
+    "permissionMode": "auto",
+    "requiresHumanValidation": false,
+    "status": "operationnel",
+    "estimatedAiCostEur": 0
+  },
+  {
+    "id": "atelier.annuaire",
+    "name": "Talents et prestations",
+    "agentId": "prestataires",
+    "inputs": [
+      "conception",
+      "besoin"
+    ],
+    "outputs": [
+      "correspondances"
+    ],
+    "faculties": [
+      "rechercher",
+      "connecter"
+    ],
+    "trades": "tous",
+    "automatic": true,
+    "match": "cherche|trouv|talent|collabor|prestataire|qui peut|besoin d un|competence|connecte|comparer les offres|partenaire|savoir[ -]faire",
+    "description": "Chercher dans les déclarations autorisées de l’annuaire local, sans contacter les personnes.",
+    "conditions": [],
+    "dependencies": [],
+    "studioOnly": true,
+    "permissionMode": "auto",
+    "requiresHumanValidation": false,
+    "status": "operationnel",
+    "estimatedAiCostEur": 0
+  },
+  {
+    "id": "atelier.repas",
+    "name": "Repas et tables",
+    "agentId": "invites",
+    "inputs": [
+      "conception",
+      "effectif",
+      "places",
+      "prix du repas"
+    ],
+    "outputs": [
+      "réception"
+    ],
+    "faculties": [
+      "observer",
+      "calculer",
+      "simuler"
+    ],
+    "trades": [
+      "reception",
+      "invites",
+      "gastronomie",
+      "finances"
+    ],
+    "automatic": true,
+    "study": true,
+    "match": "repas|convive|couvert|\\binvites\\b|nombre de tables|places? (?:a|par) table|plan de table|\\btables\\b|reception pour|traiteur pour",
+    "description": "Utiliser le simulateur de réception, sans changer les réponses ni les engagements.",
+    "conditions": [
+      "Nombre de convives, places et prix par repas"
+    ],
+    "dependencies": [
+      "budget",
+      "placement",
+      "prestataires"
+    ],
+    "studioOnly": true,
+    "permissionMode": "auto",
+    "requiresHumanValidation": false,
+    "status": "simule",
+    "estimatedAiCostEur": 0
+  },
+  {
+    "id": "atelier.bilan",
+    "name": "Bilan du budget",
+    "agentId": "budget",
+    "inputs": [
+      "conception",
+      "budget"
+    ],
+    "outputs": [
+      "bilan"
+    ],
+    "faculties": [
+      "observer",
+      "calculer",
+      "verifier"
+    ],
+    "trades": [
+      "finances",
+      "organisation"
+    ],
+    "automatic": true,
+    "match": "budget|depenses?|enveloppe|finance|solde|marge",
+    "description": "Relire les montants engagés, réglés et disponibles de l’espace.",
+    "conditions": [],
+    "dependencies": [],
+    "studioOnly": true,
+    "permissionMode": "auto",
+    "requiresHumanValidation": false,
+    "status": "operationnel",
+    "estimatedAiCostEur": 0
+  },
+  {
+    "id": "atelier.programme",
+    "name": "Programme des interventions",
+    "agentId": "planning",
+    "inputs": [
+      "conception",
+      "calendrier"
+    ],
+    "outputs": [
+      "programme"
+    ],
+    "faculties": [
+      "observer",
+      "organiser",
+      "anticiper"
+    ],
+    "trades": [
+      "musique",
+      "organisation",
+      "reception"
+    ],
+    "automatic": true,
+    "match": "planning|horaire|programme|calendrier|playlist|deroule",
+    "description": "Lire les horaires, leurs contraintes et les séquences musicales disponibles.",
+    "conditions": [
+      "Un moment ou un morceau programmé"
+    ],
+    "dependencies": [
+      "musique"
+    ],
+    "studioOnly": true,
+    "permissionMode": "auto",
+    "requiresHumanValidation": false,
+    "status": "operationnel",
+    "estimatedAiCostEur": 0
+  },
+  {
+    "id": "atelier.dossier",
+    "name": "Produire les fichiers métier",
+    "agentId": "souvenirs",
+    "inputs": [
+      "conception"
+    ],
+    "outputs": [
+      "dossier"
+    ],
+    "faculties": [
+      "verifier",
+      "executer",
+      "memoriser"
+    ],
+    "trades": "tous",
+    "automatic": true,
+    "description": "Produire les fichiers techniques après validation, puis archiver sur demande dans ME. Aucun dossier mariage : Point zéro uniquement.",
+    "conditions": [
+      "Simulation complète",
+      "Validation humaine"
+    ],
+    "dependencies": [],
+    "studioOnly": true,
+    "permissionMode": "validation",
+    "requiresHumanValidation": true,
+    "status": "operationnel",
+    "estimatedAiCostEur": 0
+  },
+  {
+    "id": "atelier.machine",
+    "name": "Fabrication physique",
+    "agentId": "logistique",
+    "inputs": [
+      "contrôles métier"
+    ],
+    "outputs": [
+      "pièce fabriquée"
+    ],
+    "faculties": [
+      "executer"
+    ],
+    "trades": [
+      "artisanat",
+      "decoration",
+      "gastronomie",
+      "mode",
+      "image",
+      "digital"
+    ],
+    "match": "\\b(?:fabrique|imprime|usine|decoupe|brode)r?\\b|produire physiquement|fabrication reelle|impression 3d|laser|g[ -]?code|\\bcnc\\b|piloter (?:la |une )?machine|pret[es]* (?:a|pour) (?:la )?fabri",
+    "description": "Aucun pilotage de machine ni bon à fabriquer. Une vérification métier indépendante est nécessaire.",
+    "conditions": [],
+    "dependencies": [],
+    "studioOnly": true,
+    "permissionMode": "bloque",
+    "requiresHumanValidation": true,
+    "status": "a_connecter",
+    "estimatedAiCostEur": 0
+  },
+  {
+    "id": "atelier.commande",
+    "name": "Réservation ou commande réelle",
+    "agentId": "prestataires",
+    "inputs": [
+      "accord du prestataire"
+    ],
+    "outputs": [
+      "commande confirmée"
+    ],
+    "faculties": [
+      "executer"
+    ],
+    "trades": "tous",
+    "match": "\\breserv(?:er?|ation)\\b|\\b(?:commander|acheter)\\b|passer (?:la |une )?commande",
+    "description": "Aucune commande ni réservation externe. Les disponibilités doivent être confirmées avec le prestataire.",
+    "conditions": [],
+    "dependencies": [],
+    "studioOnly": true,
+    "permissionMode": "bloque",
+    "requiresHumanValidation": true,
+    "status": "a_connecter",
+    "estimatedAiCostEur": 0
+  }
+]

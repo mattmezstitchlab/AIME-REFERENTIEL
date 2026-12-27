@@ -1,0 +1,962 @@
+[
+  {
+    "id": "AIME-PL-001",
+    "titre": "Cadran architectural",
+    "type": "image",
+    "univers": [
+      "Architecture"
+    ],
+    "fichier": "dessins/1.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-002",
+    "titre": "Capsule AI + ME",
+    "type": "image",
+    "univers": [
+      "Architecture"
+    ],
+    "fichier": "dessins/2.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-003",
+    "titre": "Couches de la capsule",
+    "type": "image",
+    "univers": [
+      "Architecture"
+    ],
+    "fichier": "dessins/3.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-004",
+    "titre": "Flux de CIRCLE +",
+    "type": "image",
+    "univers": [
+      "Architecture"
+    ],
+    "fichier": "dessins/4.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-005",
+    "titre": "Fondations graphiques",
+    "type": "image",
+    "univers": [
+      "Langage graphique"
+    ],
+    "fichier": "dessins/5.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-006",
+    "titre": "Pictogrammes horlogers",
+    "type": "image",
+    "univers": [
+      "Langage graphique"
+    ],
+    "fichier": "dessins/6.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-007",
+    "titre": "Rosace tissée",
+    "type": "image",
+    "univers": [
+      "Langage graphique"
+    ],
+    "fichier": "dessins/7.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-008",
+    "titre": "Agents et instruments",
+    "type": "image",
+    "univers": [
+      "Système agentique"
+    ],
+    "fichier": "dessins/8.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-009",
+    "titre": "Registre des capacités",
+    "type": "image",
+    "univers": [
+      "Système agentique"
+    ],
+    "fichier": "dessins/9.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-010",
+    "titre": "Formules AIME®",
+    "type": "image",
+    "univers": [
+      "Système agentique"
+    ],
+    "fichier": "dessins/10.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-011",
+    "titre": "Moteurs et transversalités",
+    "type": "image",
+    "univers": [
+      "Système agentique"
+    ],
+    "fichier": "dessins/11.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-012",
+    "titre": "Audit du système",
+    "type": "image",
+    "univers": [
+      "Révision"
+    ],
+    "fichier": "dessins/12.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-013",
+    "titre": "Trois gestes pour commencer",
+    "type": "image",
+    "univers": [
+      "Mode d’emploi"
+    ],
+    "fichier": "dessins/13.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-014",
+    "titre": "Du premier essai à la sauvegarde",
+    "type": "image",
+    "univers": [
+      "Mode d’emploi"
+    ],
+    "fichier": "dessins/14.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-015",
+    "titre": "Le cœur en vue éclatée",
+    "type": "image",
+    "univers": [
+      "Mode d’emploi"
+    ],
+    "fichier": "dessins/15.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-016",
+    "titre": "Vingt invités de plus",
+    "type": "image",
+    "univers": [
+      "Applications"
+    ],
+    "fichier": "dessins/16.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-017",
+    "titre": "Le saxophone et le DJ",
+    "type": "image",
+    "univers": [
+      "Applications"
+    ],
+    "fichier": "dessins/17.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-018",
+    "titre": "Le jour du mariage",
+    "type": "image",
+    "univers": [
+      "Applications"
+    ],
+    "fichier": "dessins/18.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-019",
+    "titre": "L’Atelier métiers",
+    "type": "image",
+    "univers": [
+      "Applications"
+    ],
+    "fichier": "dessins/19.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-020",
+    "titre": "Ce que ME garde privé",
+    "type": "image",
+    "univers": [
+      "Applications"
+    ],
+    "fichier": "dessins/20.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-021",
+    "titre": "Engagements et échanges",
+    "type": "image",
+    "univers": [
+      "Opérations"
+    ],
+    "fichier": "dessins/21.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-022",
+    "titre": "Mémoire et conception",
+    "type": "image",
+    "univers": [
+      "Opérations"
+    ],
+    "fichier": "dessins/22.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-023",
+    "titre": "Production et livraison",
+    "type": "image",
+    "univers": [
+      "Opérations"
+    ],
+    "fichier": "dessins/23.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-024",
+    "titre": "Les formules de coordination",
+    "type": "image",
+    "univers": [
+      "Opérations"
+    ],
+    "fichier": "dessins/24.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-025",
+    "titre": "Une seule mémoire de projet",
+    "type": "image",
+    "univers": [
+      "Transmission"
+    ],
+    "fichier": "dessins/25.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-026",
+    "titre": "Un seul mode d’emploi",
+    "type": "image",
+    "univers": [
+      "Transmission"
+    ],
+    "fichier": "dessins/26.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-027",
+    "titre": "Consignes pour une IA",
+    "type": "image",
+    "univers": [
+      "Transmission"
+    ],
+    "fichier": "dessins/27.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-028",
+    "titre": "Index des douze planches",
+    "type": "image",
+    "univers": [
+      "Transmission"
+    ],
+    "fichier": "dessins/28.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-029",
+    "titre": "Les espaces du site",
+    "type": "image",
+    "univers": [
+      "Transmission"
+    ],
+    "fichier": "dessins/29.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-030",
+    "titre": "Une seule capsule",
+    "type": "image",
+    "univers": [
+      "Transmission"
+    ],
+    "fichier": "dessins/30.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-031",
+    "titre": "La journée sur quatre anneaux",
+    "type": "image",
+    "univers": [
+      "Radial Jour"
+    ],
+    "fichier": "dessins/31.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-032",
+    "titre": "Le retard de la cérémonie",
+    "type": "image",
+    "univers": [
+      "Radial Jour"
+    ],
+    "fichier": "dessins/32.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-033",
+    "titre": "Prévu, simulé et réel",
+    "type": "image",
+    "univers": [
+      "Radial Jour"
+    ],
+    "fichier": "dessins/33.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-034",
+    "titre": "Les échelles de temps",
+    "type": "image",
+    "univers": [
+      "Bibliothèque radiale"
+    ],
+    "fichier": "dessins/34.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-035",
+    "titre": "Du rythme au budget",
+    "type": "image",
+    "univers": [
+      "Bibliothèque radiale"
+    ],
+    "fichier": "dessins/35.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-036",
+    "titre": "Objectifs et personnes",
+    "type": "image",
+    "univers": [
+      "Bibliothèque radiale"
+    ],
+    "fichier": "dessins/36.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-037",
+    "titre": "Rôles, places et mémoire",
+    "type": "image",
+    "univers": [
+      "Bibliothèque radiale"
+    ],
+    "fichier": "dessins/37.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-038",
+    "titre": "Relations et composition",
+    "type": "image",
+    "univers": [
+      "Bibliothèque radiale"
+    ],
+    "fichier": "dessins/38.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-039",
+    "titre": "Cycles et disponibilité",
+    "type": "image",
+    "univers": [
+      "Bibliothèque radiale"
+    ],
+    "fichier": "dessins/39.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-040",
+    "titre": "Instruments en médaillon",
+    "type": "image",
+    "univers": [
+      "Pictogrammes"
+    ],
+    "fichier": "dessins/40.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-041",
+    "titre": "Couches en médaillon",
+    "type": "image",
+    "univers": [
+      "Pictogrammes"
+    ],
+    "fichier": "dessins/41.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-042",
+    "titre": "Facultés en médaillon",
+    "type": "image",
+    "univers": [
+      "Pictogrammes"
+    ],
+    "fichier": "dessins/42.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-043",
+    "titre": "Métiers en médaillon",
+    "type": "image",
+    "univers": [
+      "Pictogrammes"
+    ],
+    "fichier": "dessins/43.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-044",
+    "titre": "Talents en médaillon",
+    "type": "image",
+    "univers": [
+      "Pictogrammes"
+    ],
+    "fichier": "dessins/44.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-045",
+    "titre": "Interface · Archive à ChefHat",
+    "type": "image",
+    "univers": [
+      "Icônes de l’interface"
+    ],
+    "fichier": "dessins/45.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-046",
+    "titre": "Interface · ChevronDown à Disc3",
+    "type": "image",
+    "univers": [
+      "Icônes de l’interface"
+    ],
+    "fichier": "dessins/46.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-047",
+    "titre": "Interface · Download à HeartHandshake",
+    "type": "image",
+    "univers": [
+      "Icônes de l’interface"
+    ],
+    "fichier": "dessins/47.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-048",
+    "titre": "Interface · History à MapPin",
+    "type": "image",
+    "univers": [
+      "Icônes de l’interface"
+    ],
+    "fichier": "dessins/48.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-049",
+    "titre": "Interface · Maximize à Pencil",
+    "type": "image",
+    "univers": [
+      "Icônes de l’interface"
+    ],
+    "fichier": "dessins/49.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-050",
+    "titre": "Interface · Play à Trash2",
+    "type": "image",
+    "univers": [
+      "Icônes de l’interface"
+    ],
+    "fichier": "dessins/50.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-051",
+    "titre": "Interface · Triangle à ZoomOut",
+    "type": "image",
+    "univers": [
+      "Icônes de l’interface"
+    ],
+    "fichier": "dessins/51.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-052",
+    "titre": "Composer une formule",
+    "type": "image",
+    "univers": [
+      "Composition"
+    ],
+    "fichier": "dessins/52.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-053",
+    "titre": "Les 2 257 compositions",
+    "type": "image",
+    "univers": [
+      "Composition"
+    ],
+    "fichier": "dessins/53.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-054",
+    "titre": "Du besoin à la décision",
+    "type": "image",
+    "univers": [
+      "Composition"
+    ],
+    "fichier": "dessins/54.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-055",
+    "titre": "Désistement d’un invité",
+    "type": "image",
+    "univers": [
+      "Modèles mariage"
+    ],
+    "fichier": "dessins/55.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-056",
+    "titre": "Retard d’un prestataire",
+    "type": "image",
+    "univers": [
+      "Modèles mariage"
+    ],
+    "fichier": "dessins/56.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-057",
+    "titre": "Contribution confirmée",
+    "type": "image",
+    "univers": [
+      "Modèles mariage"
+    ],
+    "fichier": "dessins/57.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-058",
+    "titre": "Dépassement budgétaire",
+    "type": "image",
+    "univers": [
+      "Modèles mariage"
+    ],
+    "fichier": "dessins/58.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-059",
+    "titre": "Échéance contractuelle",
+    "type": "image",
+    "univers": [
+      "Modèles mariage"
+    ],
+    "fichier": "dessins/59.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-060",
+    "titre": "Changement de programme",
+    "type": "image",
+    "univers": [
+      "Modèles mariage"
+    ],
+    "fichier": "dessins/60.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-061",
+    "titre": "Problème de placement",
+    "type": "image",
+    "univers": [
+      "Modèles mariage"
+    ],
+    "fichier": "dessins/61.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-062",
+    "titre": "Météo défavorable (Plan B)",
+    "type": "image",
+    "univers": [
+      "Modèles mariage"
+    ],
+    "fichier": "dessins/62.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-063",
+    "titre": "Coordination des prestataires",
+    "type": "image",
+    "univers": [
+      "Modèles mariage"
+    ],
+    "fichier": "dessins/63.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-064",
+    "titre": "Site · Mariage",
+    "type": "image",
+    "univers": [
+      "Sites spécialisés"
+    ],
+    "fichier": "dessins/64.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-065",
+    "titre": "Site · Organisation",
+    "type": "image",
+    "univers": [
+      "Sites spécialisés"
+    ],
+    "fichier": "dessins/65.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-066",
+    "titre": "Site · Finances",
+    "type": "image",
+    "univers": [
+      "Sites spécialisés"
+    ],
+    "fichier": "dessins/66.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-067",
+    "titre": "Site · Invités",
+    "type": "image",
+    "univers": [
+      "Sites spécialisés"
+    ],
+    "fichier": "dessins/67.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-068",
+    "titre": "Site · Réception",
+    "type": "image",
+    "univers": [
+      "Sites spécialisés"
+    ],
+    "fichier": "dessins/68.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-069",
+    "titre": "Site · Gastronomie",
+    "type": "image",
+    "univers": [
+      "Sites spécialisés"
+    ],
+    "fichier": "dessins/69.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-070",
+    "titre": "Site · Musique",
+    "type": "image",
+    "univers": [
+      "Sites spécialisés"
+    ],
+    "fichier": "dessins/70.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-071",
+    "titre": "Site · Image",
+    "type": "image",
+    "univers": [
+      "Sites spécialisés"
+    ],
+    "fichier": "dessins/71.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-072",
+    "titre": "Site · Décoration",
+    "type": "image",
+    "univers": [
+      "Sites spécialisés"
+    ],
+    "fichier": "dessins/72.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-073",
+    "titre": "Site · Mode et beauté",
+    "type": "image",
+    "univers": [
+      "Sites spécialisés"
+    ],
+    "fichier": "dessins/73.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-074",
+    "titre": "Site · Artisanat",
+    "type": "image",
+    "univers": [
+      "Sites spécialisés"
+    ],
+    "fichier": "dessins/74.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-075",
+    "titre": "Site · Création digitale",
+    "type": "image",
+    "univers": [
+      "Sites spécialisés"
+    ],
+    "fichier": "dessins/75.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-076",
+    "titre": "Site · Mémoire et administration",
+    "type": "image",
+    "univers": [
+      "Sites spécialisés"
+    ],
+    "fichier": "dessins/76.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-077",
+    "titre": "Mariage · accès par rôle",
+    "type": "image",
+    "univers": [
+      "Construction du site"
+    ],
+    "fichier": "dessins/77.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-078",
+    "titre": "Neuf supports coordonnés",
+    "type": "image",
+    "univers": [
+      "Construction du site"
+    ],
+    "fichier": "dessins/78.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-079",
+    "titre": "Ajouter un métier",
+    "type": "image",
+    "univers": [
+      "Construction du site"
+    ],
+    "fichier": "dessins/79.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  },
+  {
+    "id": "AIME-PL-080",
+    "titre": "Construire à partir du dossier",
+    "type": "image",
+    "univers": [
+      "Construction du site"
+    ],
+    "fichier": "dessins/80.svg",
+    "version": 1,
+    "statut": "valide",
+    "droits": "Vérifier avant réutilisation externe"
+  }
+]

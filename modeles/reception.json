@@ -1,0 +1,64 @@
+{
+ "id": "reception",
+ "metier": "Réception",
+ "objectif": "Évaluer une capacité de salle",
+ "roles": [
+  "Responsable de salle",
+  "Client"
+ ],
+ "public": [
+  "Espaces",
+  "Menus",
+  "Accès"
+ ],
+ "prive": "Capacité, tables et horaires",
+ "entrees": [
+  "places par table",
+  "effectif",
+  "prix unitaire"
+ ],
+ "radiaux": [
+  "R01",
+  "R14"
+ ],
+ "formule": {
+  "id": "C20480",
+  "goals": [
+   "atelier.repas",
+   "atelier.programme"
+  ],
+  "steps": [
+   "atelier.intention",
+   "atelier.repas",
+   "atelier.programme",
+   "atelier.dossier"
+  ],
+  "dependencies": [
+   [],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    2,
+    3,
+    1
+   ]
+  ]
+ },
+ "recette": "81 convives à 8 places nécessitent 11 tables.",
+ "statut": "Spécification de site à réaliser",
+ "contenu_exclu": "Toutes les rubriques sans rapport avec le métier. Aucune donnée privée dans le HTML public.",
+ "instruments": [
+  "planning",
+  "invites",
+  "souvenirs",
+  "budget",
+  "placement",
+  "prestataires",
+  "musique"
+ ],
+ "consigne": "Crée un site AIME® spécialisé en réception. Sa mission est la suivante. Évaluer une capacité de salle.\nPrésente une navigation limitée à Espaces, Menus, Accès. Sépare les rôles Responsable de salle / Client. Réserve à l’espace privé les fonctions suivantes. Capacité, tables et horaires.\nDemande seulement les entrées utiles parmi places par table, effectif, prix unitaire. Réutilise les pictogrammes et les géométries du kit. Ne montre jamais le catalogue complet du laboratoire sur le site final.\nUtilise les radiaux R01, R14 selon le contexte. Retire les valeurs illustratives et branche les données autorisées. Conserve une alternative en liste. Sur mobile, une colonne et un inspecteur repliable.\nExclus le vocabulaire du mariage et tout scénario réservé au mariage. Ne suppose pas qu’un composant spécialisé est disponible pour ce métier.\nExamine la composition C20480. Il s’agit d’un chemin de préparation locale, pas du moteur complet du site. N’ajoute aucune intégration externe implicite.\nTeste le cas suivant. 81 convives à 8 places nécessitent 11 tables."
+}

@@ -1,0 +1,13 @@
+.DS_Store
+.env*
+*.pem
+*.key
+__pycache__/
+node_modules/
+mediatheque/prive/
+*.local.json
+*.mp4
+*.mov
+*.wav
+*.psd
+*.ai

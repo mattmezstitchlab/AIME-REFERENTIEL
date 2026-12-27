@@ -1,0 +1,66 @@
+{
+ "id": "mode",
+ "metier": "Mode et beauté",
+ "objectif": "Organiser essayages et créations",
+ "roles": [
+  "Créateur",
+  "Client"
+ ],
+ "public": [
+  "Créations",
+  "Services",
+  "Demande"
+ ],
+ "prive": "Mesures privées, étapes et fournitures",
+ "entrees": [
+  "quantité",
+  "mesures",
+  "rendez-vous"
+ ],
+ "radiaux": [
+  "R03",
+  "R24"
+ ],
+ "formule": {
+  "id": "C01664",
+  "goals": [
+   "atelier.matieres",
+   "atelier.sequence",
+   "atelier.fiche"
+  ],
+  "steps": [
+   "atelier.intention",
+   "atelier.matieres",
+   "atelier.sequence",
+   "atelier.fiche",
+   "atelier.dossier"
+  ],
+  "dependencies": [
+   [],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    2,
+    3,
+    4,
+    1
+   ]
+  ]
+ },
+ "recette": "Les mesures restent absentes du portfolio public.",
+ "statut": "Spécification de site à réaliser",
+ "contenu_exclu": "Toutes les rubriques sans rapport avec le métier. Aucune donnée privée dans le HTML public.",
+ "instruments": [
+  "planning",
+  "logistique",
+  "souvenirs"
+ ],
+ "consigne": "Crée un site AIME® spécialisé en mode et beauté. Sa mission est la suivante. Organiser essayages et créations.\nPrésente une navigation limitée à Créations, Services, Demande. Sépare les rôles Créateur / Client. Réserve à l’espace privé les fonctions suivantes. Mesures privées, étapes et fournitures.\nDemande seulement les entrées utiles parmi quantité, mesures, rendez-vous. Réutilise les pictogrammes et les géométries du kit. Ne montre jamais le catalogue complet du laboratoire sur le site final.\nUtilise les radiaux R03, R24 selon le contexte. Retire les valeurs illustratives et branche les données autorisées. Conserve une alternative en liste. Sur mobile, une colonne et un inspecteur repliable.\nExclus le vocabulaire du mariage et tout scénario réservé au mariage. Ne suppose pas qu’un composant spécialisé est disponible pour ce métier.\nExamine la composition C01664. Il s’agit d’un chemin de préparation locale, pas du moteur complet du site. N’ajoute aucune intégration externe implicite.\nTeste le cas suivant. Les mesures restent absentes du portfolio public."
+}

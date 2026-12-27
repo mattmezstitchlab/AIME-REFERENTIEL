@@ -1,0 +1,35 @@
+{
+  "attempt": 21777,
+  "stats": {
+    "1": 12,
+    "2": 66,
+    "3": 220,
+    "4": 495,
+    "5": 792,
+    "6": 672
+  },
+  "rejected": {
+    "bloque": 16517,
+    "Huit étapes maximum. Retirez un résultat facultatif.": 3003
+  },
+  "goals": [
+    "planning.shift_timeline",
+    "budget.savings_plan",
+    "cagnotte.collect_payment",
+    "contrats.check_deadlines",
+    "contrats.esign",
+    "communication.send_external",
+    "atelier.visuel",
+    "atelier.matieres",
+    "atelier.cout",
+    "atelier.sequence",
+    "atelier.fiche",
+    "atelier.annuaire",
+    "atelier.repas",
+    "atelier.bilan",
+    "atelier.programme",
+    "atelier.machine",
+    "atelier.commande"
+  ],
+  "valid": 2257
+}

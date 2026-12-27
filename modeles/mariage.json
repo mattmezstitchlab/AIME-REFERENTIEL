@@ -1,0 +1,89 @@
+{
+ "id": "mariage",
+ "metier": "Mariage",
+ "objectif": "Organiser une réception et accompagner les invités",
+ "roles": [
+  "Mariés",
+  "Invités",
+  "Prestataires"
+ ],
+ "public": [
+  "Accueil",
+  "Programme",
+  "Réponse",
+  "Accès",
+  "Souvenirs"
+ ],
+ "prive": "Budget, contrats, placement, suivi des réponses, Jour J",
+ "entrees": [
+  "effectif",
+  "places",
+  "tarif",
+  "plafond",
+  "moments",
+  "réponses"
+ ],
+ "radiaux": [
+  "R01",
+  "R07",
+  "R08",
+  "R14"
+ ],
+ "formule": {
+  "id": "C22592",
+  "goals": [
+   "atelier.visuel",
+   "atelier.annuaire",
+   "atelier.repas",
+   "atelier.programme"
+  ],
+  "steps": [
+   "atelier.intention",
+   "atelier.visuel",
+   "atelier.annuaire",
+   "atelier.repas",
+   "atelier.programme",
+   "atelier.dossier"
+  ],
+  "dependencies": [
+   [],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    1
+   ],
+   [
+    2,
+    3,
+    4,
+    5,
+    1
+   ]
+  ]
+ },
+ "recette": "Passer de 80 à 100 repas donne 13 tables et 14 500 € à 145 €. Les confirmations restent inchangées.",
+ "statut": "Spécification de site à réaliser",
+ "contenu_exclu": "Toutes les rubriques sans rapport avec le métier. Aucune donnée privée dans le HTML public.",
+ "instruments": [
+  "planning",
+  "invites",
+  "placement",
+  "budget",
+  "cagnotte",
+  "prestataires",
+  "contrats",
+  "logistique",
+  "musique",
+  "communication",
+  "souvenirs",
+  "securite"
+ ],
+ "consigne": "Crée un site AIME® spécialisé en mariage. Sa mission est la suivante. Organiser une réception et accompagner les invités.\nPrésente une navigation limitée à Accueil, Programme, Réponse, Accès, Souvenirs. Sépare les rôles Mariés / Invités / Prestataires. Réserve à l’espace privé les fonctions suivantes. Budget, contrats, placement, suivi des réponses, Jour J.\nDemande seulement les entrées utiles parmi effectif, places, tarif, plafond, moments, réponses. Réutilise les pictogrammes et les géométries du kit. Ne montre jamais le catalogue complet du laboratoire sur le site final.\nUtilise les radiaux R01, R07, R08, R14 selon le contexte. Retire les valeurs illustratives et branche les données autorisées. Conserve une alternative en liste. Sur mobile, une colonne et un inspecteur repliable.\nDistingue cérémonie, cocktail, dîner, bal et retours. Applique les règles des planches 31–33 et 77–78. Vérifie les neuf modèles mariage pour les seuls cas pertinents.\nExamine la composition C22592. Il s’agit d’un chemin de préparation locale, pas du moteur complet du site. N’ajoute aucune intégration externe implicite.\nTeste le cas suivant. Passer de 80 à 100 repas donne 13 tables et 14 500 € à 145 €. Les confirmations restent inchangées."
+}
